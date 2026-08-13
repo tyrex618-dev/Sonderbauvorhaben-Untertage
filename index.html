@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sonderbauvorhaben-Untertage.de – Startseite des Vereins mit Neuigkeiten, Mitgliederdaten, Archiv und Vorstand-Informationen.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Sonderbauvorhaben-Untertage.de">
+    <meta property="og:description" content="Offizielle Startseite des Vereins mit Vereinsnachrichten und Mitgliederservice.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sonderbauvorhaben-untertage.de/">
+    <link rel="canonical" href="https://sonderbauvorhaben-untertage.de/">
+    <title>Sonderbauvorhaben-Untertage.de</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 100px;
+            padding: 15px;
+            text-align: center;
+            background-color: #f9f9f9;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover {
+            background-color: #e9e9e9;
+        }
+        
+        .tab-button.active {
+            background-color: #007bff;
+            color: white;
+            border-bottom: 3px solid #0056b3;
+        }
+        
+        .tab-content {
+            padding: 30px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h2 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .tab-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .tab-content img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+        
+        /* Login Styles */
+        .login-container {
+            max-width: 450px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .login-container.active {
+            display: block;
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        
+        .tabs-login {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab-link {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: #f9f9f9;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab-link.active {
+            background-color: #8B0000;
+            color: white;
+        }
+        
+        .login-panel {
+            display: none;
+        }
+        
+        .login-panel.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-button:hover {
+            background-color: #6B0000;
+        }
+        
+        /* Wartescreen */
+        .waiting-screen {
+            max-width: 600px;
+            margin: 100px auto;
+            background-color: white;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+        
+        .waiting-screen.active {
+            display: block;
+        }
+        
+        .waiting-screen h2 {
+            color: #8B0000;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .waiting-screen p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .logout-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .logout-button:hover {
+            background-color: #6B0000;
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 150px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .archive-item {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        .archive-item:hover {
+            border-color: #8B0000;
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(139, 0, 0, 0.2);
+        }
+
+        .archive-image-button {
+            width: 100%;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: block;
+        }
+
+        .archive-item img {
+            pointer-events: auto;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            display: block;
+            cursor: pointer;
+        }
+        
+        .archive-item h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+        
+        .archive-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .folder-content {
+            display: none;
+        }
+        
+        .folder-content.active {
+            display: block;
+        }
+        
+        .folder-button {
+            transition: background-color 0.3s;
+        }
+        
+        .folder-button:hover {
+            background-color: #6B0000 !important;
+        }
+        
+        /* Chat Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            overflow: hidden;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 14px;
+            background-color: #f6f6f6;
+            border-radius: 10px;
+            border-left: 4px solid #8B0000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        
+        .chat-message.own {
+            background-color: #edf5ff;
+            border-left-color: #007bff;
+        }
+        
+        .chat-author {
+            font-weight: bold;
+            color: #8B0000;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        
+        .chat-text {
+            color: #333;
+            word-wrap: break-word;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        .chat-time {
+            font-size: 11px;
+            color: #777;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .chat-input-area {
+            border-top: 2px solid #ddd;
+            padding: 15px;
+            background-color: #f9f9f9;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .chat-input-area button {
+            padding: 10px 20px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .chat-input-area button:hover {
+            background-color: #6B0000;
+        }
+        
+        .delete-btn {
+            font-size: 11px;
+            padding: 2px 6px;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c62828;
+        }
+        
+        .chat-disabled {
+            padding: 20px;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 8px;
+            border: 2px solid #d32f2f;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal.active {
+            display: block;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        /* Admin Panel */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        
+        .admin-table th, .admin-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .admin-table th {
+            background-color: #8B0000;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .admin-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .admin-table select {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            width: 100%;
+        }
+        
+        .button-small {
+            padding: 6px 12px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .button-small:hover {
+            background-color: #6B0000;
+        }
+        
+        .status-neu {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .public-shell {
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+        }
+
+        .public-navbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .public-nav {
+            flex: 1 1 180px;
+            background: #f3f3f3;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .public-nav:hover,
+        .public-nav.active {
+            background: #8B0000;
+            color: white;
+        }
+
+        .public-panel {
+            display: none;
+        }
+
+        .public-panel.active {
+            display: block;
+        }
+
+        .public-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .public-hero {
+            background: linear-gradient(135deg, #8B0000, #b00000);
+            color: white;
+            border-radius: 12px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+        }
+
+        .public-hero h2 {
+            margin: 0 0 8px 0;
+            color: white;
+            font-size: 2em;
+        }
+
+        .public-hero p {
+            margin: 0;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.05em;
+        }
+
+        .waiting-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #fff4d5;
+            color: #7a5300;
+            border: 1px solid #f0d57f;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .news-editor {
+            background: #f7f7f7;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .news-editor h3 {
+            margin: 0 0 12px;
+            color: #8B0000;
+        }
+
+        .news-editor textarea,
+        .news-editor input {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .news-editor textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .news-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .news-card {
+            background: #fafafa;
+            border: 1px solid #e7e7e7;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .news-body p {
+            margin: 0 0 12px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .news-card img,
+        .news-card video {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 12px;
+            background: #ddd;
+        }
+
+        .news-empty,
+        .impressum-box {
+            background: #fafafa;
+            border: 1px solid #e7e7e7;
+            border-radius: 12px;
+            padding: 20px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .admin-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: #f8f8f8;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .summary-card h4 {
+            margin: 0 0 8px;
+            color: #8B0000;
+            font-size: 14px;
+        }
+
+        .summary-card strong {
+            font-size: 1.7em;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 2.5em; padding: 20px; border-radius: 8px;">Sonderbauvorhaben-Untertage.de</h1>
+
+    <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div class="user-info">
+            👤 <span id="currentUser"></span> <span id="currentRole" style="background-color: #8B0000; color: white; padding: 3px 8px; border-radius: 3px; margin-left: 10px; font-size: 12px;"></span>
+            <button id="editNameBtn" onclick="openEditNameModal()" style="padding: 4px 8px; margin-left: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">✏️ Name ändern</button>
+        </div>
+        <button class="logout-button" onclick="logout()" style="position: static; top: auto; right: auto; margin: 0;">Abmelden</button>
+    </div>
+
+    <div id="publicHome" class="public-shell">
+        <div class="public-navbar">
+            <button class="public-nav active" type="button" data-public-tab="home" onclick="showPublicTab('home')">Startseite</button>
+            <button class="public-nav" type="button" data-public-tab="members" onclick="showPublicTab('members')">Mitgliederbereich</button>
+            <button class="public-nav" type="button" data-public-tab="impressum" onclick="showPublicTab('impressum')">Impressum</button>
+            <button id="publicAdminTab" class="public-nav" type="button" data-public-tab="admin" onclick="showPublicTab('admin')" style="display: none;">Admin</button>
+        </div>
+
+        <div id="publicPanelHome" class="public-panel active">
+            <div class="public-container">
+                <div class="public-hero">
+                    <h2>Vereinsleben</h2>
+                    <p>Aktuelle Neuigkeiten, Bilder und Videos aus dem Verein.</p>
+                </div>
+
+                <div class="waiting-banner" style="margin-bottom: 18px;">
+                    <strong>Hinweis:</strong>
+                    <span>Nach der Registrierung kann die Freischaltung bis zur Aktivierung der Rolle durch den Vorstand unterschiedlich lange dauern. Die Wartezeit kann variieren.</span>
+                </div>
+
+                <div id="waitingBanner" class="waiting-banner" style="display: none;">
+                    <strong>Ihr Konto ist registriert und wartet auf Freigabe durch den Vorstand.</strong>
+                    <span>Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren. Danach erhalten Sie Zugriff auf Chat und digitales Archiv.</span>
+                </div>
+
+                <div id="adminOverview" class="admin-overview" style="display: none;">
+                    <div class="summary-card">
+                        <h4>Mitglieder</h4>
+                        <strong id="summaryMembers">0</strong>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Ordentliche Mitglieder</h4>
+                        <strong id="summaryOrdinary">0</strong>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Wartende</h4>
+                        <strong id="summaryPending">0</strong>
+                    </div>
+                </div>
+
+                <div id="newsEditor" class="news-editor" style="display: none;">
+                    <h3>Neuigkeiten / Vereinschat</h3>
+                    <textarea id="newsText" placeholder="Text eingeben..."></textarea>
+                    <input id="newsImageUrl" type="url" placeholder="Bild-URL (optional)">
+                    <input id="newsVideoUrl" type="url" placeholder="Video-URL (optional)">
+                    <button class="login-button" type="button" onclick="saveNewsPost()">Veröffentlichen</button>
+                </div>
+
+                <div id="newsList" class="news-list"></div>
+            </div>
+        </div>
+
+        <div id="publicPanelImpressum" class="public-panel">
+            <div class="public-container impressum-box">
+                <h3>Impressum</h3>
+                <p><strong>Sonderbauvorhaben-Untertage.de</strong></p>
+                <p>Vereinssitz: Arnstadt</p>
+                <p>E-Mail: sonderbauvorhaben-untertage@gmail.com</p>
+                <p>Vertreten durch den Vorstand</p>
+                <p>Es gelten die allgemeinen Datenschutz- und Nutzungsbestimmungen des Vereins.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="memberArea" style="display: none;">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-button active" onclick="openTab(event, 'tab1')">Mitgliederbereich</button>
+                <button class="tab-button" onclick="openTab(event, 'tab2')">Reiter 2</button>
+                <button class="tab-button" onclick="openTab(event, 'tab3')">Reiter 3</button>
+                <button class="tab-button" data-private="archive" onclick="openTab(event, 'tab4')">Archiv</button>
+                <button class="tab-button" data-private="chat" onclick="openTab(event, 'tab6')">💬 Chat</button>
+                <button class="tab-button" id="adminTabBtn" data-private="admin" style="display: none;" onclick="openTab(event, 'tab5')">Admin</button>
+            </div>
+
+            <div id="tab1" class="tab-content active">
+                <h2>Mitgliederbereich</h2>
+                <p>Herzlich willkommen im Vereinsbereich.</p>
+                <p>Hier finden Sie die aktuellsten Informationen für Mitglieder und Vorstand.</p>
+                <img src="foto.jpg" alt="Foto" width="600" height="400">
+            </div>
+
+            <div id="tab2" class="tab-content">
+                <h2>Reiter 2 - Über uns</h2>
+                <p>Dies ist der zweite Reiter. Hier kannst du Informationen über dich oder dein Projekt einfügen.</p>
+                <p>Du kannst Text, Bilder, oder andere Inhalte hinzufügen.</p>
+            </div>
+
+            <div id="tab3" class="tab-content">
+                <h2>Reiter 3 - Service</h2>
+                <p>Dies ist der dritte Reiter. Hier kannst du deine Dienstleistungen präsentieren.</p>
+                <p>Beschreibe, was du anbieten kannst.</p>
+            </div>
+
+            <div id="tab4" class="tab-content">
+                <h2>Digitales Archiv</h2>
+                <p>Willkommen in unserem digitalen Archiv! Hier findest du alle gespeicherten Dokumente und Dateien.</p>
+
+                <div style="margin: 20px 0; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button onclick="showArchivFolder('documents')" class="folder-button active" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 Dokumente</button>
+                    <button onclick="showArchivFolder('s3')" class="folder-button" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 S3</button>
+                    <button onclick="showArchivFolder('jonastal')" class="folder-button" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 Jonastal</button>
+                </div>
+
+                <div id="documents-folder" class="folder-content active">
+                    <h3>📂 Dokumente</h3>
+                    <div class="archive-grid">
+                        <div class="archive-item"><h3>📄 Dokument 1</h3><p>Bauplannunterlagen 2024</p></div>
+                        <div class="archive-item"><h3>📄 Dokument 2</h3><p>Genehmigungsbescheid</p></div>
+                        <div class="archive-item"><h3>📄 Dokument 3</h3><p>Statische Berechnung</p></div>
+                    </div>
+                </div>
+
+                <div id="s3-folder" class="folder-content">
+                    <h3>📂 S3</h3>
+                    <div class="archive-grid" id="s3Gallery">
+                        <p style="grid-column: 1/-1; color: #999;">Noch keine Bilder im S3-Ordner...</p>
+                    </div>
+                </div>
+
+                <div id="jonastal-folder" class="folder-content">
+                    <h3>📂 Jonastal - Bildergalerie</h3>
+                    <div id="permissionError" style="display: none; background-color: #ffebee; padding: 15px; border-radius: 8px; border-left: 4px solid #d32f2f; margin-bottom: 20px; color: #c62828;">
+                        <strong>❌ Keine Berechtigung</strong><br>
+                        Sie haben nicht die erforderliche Berechtigung für diese Funktion.
+                    </div>
+                    <div id="permissionGranted">
+                        <p style="color: #666; margin-bottom: 20px;">Laden Sie Bilder hoch (max. 1 Bild pro 24 Stunden)</p>
+                        <div style="background-color: #f0f0f0; padding: 20px; border-radius: 8px; border: 2px dashed #8B0000; margin-bottom: 30px; text-align: center;">
+                            <div id="uploadArea" style="cursor: pointer; padding: 20px;">
+                                <p style="font-size: 20px; margin-bottom: 10px;">📸</p>
+                                <p style="color: #666; font-weight: bold;">Klicken zum Hochladen</p>
+                                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div id="uploadStatus" style="margin-top: 15px; display: none; color: #8B0000; font-weight: bold;"></div>
+                            <div id="timerDisplay" style="margin-top: 10px; color: #999; font-size: 14px;"></div>
+                        </div>
+                    </div>
+                    <h4 style="color: #333; margin-top: 30px; margin-bottom: 15px;">📷 Hochgeladene Bilder:</h4>
+                    <div class="archive-grid" id="jonastalGallery">
+                        <p style="grid-column: 1/-1; color: #999;">Noch keine Bilder...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab6" class="tab-content">
+                <h2>💬 Vereinschat</h2>
+                <p style="margin-bottom: 20px;">Austausch zwischen Mitgliedern und Vorstand</p>
+
+                <div id="chatPermissionError" style="display: none;" class="chat-disabled">
+                    <strong>❌ Keine Berechtigung</strong><br>
+                    Sie haben nicht die erforderliche Berechtigung für den Chat. Nur ordentliche Mitglieder und Vorstandsmitglieder dürfen teilnehmen.
+                </div>
+
+                <div id="chatContainer" style="display: none;" class="chat-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Nachricht eingeben..." />
+                        <button onclick="sendMessage()">Senden</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab5" class="tab-content">
+                <h2>Admin Panel - Benutzer & Rollen verwalten</h2>
+                <p>Vergeben Sie Rollen an neue Mitglieder oder ändern Sie bestehende Rollen:</p>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Benutzername</th>
+                            <th>Name</th>
+                            <th>Aktuelle Rolle</th>
+                            <th>Neue Rolle</th>
+                            <th>Aktion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-container" id="loginContainer" style="display: none;">
+        <h2>Mitgliederbereich</h2>
+
+        <div class="tabs-login">
+            <button type="button" class="tab-link active" onclick="switchLoginTab('admin')">Admin Anmeldung</button>
+            <button type="button" class="tab-link" onclick="switchLoginTab('member')">Mitglieder Login</button>
+            <button type="button" class="tab-link" onclick="switchLoginTab('register')">Neu registrieren</button>
+        </div>
+
+        <div id="admin-panel" class="login-panel active">
+            <h3 style="text-align: center; margin-bottom: 20px;">Admin Anmeldung</h3>
+            <form onsubmit="loginAdmin(event)">
+                <div class="form-group">
+                    <label for="adminUsername">Benutzername:</label>
+                    <input type="text" id="adminUsername" required placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Passwort:</label>
+                    <input type="password" id="adminPassword" required placeholder="admin">
+                </div>
+                <button type="submit" class="login-button">Als Admin anmelden</button>
+            </form>
+        </div>
+
+        <div id="member-login-panel" class="login-panel">
+            <h3 style="text-align: center; margin-bottom: 20px;">Mitglieder Login</h3>
+            <p style="margin-bottom: 18px; color: #555; line-height: 1.5;">
+                Nach der Registrierung können sich neue Mitglieder mit ihrem eigenen Benutzernamen und Passwort anmelden.<br>
+                Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren.<br>
+                Erst wenn der Vorstand die Rolle aktiviert hat, erhalten sie Zugang zu Chat und digitalem Archiv.
+            </p>
+            <form onsubmit="loginMember(event)">
+                <div class="form-group">
+                    <label for="memberUsername">Benutzername:</label>
+                    <input type="text" id="memberUsername" required placeholder="Ihr Benutzername">
+                </div>
+                <div class="form-group">
+                    <label for="memberPassword">Passwort:</label>
+                    <input type="password" id="memberPassword" required placeholder="Ihr Passwort">
+                </div>
+                <button type="submit" class="login-button">Als Mitglied anmelden</button>
+            </form>
+        </div>
+
+        <div id="register-panel" class="login-panel">
+            <h3 style="text-align: center; margin-bottom: 20px;">Als neues Mitglied registrieren</h3>
+            <p style="margin-bottom: 18px; color: #555; line-height: 1.6;">
+                Nach der Registrierung wartet Ihr Konto auf die Freigabe durch den Vorstand. Die Wartezeit bis zur Freischaltung kann je nach Prüfung variieren. Erst wenn der Vorstand die Rolle aktiviert hat, erhalten Sie Zugang zu Chat und digitalem Archiv.
+            </p>
+            <form onsubmit="registerNewUser(event)">
+                <div class="form-group">
+                    <label for="newUsername">Benutzername:</label>
+                    <input type="text" id="newUsername" required placeholder="Wählen Sie einen Benutzernamen">
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Passwort:</label>
+                    <input type="password" id="newPassword" required placeholder="Bitte eigenes Passwort wählen">
+                    <small style="display: block; margin-top: 8px; color: #666;">Wählen Sie ein eigenes Passwort für Ihren neuen Account.</small>
+                </div>
+                <button type="submit" class="login-button">Registrieren & warten</button>
+            </form>
+        </div>
+        <button type="button" class="login-button" style="margin-top: 20px; background-color: #555;" onclick="showPublicHome()">Zur Startseite</button>
+    </div>
+
+    <div id="editNameModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditNameModal()">&times;</span>
+            <h2>Namen ändern</h2>
+            <div style="margin-top: 20px;">
+                <label style="display: block; margin-bottom: 10px; color: #333; font-weight: bold;">Neuer Name:</label>
+                <input type="text" id="newNameInput" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 4px; font-size: 16px; margin-bottom: 20px;">
+                <button onclick="saveName()" class="login-button">Namen speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="archiveModal" class="modal">
+        <div class="modal-content" style="max-width: 900px; width: 90%;">
+            <span class="close" onclick="closeArchiveModal()">&times;</span>
+            <h2 id="archiveModalTitle" style="margin-top: 0; color: #8B0000;">Bild</h2>
+            <img id="archiveModalImage" src="" alt="Galeriebild" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px; display: block; margin: 20px auto 0; background: #f5f5f5; user-select: none; -webkit-user-select: none;" draggable="false" oncontextmenu="return false;">
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASSWORD = 'admin';
+        const NEW_USER_PASSWORD = null;
+        const PUBLIC_NEWS_KEY = 'publicNewsPosts';
+
+        let allUsers = JSON.parse(localStorage.getItem('allUsers') || '{}');
+        if (!allUsers['admin']) {
+            allUsers['admin'] = { password: 'admin', role: 'admin', name: 'Administrator' };
+            localStorage.setItem('allUsers', JSON.stringify(allUsers));
+        }
+
+        let currentUser = null;
+        let currentRole = null;
+        let currentDisplayName = null;
+
+        const PERMISSIONS = {
+            'admin': ['read', 'upload', 'delete_own', 'delete_any', 'manage_roles', 'chat', 'delete_messages'],
+            'admin2': ['read', 'upload', 'delete_own', 'chat', 'delete_messages'],
+            'ordentlich': ['read', 'upload', 'delete_own', 'chat'],
+            'foerder': ['read'],
+            'neu': ['read']
+        };
+
+        const ROLE_LABELS = {
+            'admin': '1. Vorstand (Admin)',
+            'admin2': '2. Vorstand Developer',
+            'ordentlich': 'Ordentliches Mitglied',
+            'foerder': 'Fördermitglied',
+            'neu': '🆕 Neu (wartend)'
+        };
+
+        function showPublicHome() {
+            document.getElementById('publicHome').style.display = 'block';
+            document.getElementById('memberArea').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'none';
+            renderPublicNews();
+            updatePublicTabs('home');
+        }
+
+        function showPublicTab(tab) {
+            const homePanel = document.getElementById('publicPanelHome');
+            const impressumPanel = document.getElementById('publicPanelImpressum');
+            const isAdmin = currentRole === 'admin' || currentRole === 'admin2';
+            const isLoggedIn = !!currentUser;
+
+            homePanel.classList.remove('active');
+            impressumPanel.classList.remove('active');
+
+            if (tab === 'home') {
+                homePanel.classList.add('active');
+                document.getElementById('publicHome').style.display = 'block';
+                document.getElementById('memberArea').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'none';
+            } else if (tab === 'impressum') {
+                impressumPanel.classList.add('active');
+                document.getElementById('publicHome').style.display = 'block';
+                document.getElementById('memberArea').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'none';
+            } else if (tab === 'members') {
+                document.getElementById('publicHome').style.display = 'block';
+                if (isLoggedIn) {
+                    document.getElementById('memberArea').style.display = 'block';
+                    document.getElementById('loginContainer').style.display = 'none';
+                } else {
+                    document.getElementById('memberArea').style.display = 'none';
+                    document.getElementById('loginContainer').style.display = 'block';
+                }
+                updatePublicTabs('members');
+                return;
+            } else if (tab === 'admin') {
+                if (!isAdmin) {
+                    if (isLoggedIn) {
+                        document.getElementById('memberArea').style.display = 'block';
+                        document.getElementById('loginContainer').style.display = 'none';
+                    } else {
+                        showLoginArea();
+                    }
+                    return;
+                }
+                homePanel.classList.add('active');
+                document.getElementById('memberArea').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('newsEditor').style.display = 'block';
+                document.getElementById('adminOverview').style.display = 'grid';
+            }
+
+            updatePublicTabs(tab);
+        }
+
+        function showLoginArea() {
+            document.getElementById('publicHome').style.display = 'block';
+            if (currentUser) {
+                document.getElementById('memberArea').style.display = 'block';
+                document.getElementById('loginContainer').style.display = 'none';
+            } else {
+                document.getElementById('memberArea').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'block';
+            }
+            updatePublicTabs('members');
+        }
+
+        function updatePublicTabs(activeTab) {
+            document.querySelectorAll('.public-nav').forEach(btn => btn.classList.remove('active'));
+            const target = document.querySelector('.public-nav[data-public-tab="' + activeTab + '"]');
+            if (target) target.classList.add('active');
+        }
+
+        function renderPublicNews() {
+            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+            const list = document.getElementById('newsList');
+            if (!posts.length) {
+                list.innerHTML = '<div class="news-empty">Noch keine Neuigkeiten veröffentlicht.</div>';
+                return;
+            }
+
+            list.innerHTML = posts.map(post => `
+                <article class="news-card">
+                    <div class="news-header">
+                        <strong>${post.author}</strong>
+                        <span>${post.date}</span>
+                    </div>
+                    <div class="news-body">${post.text ? `<p>${post.text}</p>` : ''}</div>
+                    ${post.imageUrl ? `<img src="${post.imageUrl}" alt="Vereinsbild">` : ''}
+                    ${post.videoUrl ? `<video controls><source src="${post.videoUrl}" type="video/mp4"></video>` : ''}
+                </article>
+            `).join('');
+        }
+
+        function saveNewsPost() {
+            if (!['admin', 'admin2'].includes(currentRole)) {
+                alert('Nur Vorstand darf Neuigkeiten veröffentlichen!');
+                return;
+            }
+
+            const text = document.getElementById('newsText').value.trim();
+            const imageUrl = document.getElementById('newsImageUrl').value.trim();
+            const videoUrl = document.getElementById('newsVideoUrl').value.trim();
+
+            if (!text && !imageUrl && !videoUrl) {
+                alert('Bitte geben Sie einen Text oder ein Bild/Video an.');
+                return;
+            }
+
+            const post = {
+                author: currentDisplayName || 'Vorstand',
+                text: text,
+                imageUrl: imageUrl,
+                videoUrl: videoUrl,
+                date: new Date().toLocaleString('de-DE')
+            };
+
+            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+            posts.unshift(post);
+            localStorage.setItem(PUBLIC_NEWS_KEY, JSON.stringify(posts));
+
+            document.getElementById('newsText').value = '';
+            document.getElementById('newsImageUrl').value = '';
+            document.getElementById('newsVideoUrl').value = '';
+            renderPublicNews();
+        }
+
+        function updatePublicStatus() {
+            const adminTab = document.getElementById('publicAdminTab');
+            const isAdmin = currentRole === 'admin' || currentRole === 'admin2';
+            const newsEditor = document.getElementById('newsEditor');
+            const adminOverview = document.getElementById('adminOverview');
+
+            if (adminTab) {
+                adminTab.style.display = isAdmin ? 'inline-flex' : 'none';
+            }
+
+            if (newsEditor) {
+                newsEditor.style.display = isAdmin ? 'block' : 'none';
+            }
+
+            if (adminOverview) {
+                adminOverview.style.display = isAdmin ? 'grid' : 'none';
+            }
+
+            const totalUsers = Object.keys(allUsers).length;
+            const ordinary = Object.values(allUsers).filter(user => user.role === 'ordentlich').length;
+            const pending = Object.values(allUsers).filter(user => user.role === 'neu').length;
+            document.getElementById('summaryMembers').textContent = totalUsers;
+            document.getElementById('summaryOrdinary').textContent = ordinary;
+            document.getElementById('summaryPending').textContent = pending;
+        }
+
+        function switchLoginTab(tab) {
+            document.querySelectorAll('.login-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+
+            if (tab === 'admin') {
+                document.getElementById('admin-panel').classList.add('active');
+                document.querySelectorAll('.tab-link')[0].classList.add('active');
+            } else if (tab === 'member') {
+                document.getElementById('member-login-panel').classList.add('active');
+                document.querySelectorAll('.tab-link')[1].classList.add('active');
+            } else {
+                document.getElementById('register-panel').classList.add('active');
+                document.querySelectorAll('.tab-link')[2].classList.add('active');
+            }
+        }
+
+        function loginAdmin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (username === ADMIN_USER && password === ADMIN_PASSWORD) {
+                currentUser = username;
+                currentRole = 'admin';
+                currentDisplayName = 'Administrator';
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('publicHome').style.display = 'block';
+                document.getElementById('memberArea').style.display = 'block';
+                document.getElementById('waitingBanner').style.display = 'none';
+                updatePublicStatus();
+                updateNavigation();
+                updateUserDisplay();
+                loadAdminTable();
+                loadChatMessages();
+                renderPublicNews();
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', username);
+            } else {
+                alert('Ungültige Admin-Anmeldedaten!');
+            }
+        }
+
+        function registerNewUser(event) {
+            event.preventDefault();
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value;
+
+            if (!username) {
+                alert('Benutzername erforderlich!');
+                return;
+            }
+
+            if (!password || password.length < 4) {
+                alert('Bitte wählen Sie ein eigenes Passwort mit mindestens 4 Zeichen.');
+                return;
+            }
+
+            if (allUsers[username]) {
+                alert('Dieser Benutzername existiert bereits!');
+                return;
+            }
+
+            allUsers[username] = {
+                password: password,
+                role: 'neu',
+                name: username
+            };
+            localStorage.setItem('allUsers', JSON.stringify(allUsers));
+
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('memberArea').style.display = 'none';
+            document.getElementById('publicHome').style.display = 'block';
+            document.getElementById('waitingBanner').style.display = 'block';
+            document.getElementById('waitingBanner').innerHTML = '<strong>Registrierung erfolgreich.</strong><span>Ihr Konto wurde angelegt und wartet auf Freigabe durch den Vorstand. Die Wartezeit bis zur Freischaltung kann je nach Prüfung variieren. Danach melden Sie sich mit Ihrem eigenen Benutzernamen und Passwort im Mitgliederbereich an.</span>';
+            updatePublicStatus();
+            renderPublicNews();
+
+            alert('Registrierung erfolgreich! Sie können sich jetzt mit Ihrem eigenen Benutzernamen und Passwort anmelden, sobald der Vorstand Ihre Rolle freigegeben hat.');
+        }
+
+        function loginMember(event) {
+            event.preventDefault();
+            const username = document.getElementById('memberUsername').value.trim();
+            const password = document.getElementById('memberPassword').value;
+
+            if (!allUsers[username]) {
+                alert('Benutzername nicht gefunden. Bitte registrieren Sie sich zuerst.');
+                return;
+            }
+
+            if (allUsers[username].password !== password) {
+                alert('Falsches Passwort!');
+                return;
+            }
+
+            currentUser = username;
+            currentRole = allUsers[username].role;
+            currentDisplayName = allUsers[username].name;
+
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('memberArea').style.display = 'block';
+            document.getElementById('publicHome').style.display = 'block';
+
+            if (currentRole === 'neu') {
+                document.getElementById('waitingBanner').style.display = 'block';
+                document.getElementById('waitingBanner').innerHTML = '<strong>Ihr Konto ist registriert und wartet auf Freigabe durch den Vorstand.</strong><span>Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren. Danach erhalten Sie Zugriff auf Chat und digitales Archiv.</span>';
+            } else {
+                document.getElementById('waitingBanner').style.display = 'none';
+            }
+
+            updateNavigation();
+            updateUserDisplay();
+            updatePublicStatus();
+            renderPublicNews();
+
+            if (['admin', 'admin2', 'ordentlich'].includes(currentRole)) {
+                loadChatMessages();
+                if (currentRole === 'admin') loadAdminTable();
+            }
+
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', username);
+        }
+
+        function updateUserDisplay() {
+            document.getElementById('currentUser').textContent = `${currentDisplayName} (${currentUser})`;
+            const roleLabel = ROLE_LABELS[currentRole] || 'Unbekannt';
+            document.getElementById('currentRole').textContent = roleLabel;
+            document.getElementById('userBar').style.display = 'flex';
+            document.getElementById('memberArea').style.display = 'block';
+            
+            // Nur Admins können ihren Namen ändern
+            const editNameBtn = document.getElementById('editNameBtn');
+            if (editNameBtn) {
+                editNameBtn.style.display = (currentRole === 'admin' || currentRole === 'admin2') ? 'inline-block' : 'none';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentRole = null;
+            currentDisplayName = null;
+            document.getElementById('memberArea').style.display = 'none';
+            document.getElementById('userBar').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('publicHome').style.display = 'block';
+            document.getElementById('waitingBanner').style.display = 'none';
+            updatePublicStatus();
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            renderPublicNews();
+        }
+
+        function updateNavigation() {
+            const archiveBtn = document.querySelector('[data-private="archive"]');
+            const chatBtn = document.querySelector('[data-private="chat"]');
+            const adminBtn = document.querySelector('[data-private="admin"]');
+
+            const canAccessArchive = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+            const canAccessChat = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+            const canAccessAdmin = currentRole === 'admin';
+
+            if (archiveBtn) archiveBtn.style.display = canAccessArchive ? 'inline-block' : 'none';
+            if (chatBtn) chatBtn.style.display = canAccessChat ? 'inline-block' : 'none';
+            if (adminBtn) adminBtn.style.display = canAccessAdmin ? 'inline-block' : 'none';
+
+            if (!canAccessArchive && !canAccessChat && !canAccessAdmin && currentRole === 'neu') {
+                document.getElementById('waitingBanner').style.display = 'flex';
+            }
+        }
+
+        function openEditNameModal() {
+            document.getElementById('editNameModal').classList.add('active');
+            document.getElementById('newNameInput').value = currentDisplayName;
+        }
+
+        function closeEditNameModal() {
+            document.getElementById('editNameModal').classList.remove('active');
+        }
+
+        function saveName() {
+            const newName = document.getElementById('newNameInput').value.trim();
+            if (newName) {
+                currentDisplayName = newName;
+                allUsers[currentUser].name = newName;
+                localStorage.setItem('allUsers', JSON.stringify(allUsers));
+                updateUserDisplay();
+                closeEditNameModal();
+                alert('Name erfolgreich geändert!');
+            }
+        }
+
+        function loadAdminTable() {
+            if (currentRole !== 'admin') {
+                const tbody = document.getElementById('adminTableBody');
+                if (tbody) tbody.innerHTML = '<tr><td colspan="5">Nur der Vorstand darf Rollen verwalten.</td></tr>';
+                return;
+            }
+
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+
+            for (let username in allUsers) {
+                if (username === 'admin') continue;
+
+                const user = allUsers[username];
+                const row = document.createElement('tr');
+                const isNeu = user.role === 'neu';
+
+                row.innerHTML = `
+                    <td><strong>${username}</strong></td>
+                    <td>${user.name}</td>
+                    <td>${isNeu ? '<span class="status-neu">' + ROLE_LABELS[user.role] + '</span>' : ROLE_LABELS[user.role]}</td>
+                    <td>
+                        <select id="roleSelect_${username}" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #ddd;">
+                            <option value="ordentlich" ${user.role === 'ordentlich' ? 'selected' : ''}>${ROLE_LABELS['ordentlich']}</option>
+                            <option value="admin2" ${user.role === 'admin2' ? 'selected' : ''}>${ROLE_LABELS['admin2']}</option>
+                            <option value="foerder" ${user.role === 'foerder' ? 'selected' : ''}>${ROLE_LABELS['foerder']}</option>
+                            <option value="neu" ${user.role === 'neu' ? 'selected' : ''}>${ROLE_LABELS['neu']}</option>
+                        </select>
+                    </td>
+                    <td><button class="button-small" onclick="updateUserRole('${username}')">Speichern</button></td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        function updateUserRole(username) {
+            if (currentRole !== 'admin') {
+                alert('Nur der Vorstand darf Rollen ändern!');
+                return;
+            }
+
+            const newRole = document.getElementById(`roleSelect_${username}`).value;
+            allUsers[username].role = newRole;
+            localStorage.setItem('allUsers', JSON.stringify(allUsers));
+            loadAdminTable();
+            updatePublicStatus();
+            alert(`Rolle für ${username} geändert zu: ${ROLE_LABELS[newRole]}`);
+
+            if (currentUser === username) {
+                currentRole = newRole;
+                updateNavigation();
+                updateUserDisplay();
+                if (newRole === 'neu') {
+                    document.getElementById('memberArea').style.display = 'none';
+                    document.getElementById('publicHome').style.display = 'block';
+                    document.getElementById('waitingBanner').style.display = 'flex';
+                } else {
+                    document.getElementById('memberArea').style.display = 'block';
+                    document.getElementById('waitingBanner').style.display = 'none';
+                    loadChatMessages();
+                }
+            }
+        }
+
+        function hasPermission(permission) {
+            if (!currentRole) return false;
+            return PERMISSIONS[currentRole] && PERMISSIONS[currentRole].includes(permission);
+        }
+
+        function canDeleteImage(imageUploadedBy) {
+            if (hasPermission('delete_any')) return true;
+            if (imageUploadedBy === currentUser && hasPermission('delete_own')) return true;
+            return false;
+        }
+
+        function openTab(evt, tabName) {
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            const buttons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+
+            if (tabName === 'tab6') {
+                loadChatMessages();
+            }
+        }
+
+        function sendMessage() {
+            if (!hasPermission('chat')) {
+                alert('Sie haben keine Berechtigung zu chatten!');
+                return;
+            }
+
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            let messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+            messages.push({
+                author: currentDisplayName,
+                username: currentUser,
+                text: message,
+                time: new Date().toLocaleString('de-DE'),
+                role: currentRole
+            });
+
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            input.value = '';
+            loadChatMessages();
+        }
+
+        function loadChatMessages() {
+            const chatContainer = document.getElementById('chatContainer');
+            const chatPermissionError = document.getElementById('chatPermissionError');
+            const chatInputArea = chatContainer ? chatContainer.querySelector('.chat-input-area') : null;
+
+            const canRead = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+            const canWrite = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+
+            if (!canRead) {
+                if (chatContainer) chatContainer.style.display = 'none';
+                if (chatPermissionError) chatPermissionError.style.display = 'block';
+                return;
+            }
+
+            if (chatContainer) chatContainer.style.display = 'flex';
+            if (chatPermissionError) chatPermissionError.style.display = 'none';
+
+            if (chatInputArea) {
+                chatInputArea.style.display = canWrite ? 'flex' : 'none';
+            }
+
+            const messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+            const messagesDiv = document.getElementById('chatMessages');
+
+            if (!messages.length) {
+                messagesDiv.innerHTML = '<div class="news-empty" style="margin: 20px 0;">Noch keine Nachrichten im Vereinschat.</div>';
+                return;
+            }
+
+            messagesDiv.innerHTML = messages.map((msg, index) => {
+                const isOwn = msg.username === currentUser;
+                const canDelete = currentRole === 'admin' || currentRole === 'admin2';
+                return `
+                    <div class="chat-message ${isOwn ? 'own' : ''}">
+                        <div class="chat-author">${msg.author} <span style="color: #999; font-size: 10px;">(${ROLE_LABELS[msg.role]})</span></div>
+                        <div class="chat-text">${msg.text}</div>
+                        <div class="chat-time">
+                            <span>${msg.time}</span>
+                            ${canDelete ? `<button class="delete-btn" onclick="deleteMessage(${index})">🗑️ Löschen</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function deleteMessage(index) {
+            if (currentRole !== 'admin' && currentRole !== 'admin2') {
+                alert('Nur Vorstand darf Nachrichten löschen!');
+                return;
+            }
+
+            let messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+            messages.splice(index, 1);
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            loadChatMessages();
+        }
+
+        function openArchiveImage(src, name) {
+            const modal = document.getElementById('archiveModal');
+            const title = document.getElementById('archiveModalTitle');
+            const image = document.getElementById('archiveModalImage');
+            if (!modal || !title || !image) return;
+
+            title.textContent = name || 'Bild';
+            image.src = src;
+            image.alt = name || 'Bild';
+            modal.classList.add('active');
+        }
+
+        function closeArchiveModal() {
+            const modal = document.getElementById('archiveModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function renderArchiveGallery() {
+            const s3Gallery = JSON.parse(localStorage.getItem('s3Gallery') || '[]');
+            const jonastalGallery = JSON.parse(localStorage.getItem('jonastalGallery') || '[]');
+            const s3Container = document.getElementById('s3Gallery');
+            const jonastalContainer = document.getElementById('jonastalGallery');
+
+            if (s3Container) {
+                if (!s3Gallery.length) {
+                    s3Container.innerHTML = '<p style="grid-column: 1/-1; color: #999;">Noch keine Bilder im S3-Ordner...</p>';
+                } else {
+                    s3Container.innerHTML = s3Gallery.map(item => `
+                        <div class="archive-item" aria-label="Archivbild">
+                            <h3>📷 ${item.name || 'Bild'}</h3>
+                            <button type="button" class="archive-image-button" onclick="openArchiveImage('${item.src}', '${(item.name || 'Bild').replace(/'/g, "\\'")}')">
+                                <img src="${item.src}" alt="${item.name || 'Bild'}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" draggable="false" oncontextmenu="return false;">
+                            </button>
+                            <p>Hochgeladen von ${item.uploadedByName || item.uploadedBy || 'Mitglied'}<br>${item.date}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (jonastalContainer) {
+                if (!jonastalGallery.length) {
+                    jonastalContainer.innerHTML = '<p style="grid-column: 1/-1; color: #999;">Noch keine Bilder...</p>';
+                } else {
+                    jonastalContainer.innerHTML = jonastalGallery.map(item => `
+                        <div class="archive-item" aria-label="Archivbild">
+                            <h3>📷 ${item.name || 'Bild'}</h3>
+                            <button type="button" class="archive-image-button" onclick="openArchiveImage('${item.src}', '${(item.name || 'Bild').replace(/'/g, "\\'")}')">
+                                <img src="${item.src}" alt="${item.name || 'Bild'}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" draggable="false" oncontextmenu="return false;">
+                            </button>
+                            <p>Hochgeladen von ${item.uploadedByName || item.uploadedBy || 'Mitglied'}<br>${item.date}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function showArchivFolder(folderName) {
+            const folders = document.querySelectorAll('.folder-content');
+            folders.forEach(folder => folder.classList.remove('active'));
+            const buttons = document.querySelectorAll('.folder-button');
+            buttons.forEach(btn => btn.style.backgroundColor = '#8B0000');
+
+            document.getElementById(folderName + '-folder').classList.add('active');
+            event.target.style.backgroundColor = '#6B0000';
+        }
+
+        function setupJonastalUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            if (!uploadArea || !fileInput) return;
+
+            uploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) handleFileUpload(e.target.files[0]);
+            });
+        }
+
+        function handleFileUpload(file) {
+            if (!hasPermission('upload')) {
+                alert('Sie haben keine Berechtigung!');
+                return;
+            }
+
+            const uploadStatus = document.getElementById('uploadStatus');
+            const userLastUpload = 'lastUpload_' + currentUser;
+            const lastUpload = localStorage.getItem(userLastUpload);
+            const now = new Date().getTime();
+
+            if (lastUpload && (now - parseInt(lastUpload)) < 24*60*60*1000) {
+                uploadStatus.style.display = 'block';
+                uploadStatus.innerHTML = '❌ 1 Bild pro 24h!';
+                uploadStatus.style.color = '#d32f2f';
+                return;
+            }
+
+            if (file.size > 5*1024*1024 || !file.type.startsWith('image/')) {
+                uploadStatus.style.display = 'block';
+                uploadStatus.innerHTML = '❌ Ungültige Datei!';
+                uploadStatus.style.color = '#d32f2f';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const imageEntry = {
+                    src: e.target.result,
+                    name: file.name,
+                    size: (file.size / 1024).toFixed(2),
+                    date: new Date().toLocaleString('de-DE'),
+                    uploadedBy: currentUser,
+                    uploadedByName: currentDisplayName
+                };
+
+                let gallery = JSON.parse(localStorage.getItem('jonastalGallery') || '[]');
+                gallery.unshift(imageEntry);
+                localStorage.setItem('jonastalGallery', JSON.stringify(gallery));
+
+                let s3Gallery = JSON.parse(localStorage.getItem('s3Gallery') || '[]');
+                s3Gallery.unshift({ ...imageEntry, folder: 'S3' });
+                localStorage.setItem('s3Gallery', JSON.stringify(s3Gallery));
+
+                localStorage.setItem(userLastUpload, now.toString());
+                renderArchiveGallery();
+
+                uploadStatus.style.display = 'block';
+                uploadStatus.innerHTML = '✅ Erfolgreich hochgeladen!';
+                uploadStatus.style.color = '#4caf50';
+                setTimeout(() => uploadStatus.style.display = 'none', 3000);
+
+                document.getElementById('fileInput').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.addEventListener('load', function() {
+            document.addEventListener('dragstart', function (event) {
+                if (event.target && event.target.closest('.archive-item img')) {
+                    event.preventDefault();
+                }
+            });
+
+            document.addEventListener('contextmenu', function (event) {
+                if (event.target && event.target.closest('.archive-item img, #archiveModalImage')) {
+                    event.preventDefault();
+                }
+            });
+
+            if (!localStorage.getItem('chatMessages')) {
+                localStorage.setItem('chatMessages', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('s3Gallery')) {
+                localStorage.setItem('s3Gallery', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('jonastalGallery')) {
+                localStorage.setItem('jonastalGallery', JSON.stringify([]));
+            }
+
+            renderPublicNews();
+            renderArchiveGallery();
+            updatePublicStatus();
+            setupJonastalUpload();
+
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                const username = localStorage.getItem('currentUser');
+                if (allUsers[username]) {
+                    currentUser = username;
+                    currentRole = allUsers[username].role;
+                    currentDisplayName = allUsers[username].name;
+
+                    if (currentRole === 'admin') {
+                        document.getElementById('memberArea').style.display = 'block';
+                        document.getElementById('publicHome').style.display = 'block';
+                        document.getElementById('waitingBanner').style.display = 'none';
+                        updatePublicStatus();
+                        updateNavigation();
+                        updateUserDisplay();
+                        loadAdminTable();
+                        loadChatMessages();
+                    } else if (currentRole === 'neu') {
+                        document.getElementById('publicHome').style.display = 'block';
+                        document.getElementById('waitingBanner').style.display = 'flex';
+                        updatePublicStatus();
+                        updateUserDisplay();
+                    } else {
+                        document.getElementById('memberArea').style.display = 'block';
+                        document.getElementById('publicHome').style.display = 'block';
+                        updatePublicStatus();
+                        updateNavigation();
+                        updateUserDisplay();
+                        loadChatMessages();
+                    }
+                }
+            } else {
+                showPublicHome();
+            }
+        });
+    </script>
+</body>
+</html>
