@@ -2075,7 +2075,7 @@
             }
         }
 
-        function updateUserRole(username) {
+        async function updateUserRole(username) {
             if (currentRole !== 'admin') {
                 alert('Nur der Vorstand darf Rollen ändern!');
                 return;
@@ -2083,6 +2083,17 @@
 
             const newRole = document.getElementById(`roleSelect_${username}`).value;
             const oldRole = allUsers[username].role;
+
+            if (supabaseClient && currentAuthUserId) {
+                const { error } = await supabaseClient.rpc('set_member_role', {
+                    target_username: username,
+                    new_role: newRole
+                });
+                if (error) {
+                    alert(`Rolle konnte in Supabase nicht geändert werden: ${error.message}`);
+                    return;
+                }
+            }
             
             allUsers[username].role = newRole;
             localStorage.setItem('allUsers', JSON.stringify(allUsers));
