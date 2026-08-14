@@ -2032,7 +2032,7 @@
             }
         }
 
-        function loadAdminTable() {
+        async function loadAdminTable() {
             if (!['admin', 'admin2'].includes(currentRole)) {
                 const tbody = document.getElementById('adminTableBody');
                 if (tbody) tbody.innerHTML = '<tr><td colspan="6">Nur der Vorstand darf Rollen und Moderationen verwalten.</td></tr>';
@@ -2040,12 +2040,30 @@
             }
 
             const tbody = document.getElementById('adminTableBody');
+            const profiles = await loadSupabaseProfiles();
+            const users = Object.keys(allUsers).reduce((result, username) => {
+                result[username] = allUsers[username];
+                return result;
+            }, {});
+
+            if (profiles) {
+                profiles.forEach(profile => {
+                    const localUser = users[profile.username] || {};
+                    users[profile.username] = {
+                        ...localUser,
+                        ...profile,
+                        name: profile.display_name || localUser.name || profile.username
+                    };
+                    allUsers[profile.username] = users[profile.username];
+                });
+            }
+
             tbody.innerHTML = '';
 
-            for (let username in allUsers) {
+            for (let username in users) {
                 if (username === 'admin') continue;
 
-                const user = allUsers[username];
+                const user = users[username];
                 const row = document.createElement('tr');
                 const isNeu = user.role === 'neu';
                 const canModerate = canModerateMember(username);
