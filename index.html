@@ -1228,10 +1228,16 @@
         }
 
         function isChatMuted(username) {
+            if (allUsers[username] && typeof allUsers[username].chat_muted === 'boolean') {
+                return allUsers[username].chat_muted;
+            }
             return !!getModerationList(CHAT_MUTES_KEY)[username];
         }
 
         function isMemberBanned(username) {
+            if (allUsers[username] && typeof allUsers[username].member_banned === 'boolean') {
+                return allUsers[username].member_banned;
+            }
             return !!getModerationList(MEMBER_BANS_KEY)[username];
         }
 
@@ -1267,6 +1273,10 @@
                     alert(`Moderation konnte nicht zentral gespeichert werden: ${error.message}`);
                     return;
                 }
+            }
+            if (allUsers[username]) {
+                if (storageKey === CHAT_MUTES_KEY) allUsers[username].chat_muted = enabled;
+                if (storageKey === MEMBER_BANS_KEY) allUsers[username].member_banned = enabled;
             }
             loadAdminTable();
         }
@@ -1842,6 +1852,8 @@
                     if (profile) {
                         allUsers[username].role = profile.role;
                         allUsers[username].name = profile.display_name || allUsers[username].name;
+                        allUsers[username].chat_muted = profile.chat_muted;
+                        allUsers[username].member_banned = profile.member_banned;
                     }
                 } catch (error) {
                     alert(`Anmeldung fehlgeschlagen: ${error.message}`);
@@ -2067,8 +2079,8 @@
                 const row = document.createElement('tr');
                 const isNeu = user.role === 'neu';
                 const canModerate = canModerateMember(username);
-                const muteLabel = isChatMuted(username) ? 'Chat entmuten' : 'Chat muten';
-                const banLabel = isMemberBanned(username) ? 'Bann aufheben' : 'Bereich bannen';
+                const muteLabel = user.chat_muted ? 'Chat entmuten' : 'Chat muten';
+                const banLabel = user.member_banned ? 'Bann aufheben' : 'Bereich bannen';
                 const moderationActions = canModerate ? `
                     <button class="button-small" onclick="toggleChatMute('${username}')">${muteLabel}</button>
                     <button class="button-small" onclick="toggleMemberBan('${username}')">${banLabel}</button>
@@ -2322,7 +2334,7 @@
                         <div class="chat-text">${msg.text}</div>
                         <div class="chat-time">
                             <span>${msg.time}</span>
-                            ${canDelete ? `<button class="delete-btn" onclick="deleteMessage(${index})">🗑️ Löschen</button>` : ''}
+                            ${canDelete ? `<button class="delete-btn" onclick="deleteMessage(${index}, '${msg.id || ''}')">🗑️ Löschen</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2331,14 +2343,28 @@
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         }
 
-        function deleteMessage(index) {
+        async function deleteMessage(index, messageId) {
             if (currentRole !== 'admin' && currentRole !== 'admin2') {
                 alert('Nur Vorstand darf Nachrichten löschen!');
                 return;
             }
 
             let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
-            messages.splice(index, 1);
+            const message = messages[index];
+            if (!message && !messageId) return;
+
+            if (supabaseClient && currentAuthUserId && messageId) {
+                const { error } = await supabaseClient
+                    .from('chat_messages')
+                    .delete()
+                    .eq('id', messageId);
+                if (error) {
+                    alert(`Nachricht konnte nicht gelöscht werden: ${error.message}`);
+                    return;
+                }
+            }
+
+            if (message) messages.splice(index, 1);
             localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(messages));
             loadChatMessages();
         }
