@@ -1053,7 +1053,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const ADMIN_USER = 'Tyrex';
-        const ADMIN_PASSWORD = '007';
         const ADMIN_AUTH_EMAIL = 'vorstand@sonderbauvorhaben-untertage.de';
         const SUPABASE_URL = 'https://ljoadisajvkaeyhkctkr.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_6wa5Su3gGiHdc-RJQyjA8A_gqyU_hZj';
@@ -1691,18 +1690,15 @@
             const password = document.getElementById('adminPassword').value;
 
             if (username === ADMIN_USER) {
-                if (supabaseClient) {
-                    try {
-                        await signInWithSupabase(username, password);
-                    } catch (error) {
-                        if (password !== ADMIN_PASSWORD) {
-                            alert('Supabase-Anmeldung fehlgeschlagen. Bitte prüfen Sie das Admin-Passwort.');
-                            return;
-                        }
-                        console.warn('Supabase-Adminkonto konnte nicht angemeldet werden; lokale Anmeldung wird verwendet.', error.message);
-                    }
-                } else if (password !== ADMIN_PASSWORD) {
-                    alert('Ungültige Admin-Anmeldedaten!');
+                if (!supabaseClient) {
+                    alert('Supabase ist nicht erreichbar. Eine Admin-Anmeldung ist derzeit nicht möglich.');
+                    return;
+                }
+
+                try {
+                    await signInWithSupabase(username, password);
+                } catch (error) {
+                    alert('Supabase-Anmeldung fehlgeschlagen. Bitte prüfen Sie das Admin-Passwort.');
                     return;
                 }
 
