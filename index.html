@@ -1097,8 +1097,11 @@
 
         function getSupabaseEmail(username) {
             if (username === ADMIN_USER) return ADMIN_AUTH_EMAIL;
-            const safeUsername = username.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
-            return `${safeUsername}@sonderbauvorhaben-untertage.de`;
+            const encodedUsername = btoa(unescape(encodeURIComponent(username)))
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_')
+                .replace(/=+$/, '');
+            return `member-${encodedUsername}@sonderbauvorhaben-untertage.netlify.app`;
         }
 
         async function signInWithSupabase(username, password) {
@@ -1739,8 +1742,8 @@
                 return;
             }
 
-            if (!/^[a-zA-Z0-9._-]{3,40}$/.test(username)) {
-                alert('Der Benutzername darf nur Buchstaben, Zahlen, Punkt, Unterstrich und Bindestrich enthalten (3 bis 40 Zeichen).');
+            if (username.length < 1 || username.length > 80) {
+                alert('Bitte wählen Sie einen Benutzernamen mit 1 bis 80 Zeichen.');
                 return;
             }
 
