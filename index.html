@@ -10,6 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sonderbauvorhaben-untertage.de/">
     <link rel="canonical" href="https://sonderbauvorhaben-untertage.de/">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: https:; frame-src https://drive.google.com; connect-src 'self' https://ljoadisajvkaeyhkctkr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Sonderbauvorhaben-Untertage.de</title>
     <style>
         * {
@@ -695,11 +696,20 @@
 <body>
     <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 2.5em; padding: 20px; border-radius: 8px;">Sonderbauvorhaben-Untertage.de</h1>
 
-    <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <div class="user-info">
             👤 <span id="currentUser"></span> <span id="currentRole" style="background-color: #8B0000; color: white; padding: 3px 8px; border-radius: 3px; margin-left: 10px; font-size: 12px;"></span>
             <button id="editNameBtn" onclick="openEditNameModal()" style="padding: 4px 8px; margin-left: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">✏️ Name ändern</button>
         </div>
+        <label for="presenceStatus" style="display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 20px; font-size: 14px; color: #333;">
+            Mein Status:
+            <select id="presenceStatus" onchange="savePresenceStatus(this.value)" style="padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; background: white;">
+                <option value="online">🟢 Online</option>
+                <option value="away">🟠 Abwesend</option>
+                <option value="dnd">🔴 Bitte nicht stören</option>
+                <option value="invisible">⚪ Unsichtbar</option>
+            </select>
+        </label>
         <button class="logout-button" onclick="logout()" style="position: static; top: auto; right: auto; margin: 0;">Abmelden</button>
     </div>
 
@@ -745,10 +755,11 @@
 
                 <div id="newsEditor" class="news-editor" style="display: none;">
                     <h3>Neuigkeiten / Vereinschat</h3>
+                    <input id="newsEditId" type="hidden" value="">
                     <textarea id="newsText" placeholder="Text eingeben..."></textarea>
                     <input id="newsImageUrl" type="url" placeholder="Bild-URL (optional)">
                     <input id="newsVideoUrl" type="url" placeholder="Video-URL (optional)">
-                    <button class="login-button" type="button" onclick="saveNewsPost()">Veröffentlichen</button>
+                    <button id="newsSubmitBtn" class="login-button" type="button" onclick="saveNewsPost()">Veröffentlichen</button>
                 </div>
 
                 <div id="newsList" class="news-list"></div>
@@ -773,6 +784,7 @@
                 <button class="tab-button active" onclick="openTab(event, 'tab1')">Mitgliederbereich</button>
                 <button class="tab-button" onclick="openTab(event, 'tab2')">Reiter 2</button>
                 <button class="tab-button" onclick="openTab(event, 'tab3')">Reiter 3</button>
+                <button class="tab-button" data-private="members" onclick="openTab(event, 'tab7')" style="display: none;">👥 Mitglieder</button>
                 <button class="tab-button" data-private="archive" onclick="openTab(event, 'tab4')">Archiv</button>
                 <button class="tab-button" data-private="chat" onclick="openTab(event, 'tab6')">💬 Chat</button>
                 <button class="tab-button" id="adminTabBtn" data-private="admin" style="display: none;" onclick="openTab(event, 'tab5')">Admin</button>
@@ -787,19 +799,59 @@
 
             <div id="tab2" class="tab-content">
                 <h2>Reiter 2 - Über uns</h2>
-                <p>Dies ist der zweite Reiter. Hier kannst du Informationen über dich oder dein Projekt einfügen.</p>
-                <p>Du kannst Text, Bilder, oder andere Inhalte hinzufügen.</p>
+                <div id="tab2ContentView">
+                    <p>Dies ist der zweite Reiter. Hier kannst du Informationen über dich oder dein Projekt einfügen.</p>
+                    <p>Du kannst Text, Bilder, oder andere Inhalte hinzufügen.</p>
+                </div>
+                <div id="tab2AdminEditor" style="display: none; margin-top: 20px;">
+                    <div class="form-group">
+                        <label for="tab2TextInput">Inhalt für Reiter 2:</label>
+                        <textarea id="tab2TextInput" rows="6" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; resize: vertical; font: inherit;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="tab2ImageInput">Bild-URL für Reiter 2:</label>
+                        <input type="url" id="tab2ImageInput" placeholder="https://.../bild.jpg" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; font: inherit;">
+                    </div>
+                    <button type="button" class="login-button" onclick="saveTabContent('tab2')">Reiter 2 speichern</button>
+                </div>
             </div>
 
             <div id="tab3" class="tab-content">
                 <h2>Reiter 3 - Service</h2>
-                <p>Dies ist der dritte Reiter. Hier kannst du deine Dienstleistungen präsentieren.</p>
-                <p>Beschreibe, was du anbieten kannst.</p>
+                <div id="tab3ContentView">
+                    <p>Dies ist der dritte Reiter. Hier kannst du deine Dienstleistungen präsentieren.</p>
+                    <p>Beschreibe, was du anbieten kannst.</p>
+                </div>
+                <div id="tab3AdminEditor" style="display: none; margin-top: 20px;">
+                    <div class="form-group">
+                        <label for="tab3TextInput">Inhalt für Reiter 3:</label>
+                        <textarea id="tab3TextInput" rows="6" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; resize: vertical; font: inherit;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="tab3ImageInput">Bild-URL für Reiter 3:</label>
+                        <input type="url" id="tab3ImageInput" placeholder="https://.../bild.jpg" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; font: inherit;">
+                    </div>
+                    <button type="button" class="login-button" onclick="saveTabContent('tab3')">Reiter 3 speichern</button>
+                </div>
             </div>
 
             <div id="tab4" class="tab-content">
                 <h2>Digitales Archiv</h2>
                 <p>Willkommen in unserem digitalen Archiv! Hier findest du alle gespeicherten Dokumente und Dateien.</p>
+
+                <div id="googleDriveSection" style="display: none; background-color: #f0f0f0; border: 2px solid #8B0000; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                    <h3 style="color: #8B0000; margin-top: 0; margin-bottom: 15px;">📁 Google Drive Ordner</h3>
+                    <p style="color: #666; margin-bottom: 15px;">Gemeinsame Ordnerstruktur im Vereins-Google Drive:</p>
+                    <iframe src="https://drive.google.com/embeddedfolderview?id=18mQyEWUjsvsMu_5h-0WaKSNhY03y7zsQ#grid" width="100%" height="600px" style="border: 1px solid #ddd; border-radius: 4px;"></iframe>
+                </div>
+
+                <div id="dokumentBriefkasten" style="display: none; margin-top: 60px; padding: 30px; background-color: #f0f0f0; border: 2px solid #8B0000; border-radius: 8px;">
+                    <h3 style="color: #8B0000; margin-top: 0; margin-bottom: 20px; font-size: 1.3em;">📄 Neues Dokument einreichen</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Reichen Sie neue Dokumente über das Formular ein:</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBl0B3OZLgRiWuaVLy64L-LrvoM6FZk6x4KFuu8sCf6nt_IQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 28px; background-color: #8B0000; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; font-size: 1em;">
+                        📤 Formular öffnen
+                    </a>
+                </div>
 
                 <div style="margin: 20px 0; display: flex; gap: 10px; flex-wrap: wrap;">
                     <button onclick="showArchivFolder('documents')" class="folder-button active" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 Dokumente</button>
@@ -850,7 +902,10 @@
 
             <div id="tab6" class="tab-content">
                 <h2>💬 Vereinschat</h2>
-                <p style="margin-bottom: 20px;">Austausch zwischen Mitgliedern und Vorstand</p>
+                <p style="margin-bottom: 12px;">Austausch zwischen Mitgliedern und Vorstand</p>
+                <p style="margin-bottom: 20px; color: #555; font-size: 14px;">
+                    Hinweis: Der Chat wird dauerhaft im Browser gespeichert und bleibt auch nach Abmeldung und erneutem Anmelden erhalten.
+                </p>
 
                 <div id="chatPermissionError" style="display: none;" class="chat-disabled">
                     <strong>❌ Keine Berechtigung</strong><br>
@@ -869,6 +924,7 @@
             <div id="tab5" class="tab-content">
                 <h2>Admin Panel - Benutzer & Rollen verwalten</h2>
                 <p>Vergeben Sie Rollen an neue Mitglieder oder ändern Sie bestehende Rollen:</p>
+                <button type="button" class="button-small" onclick="migrateLocalMembersToSupabase()" style="margin: 12px 0 20px;">Lokale Mitglieder nach Supabase übertragen</button>
                 <table class="admin-table">
                     <thead>
                         <tr>
@@ -877,9 +933,28 @@
                             <th>Aktuelle Rolle</th>
                             <th>Neue Rolle</th>
                             <th>Aktion</th>
+                            <th>Moderation</th>
                         </tr>
                     </thead>
                     <tbody id="adminTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tab7" class="tab-content">
+                <h2>👥 Mitgliederliste</h2>
+                <p>Hier sehen Sie alle registrierten und angemeldeten Mitglieder des Vereins:</p>
+                <table class="admin-table" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Benutzername</th>
+                            <th>Name</th>
+                            <th>Rolle</th>
+                            <th>Status</th>
+                            <th>Zuletzt gesehen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberListBody">
                     </tbody>
                 </table>
             </div>
@@ -897,14 +972,17 @@
 
         <div id="admin-panel" class="login-panel active">
             <h3 style="text-align: center; margin-bottom: 20px;">Admin Anmeldung</h3>
+            <p style="margin-bottom: 18px; color: #555; line-height: 1.5; text-align: center;">
+                Neue Mitglieder sehen diesen Bereich, aber die Zugangsdaten sind nur dem Vorstand bekannt.
+            </p>
             <form onsubmit="loginAdmin(event)">
                 <div class="form-group">
                     <label for="adminUsername">Benutzername:</label>
-                    <input type="text" id="adminUsername" required placeholder="admin">
+                    <input type="text" id="adminUsername" required placeholder="Vorstand Benutzername">
                 </div>
                 <div class="form-group">
                     <label for="adminPassword">Passwort:</label>
-                    <input type="password" id="adminPassword" required placeholder="admin">
+                    <input type="password" id="adminPassword" required placeholder="Vorstand Passwort">
                 </div>
                 <button type="submit" class="login-button">Als Admin anmelden</button>
             </form>
@@ -915,7 +993,8 @@
             <p style="margin-bottom: 18px; color: #555; line-height: 1.5;">
                 Nach der Registrierung können sich neue Mitglieder mit ihrem eigenen Benutzernamen und Passwort anmelden.<br>
                 Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren.<br>
-                Erst wenn der Vorstand die Rolle aktiviert hat, erhalten sie Zugang zu Chat und digitalem Archiv.
+                Erst wenn der Vorstand die Rolle aktiviert hat, erhalten sie Zugang zu Chat und digitalem Archiv.<br>
+                Der Adminbereich ist für neue Mitglieder sichtbar, aber die Zugangsdaten sind nur dem Vorstand bekannt.
             </p>
             <form onsubmit="loginMember(event)">
                 <div class="form-group">
@@ -943,7 +1022,7 @@
                 <div class="form-group">
                     <label for="newPassword">Passwort:</label>
                     <input type="password" id="newPassword" required placeholder="Bitte eigenes Passwort wählen">
-                    <small style="display: block; margin-top: 8px; color: #666;">Wählen Sie ein eigenes Passwort für Ihren neuen Account.</small>
+                    <small style="display: block; margin-top: 8px; color: #666;">Wählen Sie ein eigenes Passwort mit mindestens 6 Zeichen für Ihren neuen Account.</small>
                 </div>
                 <button type="submit" class="login-button">Registrieren & warten</button>
             </form>
@@ -971,21 +1050,317 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const ADMIN_USER = 'admin';
-        const ADMIN_PASSWORD = 'admin';
+        const ADMIN_USER = 'Tyrex';
+        const ADMIN_PASSWORD = '007';
+        const ADMIN_AUTH_EMAIL = 'vorstand@sonderbauvorhaben-untertage.de';
+        const SUPABASE_URL = 'https://ljoadisajvkaeyhkctkr.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_6wa5Su3gGiHdc-RJQyjA8A_gqyU_hZj';
+        const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
         const NEW_USER_PASSWORD = null;
         const PUBLIC_NEWS_KEY = 'publicNewsPosts';
+        const CHAT_MESSAGES_KEY = 'chatMessages';
+        const TAB_CONTENT_KEY = 'tabContentData';
+        const PRESENCE_STATUS_KEY = 'memberPresenceStatus';
+        const LAST_SEEN_KEY = 'memberLastSeen';
+        const CHAT_MUTES_KEY = 'memberChatMutes';
+        const MEMBER_BANS_KEY = 'memberAreaBans';
+        const BACKUP_INDEX_KEY = 'siteBackupIndex';
+        const BACKUP_PREFIX = 'siteBackup_';
+        const BACKUP_INTERVAL_MS = 14 * 24 * 60 * 60 * 1000;
+        const MAX_LOCAL_BACKUPS = 3;
+
+        const PRESENCE_LABELS = {
+            online: { label: 'Online', icon: '🟢', color: '#198754' },
+            away: { label: 'Abwesend', icon: '🟠', color: '#d97706' },
+            dnd: { label: 'Bitte nicht stören', icon: '🔴', color: '#b42318' },
+            invisible: { label: 'Unsichtbar', icon: '⚪', color: '#6b7280' }
+        };
 
         let allUsers = JSON.parse(localStorage.getItem('allUsers') || '{}');
-        if (!allUsers['admin']) {
-            allUsers['admin'] = { password: 'admin', role: 'admin', name: 'Administrator' };
+        // Entferne alte Admin-Daten und erstelle neue mit neuen Credentials
+        delete allUsers['Tyrex007'];
+        if (!allUsers['Tyrex']) {
+            allUsers['Tyrex'] = { password: '007', role: 'admin', name: 'Vorstand' };
             localStorage.setItem('allUsers', JSON.stringify(allUsers));
         }
 
         let currentUser = null;
         let currentRole = null;
         let currentDisplayName = null;
+        let currentAuthUserId = null;
+        let supabaseProfiles = null;
+        let registrationInProgress = false;
+
+        function getSupabaseEmail(username) {
+            if (username === ADMIN_USER) return ADMIN_AUTH_EMAIL;
+            const safeUsername = username.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+            return `${safeUsername}@sonderbauvorhaben-untertage.de`;
+        }
+
+        async function signInWithSupabase(username, password) {
+            if (!supabaseClient) return null;
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: getSupabaseEmail(username),
+                password
+            });
+            if (error) throw error;
+            currentAuthUserId = data.user.id;
+            return data.user;
+        }
+
+        async function registerWithSupabase(username, password, displayName) {
+            if (!supabaseClient) return null;
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: getSupabaseEmail(username),
+                password,
+                options: { data: { username, display_name: displayName } }
+            });
+            if (error) throw error;
+            currentAuthUserId = data.user ? data.user.id : null;
+            return data.user;
+        }
+
+        async function authenticateMember(username, password, displayName) {
+            try {
+                return await signInWithSupabase(username, password);
+            } catch (signInError) {
+                const user = await registerWithSupabase(username, password, displayName);
+                if (!user) throw signInError;
+                return user;
+            }
+        }
+
+        function getPresenceStatuses() {
+            return JSON.parse(localStorage.getItem(PRESENCE_STATUS_KEY) || '{}');
+        }
+
+        function getLastSeenValues() {
+            return JSON.parse(localStorage.getItem(LAST_SEEN_KEY) || '{}');
+        }
+
+        async function markCurrentUserSeen() {
+            if (!currentUser) return;
+            const lastSeen = getLastSeenValues();
+            lastSeen[currentUser] = new Date().toISOString();
+            localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(lastSeen));
+
+            if (supabaseClient && currentAuthUserId) {
+                const status = getMemberPresence(currentUser);
+                const { error } = await supabaseClient.rpc('update_own_presence', {
+                    new_status: status,
+                    new_last_seen_at: lastSeen[currentUser]
+                });
+                if (error) console.warn('Supabase-Status konnte nicht aktualisiert werden:', error.message);
+            }
+        }
+
+        function getMemberPresence(username) {
+            const statuses = getPresenceStatuses();
+            return PRESENCE_LABELS[statuses[username]] ? statuses[username] : 'online';
+        }
+
+        async function savePresenceStatus(status) {
+            if (!currentUser || !PRESENCE_LABELS[status]) return;
+            const statuses = getPresenceStatuses();
+            statuses[currentUser] = status;
+            localStorage.setItem(PRESENCE_STATUS_KEY, JSON.stringify(statuses));
+            if (supabaseClient && currentAuthUserId) {
+                const { error } = await supabaseClient.rpc('update_own_presence', {
+                    new_status: status,
+                    new_last_seen_at: new Date().toISOString()
+                });
+                if (error) console.warn('Supabase-Status konnte nicht gespeichert werden:', error.message);
+            }
+            loadMemberList();
+        }
+
+        async function loadSupabaseProfiles() {
+            if (!supabaseClient || !currentAuthUserId) return null;
+            const { data, error } = await supabaseClient
+                .from('profiles')
+                .select('id, username, display_name, role, presence_status, last_seen_at, chat_muted, member_banned')
+                .order('username');
+            if (error) {
+                console.warn('Supabase-Mitglieder konnten nicht geladen werden:', error.message);
+                return null;
+            }
+            supabaseProfiles = data || [];
+            return supabaseProfiles;
+        }
+
+        async function loadCurrentSupabaseProfile() {
+            if (!supabaseClient || !currentAuthUserId) return null;
+            const { data, error } = await supabaseClient
+                .from('profiles')
+                .select('id, username, display_name, role, presence_status, last_seen_at, chat_muted, member_banned')
+                .eq('id', currentAuthUserId)
+                .maybeSingle();
+            if (error) {
+                console.warn('Eigenes Supabase-Profil konnte nicht geladen werden:', error.message);
+                return null;
+            }
+            return data;
+        }
+
+        function formatLastSeen(value) {
+            if (!value) return 'Noch nicht gesehen';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return 'Noch nicht gesehen';
+            return date.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+        }
+
+        function getModerationList(storageKey) {
+            return JSON.parse(localStorage.getItem(storageKey) || '{}');
+        }
+
+        function isChatMuted(username) {
+            return !!getModerationList(CHAT_MUTES_KEY)[username];
+        }
+
+        function isMemberBanned(username) {
+            return !!getModerationList(MEMBER_BANS_KEY)[username];
+        }
+
+        function canModerateMember(username) {
+            return ['admin', 'admin2'].includes(currentRole)
+                && username !== currentUser
+                && allUsers[username]
+                && !['admin', 'admin2'].includes(allUsers[username].role);
+        }
+
+        async function setModerationState(storageKey, username, enabled) {
+            if (!canModerateMember(username)) {
+                alert('Dieser Benutzer kann nicht moderiert werden.');
+                return;
+            }
+
+            const entries = getModerationList(storageKey);
+            if (enabled) {
+                entries[username] = new Date().toISOString();
+            } else {
+                delete entries[username];
+            }
+            localStorage.setItem(storageKey, JSON.stringify(entries));
+            if (supabaseClient && currentAuthUserId) {
+                const muted = storageKey === CHAT_MUTES_KEY ? enabled : isChatMuted(username);
+                const banned = storageKey === MEMBER_BANS_KEY ? enabled : isMemberBanned(username);
+                const { error } = await supabaseClient.rpc('set_member_moderation', {
+                    target_username: username,
+                    mute_chat: muted,
+                    ban_member: banned
+                });
+                if (error) {
+                    alert(`Moderation konnte nicht zentral gespeichert werden: ${error.message}`);
+                    return;
+                }
+            }
+            loadAdminTable();
+        }
+
+        async function toggleChatMute(username) {
+            await setModerationState(CHAT_MUTES_KEY, username, !isChatMuted(username));
+        }
+
+        async function toggleMemberBan(username) {
+            await setModerationState(MEMBER_BANS_KEY, username, !isMemberBanned(username));
+        }
+        async function migrateLocalMembersToSupabase() {
+            if (currentRole !== 'admin' || !supabaseClient) {
+                alert('Nur der Hauptadmin kann lokale Mitglieder übertragen.');
+                return;
+            }
+
+            const { data: sessionData } = await supabaseClient.auth.getSession();
+            const accessToken = sessionData.session ? sessionData.session.access_token : null;
+            if (!accessToken) {
+                alert('Bitte zuerst erneut mit dem Supabase-Admin anmelden.');
+                return;
+            }
+
+            const members = Object.entries(allUsers)
+                .filter(([username]) => username !== ADMIN_USER)
+                .map(([username, user]) => ({
+                    username,
+                    password: user.password,
+                    displayName: user.name || username,
+                    role: user.role || 'neu'
+                }));
+
+            if (!members.length) {
+                alert('Es wurden keine lokalen Mitglieder zur Übertragung gefunden.');
+                return;
+            }
+
+            const button = document.querySelector('#tab5 button[onclick="migrateLocalMembersToSupabase()"]');
+            if (button) {
+                button.disabled = true;
+                button.textContent = 'Übertragung läuft ...';
+            }
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/index-ts`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify({ members })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Übertragung fehlgeschlagen.');
+                alert(`Übertragung abgeschlossen: ${result.created} neu angelegt, ${result.updated} aktualisiert.`);
+                await loadSupabaseProfiles();
+                loadMemberList();
+            } catch (error) {
+                alert(`Übertragung fehlgeschlagen: ${error.message}`);
+            } finally {
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = 'Lokale Mitglieder nach Supabase übertragen';
+                }
+            }
+        }
+
+        function showAccessBlockedMessage(message) {
+            document.getElementById('publicHome').style.display = 'block';
+            document.getElementById('memberArea').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('waitingBanner').style.display = 'flex';
+            document.getElementById('waitingBanner').innerHTML = `<strong>Zugang gesperrt</strong><span>${message}</span>`;
+        }
+
+        function createAutomaticBackup() {
+            const now = Date.now();
+            let backupIndex = JSON.parse(localStorage.getItem(BACKUP_INDEX_KEY) || '[]');
+            const lastBackup = backupIndex.length ? backupIndex[backupIndex.length - 1] : 0;
+            if (now - lastBackup < BACKUP_INTERVAL_MS) return;
+
+            const data = {};
+            for (let index = 0; index < localStorage.length; index++) {
+                const key = localStorage.key(index);
+                if (key && key !== BACKUP_INDEX_KEY && !key.startsWith(BACKUP_PREFIX)) {
+                    data[key] = localStorage.getItem(key);
+                }
+            }
+
+            const backupKey = BACKUP_PREFIX + now;
+            try {
+                localStorage.setItem(backupKey, JSON.stringify({ createdAt: new Date(now).toISOString(), data }));
+                backupIndex.push(now);
+                backupIndex = backupIndex.slice(-MAX_LOCAL_BACKUPS);
+                localStorage.setItem(BACKUP_INDEX_KEY, JSON.stringify(backupIndex));
+
+                const obsoleteBackupKeys = Object.keys(localStorage).filter(key => key.startsWith(BACKUP_PREFIX) && !backupIndex.includes(Number(key.slice(BACKUP_PREFIX.length))));
+                obsoleteBackupKeys.forEach(key => localStorage.removeItem(key));
+                console.log(`✓ Automatisches Backup erstellt: ${new Date(now).toLocaleString('de-DE')}`);
+            } catch (error) {
+                console.warn('⚠ Automatisches Backup konnte nicht gespeichert werden:', error);
+            }
+        }
 
         const PERMISSIONS = {
             'admin': ['read', 'upload', 'delete_own', 'delete_any', 'manage_roles', 'chat', 'delete_messages'],
@@ -1087,17 +1462,124 @@
                 return;
             }
 
-            list.innerHTML = posts.map(post => `
-                <article class="news-card">
-                    <div class="news-header">
-                        <strong>${post.author}</strong>
-                        <span>${post.date}</span>
-                    </div>
-                    <div class="news-body">${post.text ? `<p>${post.text}</p>` : ''}</div>
-                    ${post.imageUrl ? `<img src="${post.imageUrl}" alt="Vereinsbild">` : ''}
-                    ${post.videoUrl ? `<video controls><source src="${post.videoUrl}" type="video/mp4"></video>` : ''}
-                </article>
-            `).join('');
+            list.innerHTML = posts.map(post => {
+                const canManage = ['admin', 'admin2'].includes(currentRole);
+                return `
+                    <article class="news-card">
+                        <div class="news-header">
+                            <strong>${post.author}</strong>
+                            <span>${post.date}</span>
+                        </div>
+                        <div class="news-body">${post.text ? `<p>${post.text}</p>` : ''}</div>
+                        ${post.imageUrl ? `<img src="${post.imageUrl}" alt="Vereinsbild">` : ''}
+                        ${post.videoUrl ? `<video controls><source src="${post.videoUrl}" type="video/mp4"></video>` : ''}
+                        ${canManage ? `
+                            <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px;">
+                                <button type="button" style="padding: 6px 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="editNewsPost('${post.id}')">Bearbeiten</button>
+                                <button type="button" style="padding: 6px 12px; background: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="deleteNewsPost('${post.id}')">Löschen</button>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function editNewsPost(id) {
+            if (!['admin', 'admin2'].includes(currentRole)) {
+                alert('Nur Vorstand darf Beiträge bearbeiten!');
+                return;
+            }
+
+            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+            const post = posts.find(item => String(item.id) === String(id));
+            if (!post) return;
+
+            document.getElementById('newsEditId').value = post.id;
+            document.getElementById('newsText').value = post.text || '';
+            document.getElementById('newsImageUrl').value = post.imageUrl || '';
+            document.getElementById('newsVideoUrl').value = post.videoUrl || '';
+            document.getElementById('newsSubmitBtn').textContent = 'Beitrag aktualisieren';
+            document.getElementById('newsText').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function deleteNewsPost(id) {
+            if (!['admin', 'admin2'].includes(currentRole)) {
+                alert('Nur Vorstand darf Beiträge löschen!');
+                return;
+            }
+
+            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+            const filteredPosts = posts.filter(item => String(item.id) !== String(id));
+            localStorage.setItem(PUBLIC_NEWS_KEY, JSON.stringify(filteredPosts));
+            renderPublicNews();
+
+            if (document.getElementById('newsEditId').value === String(id)) {
+                document.getElementById('newsEditId').value = '';
+                document.getElementById('newsSubmitBtn').textContent = 'Veröffentlichen';
+                document.getElementById('newsText').value = '';
+                document.getElementById('newsImageUrl').value = '';
+                document.getElementById('newsVideoUrl').value = '';
+            }
+        }
+
+        function getTabContentDefaults(tabKey) {
+            if (tabKey === 'tab2') {
+                return {
+                    text: 'Dies ist der zweite Reiter. Hier kannst du Informationen über dich oder dein Projekt einfügen.',
+                    imageUrl: ''
+                };
+            }
+            if (tabKey === 'tab3') {
+                return {
+                    text: 'Dies ist der dritte Reiter. Hier kannst du deine Dienstleistungen präsentieren.',
+                    imageUrl: ''
+                };
+            }
+            return { text: '', imageUrl: '' };
+        }
+
+        function renderTabSectionContent() {
+            const stored = JSON.parse(localStorage.getItem(TAB_CONTENT_KEY) || '{}');
+
+            ['tab2', 'tab3'].forEach(tabKey => {
+                const data = stored[tabKey] || getTabContentDefaults(tabKey);
+                const view = document.getElementById(`${tabKey}ContentView`);
+                const input = document.getElementById(`${tabKey}TextInput`);
+                const imageInput = document.getElementById(`${tabKey}ImageInput`);
+                const editor = document.getElementById(`${tabKey}AdminEditor`);
+                const canEdit = ['admin', 'admin2'].includes(currentRole);
+
+                if (view) {
+                    view.innerHTML = `
+                        <p>${data.text || ''}</p>
+                        ${data.imageUrl ? `<img src="${data.imageUrl}" alt="${tabKey} Bild" style="max-width: 100%; margin-top: 15px; border-radius: 8px;">` : ''}
+                    `;
+                }
+
+                if (input) input.value = data.text || '';
+                if (imageInput) imageInput.value = data.imageUrl || '';
+                if (editor) editor.style.display = canEdit ? 'block' : 'none';
+            });
+        }
+
+        function saveTabContent(tabKey) {
+            if (!['admin', 'admin2'].includes(currentRole)) {
+                alert('Nur Admins dürfen Inhalte in Reiter 2 und 3 bearbeiten!');
+                return;
+            }
+
+            const textInput = document.getElementById(`${tabKey}TextInput`);
+            const imageInput = document.getElementById(`${tabKey}ImageInput`);
+            const stored = JSON.parse(localStorage.getItem(TAB_CONTENT_KEY) || '{}');
+
+            stored[tabKey] = {
+                text: textInput ? textInput.value.trim() : '',
+                imageUrl: imageInput ? imageInput.value.trim() : ''
+            };
+
+            localStorage.setItem(TAB_CONTENT_KEY, JSON.stringify(stored));
+            renderTabSectionContent();
+            alert(`Inhalt für ${tabKey === 'tab2' ? 'Reiter 2' : 'Reiter 3'} gespeichert.`);
         }
 
         function saveNewsPost() {
@@ -1109,27 +1591,44 @@
             const text = document.getElementById('newsText').value.trim();
             const imageUrl = document.getElementById('newsImageUrl').value.trim();
             const videoUrl = document.getElementById('newsVideoUrl').value.trim();
+            const editId = document.getElementById('newsEditId').value;
 
             if (!text && !imageUrl && !videoUrl) {
                 alert('Bitte geben Sie einen Text oder ein Bild/Video an.');
                 return;
             }
 
-            const post = {
-                author: currentDisplayName || 'Vorstand',
-                text: text,
-                imageUrl: imageUrl,
-                videoUrl: videoUrl,
-                date: new Date().toLocaleString('de-DE')
-            };
-
             const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
-            posts.unshift(post);
+            if (editId) {
+                const index = posts.findIndex(item => String(item.id) === String(editId));
+                if (index !== -1) {
+                    posts[index] = {
+                        ...posts[index],
+                        author: currentDisplayName || 'Vorstand',
+                        text: text,
+                        imageUrl: imageUrl,
+                        videoUrl: videoUrl,
+                        date: new Date().toLocaleString('de-DE')
+                    };
+                }
+            } else {
+                posts.unshift({
+                    id: Date.now().toString() + Math.random().toString(16).slice(2),
+                    author: currentDisplayName || 'Vorstand',
+                    text: text,
+                    imageUrl: imageUrl,
+                    videoUrl: videoUrl,
+                    date: new Date().toLocaleString('de-DE')
+                });
+            }
+
             localStorage.setItem(PUBLIC_NEWS_KEY, JSON.stringify(posts));
 
+            document.getElementById('newsEditId').value = '';
             document.getElementById('newsText').value = '';
             document.getElementById('newsImageUrl').value = '';
             document.getElementById('newsVideoUrl').value = '';
+            document.getElementById('newsSubmitBtn').textContent = 'Veröffentlichen';
             renderPublicNews();
         }
 
@@ -1175,15 +1674,37 @@
             }
         }
 
-        function loginAdmin(event) {
+        async function loginAdmin(event) {
             event.preventDefault();
             const username = document.getElementById('adminUsername').value;
             const password = document.getElementById('adminPassword').value;
 
-            if (username === ADMIN_USER && password === ADMIN_PASSWORD) {
+            if (username === ADMIN_USER) {
+                if (supabaseClient) {
+                    try {
+                        await signInWithSupabase(username, password);
+                    } catch (error) {
+                        if (password !== ADMIN_PASSWORD) {
+                            alert('Supabase-Anmeldung fehlgeschlagen. Bitte prüfen Sie das Admin-Passwort.');
+                            return;
+                        }
+                        console.warn('Supabase-Adminkonto konnte nicht angemeldet werden; lokale Anmeldung wird verwendet.', error.message);
+                    }
+                } else if (password !== ADMIN_PASSWORD) {
+                    alert('Ungültige Admin-Anmeldedaten!');
+                    return;
+                }
+
                 currentUser = username;
                 currentRole = 'admin';
                 currentDisplayName = 'Administrator';
+                
+                // Speichere Admin-Session persistent
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', username);
+                localStorage.setItem('currentRole', 'admin');
+                localStorage.setItem('currentDisplayName', 'Administrator');
+                
                 document.getElementById('loginContainer').style.display = 'none';
                 document.getElementById('publicHome').style.display = 'block';
                 document.getElementById('memberArea').style.display = 'block';
@@ -1191,18 +1712,20 @@
                 updatePublicStatus();
                 updateNavigation();
                 updateUserDisplay();
-                loadAdminTable();
-                loadChatMessages();
-                renderPublicNews();
-                localStorage.setItem('isLoggedIn', 'true');
-                localStorage.setItem('currentUser', username);
+                
+                // Lade alle Daten für den Admin
+                loadAllDataForUser();
+                
+                console.log(`✓ Admin-Anmeldung erfolgreich: ${currentDisplayName}`);
             } else {
                 alert('Ungültige Admin-Anmeldedaten!');
             }
         }
 
-        function registerNewUser(event) {
+        async function registerNewUser(event) {
             event.preventDefault();
+            if (registrationInProgress) return;
+
             const username = document.getElementById('newUsername').value.trim();
             const password = document.getElementById('newPassword').value;
 
@@ -1211,14 +1734,50 @@
                 return;
             }
 
-            if (!password || password.length < 4) {
-                alert('Bitte wählen Sie ein eigenes Passwort mit mindestens 4 Zeichen.');
+            if (!password || password.length < 6) {
+                alert('Bitte wählen Sie ein eigenes Passwort mit mindestens 6 Zeichen.');
+                return;
+            }
+
+            if (!/^[a-zA-Z0-9._-]{3,40}$/.test(username)) {
+                alert('Der Benutzername darf nur Buchstaben, Zahlen, Punkt, Unterstrich und Bindestrich enthalten (3 bis 40 Zeichen).');
                 return;
             }
 
             if (allUsers[username]) {
                 alert('Dieser Benutzername existiert bereits!');
                 return;
+            }
+
+            registrationInProgress = true;
+            const submitButton = document.querySelector('#register-panel button[type="submit"]');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Registrierung läuft ...';
+            }
+
+            if (supabaseClient) {
+                try {
+                    await registerWithSupabase(username, password, username);
+                } catch (error) {
+                    const errorMessage = (error.message || '').toLowerCase();
+                    const isRateLimited = error.status === 429 || errorMessage.includes('rate limit');
+                    const isPasswordTooShort = errorMessage.includes('password') && (errorMessage.includes('6') || errorMessage.includes('short'));
+                    const isExistingUser = errorMessage.includes('already registered') || errorMessage.includes('already been registered');
+                    alert(isRateLimited
+                        ? 'Supabase begrenzt gerade weitere Versuche. Bitte warten Sie etwas und versuchen Sie die Registrierung danach einmal erneut.'
+                        : isPasswordTooShort
+                            ? 'Das Passwort muss bei Supabase mindestens 6 Zeichen lang sein.'
+                            : isExistingUser
+                                ? 'Dieser Benutzer ist in Supabase bereits registriert. Bitte verwenden Sie einen anderen Benutzernamen.'
+                        : `Registrierung in Supabase fehlgeschlagen: ${error.message}`);
+                    registrationInProgress = false;
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.textContent = 'Registrieren & warten';
+                    }
+                    return;
+                }
             }
 
             allUsers[username] = {
@@ -1234,14 +1793,17 @@
             document.getElementById('memberArea').style.display = 'none';
             document.getElementById('publicHome').style.display = 'block';
             document.getElementById('waitingBanner').style.display = 'block';
-            document.getElementById('waitingBanner').innerHTML = '<strong>Registrierung erfolgreich.</strong><span>Ihr Konto wurde angelegt und wartet auf Freigabe durch den Vorstand. Die Wartezeit bis zur Freischaltung kann je nach Prüfung variieren. Danach melden Sie sich mit Ihrem eigenen Benutzernamen und Passwort im Mitgliederbereich an.</span>';
+            document.getElementById('waitingBanner').innerHTML = '<strong>Registrierung erfolgreich.</strong><span>Ihr Konto wurde angelegt und wartet auf Freigabe durch den Vorstand. Die Wartezeit bis zur Freischaltung kann je nach Prüfung variieren. Nach der Freigabe müssen Sie sich nicht erneut anmelden - Sie werden automatisch angemeldet, sobald Sie die Website öffnen.</span>';
             updatePublicStatus();
             renderPublicNews();
 
-            alert('Registrierung erfolgreich! Sie können sich jetzt mit Ihrem eigenen Benutzernamen und Passwort anmelden, sobald der Vorstand Ihre Rolle freigegeben hat.');
+            console.log(`✓ Neue Benutzer registriert: ${username} (wartet auf Freigabe)`);
+
+            alert('Registrierung erfolgreich! Sie warten jetzt auf die Freigabe durch den Vorstand. Nach der Freigabe werden Sie automatisch angemeldet, wenn Sie die Website besuchen.');
+            registrationInProgress = false;
         }
 
-        function loginMember(event) {
+        async function loginMember(event) {
             event.preventDefault();
             const username = document.getElementById('memberUsername').value.trim();
             const password = document.getElementById('memberPassword').value;
@@ -1256,9 +1818,39 @@
                 return;
             }
 
+            if (isMemberBanned(username)) {
+                showAccessBlockedMessage('Der Zugang zum Mitgliederbereich wurde durch den Vorstand dauerhaft gesperrt.');
+                return;
+            }
+
+            if (supabaseClient) {
+                try {
+                    await authenticateMember(username, password, allUsers[username].name);
+                    const profile = await loadCurrentSupabaseProfile();
+                    if (profile && profile.member_banned) {
+                        await supabaseClient.auth.signOut();
+                        showAccessBlockedMessage('Der Zugang zum Mitgliederbereich wurde durch den Vorstand dauerhaft gesperrt.');
+                        return;
+                    }
+                    if (profile) {
+                        allUsers[username].role = profile.role;
+                        allUsers[username].name = profile.display_name || allUsers[username].name;
+                    }
+                } catch (error) {
+                    alert(`Anmeldung fehlgeschlagen: ${error.message}`);
+                    return;
+                }
+            }
+
             currentUser = username;
             currentRole = allUsers[username].role;
             currentDisplayName = allUsers[username].name;
+
+            // Speichere Login Session persistent
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', username);
+            localStorage.setItem('currentRole', currentRole);
+            localStorage.setItem('currentDisplayName', currentDisplayName);
 
             document.getElementById('loginContainer').style.display = 'none';
             document.getElementById('memberArea').style.display = 'block';
@@ -1274,23 +1866,23 @@
             updateNavigation();
             updateUserDisplay();
             updatePublicStatus();
-            renderPublicNews();
+            
+            // Lade alle Daten für den Benutzer
+            loadAllDataForUser();
 
-            if (['admin', 'admin2', 'ordentlich'].includes(currentRole)) {
-                loadChatMessages();
-                if (currentRole === 'admin') loadAdminTable();
-            }
-
-            localStorage.setItem('isLoggedIn', 'true');
-            localStorage.setItem('currentUser', username);
+            console.log(`✓ Anmeldung erfolgreich: ${currentDisplayName} (${currentRole})`);
         }
 
         function updateUserDisplay() {
+            markCurrentUserSeen();
             document.getElementById('currentUser').textContent = `${currentDisplayName} (${currentUser})`;
             const roleLabel = ROLE_LABELS[currentRole] || 'Unbekannt';
             document.getElementById('currentRole').textContent = roleLabel;
             document.getElementById('userBar').style.display = 'flex';
             document.getElementById('memberArea').style.display = 'block';
+            const presenceStatus = document.getElementById('presenceStatus');
+            if (presenceStatus) presenceStatus.value = getMemberPresence(currentUser);
+            renderTabSectionContent();
             
             // Nur Admins können ihren Namen ändern
             const editNameBtn = document.getElementById('editNameBtn');
@@ -1299,35 +1891,115 @@
             }
         }
 
-        function logout() {
+        async function logout() {
+            const username = currentUser;
+            if (supabaseClient) await supabaseClient.auth.signOut();
             currentUser = null;
             currentRole = null;
             currentDisplayName = null;
+            currentAuthUserId = null;
             document.getElementById('memberArea').style.display = 'none';
             document.getElementById('userBar').style.display = 'none';
             document.getElementById('loginContainer').style.display = 'none';
             document.getElementById('publicHome').style.display = 'block';
             document.getElementById('waitingBanner').style.display = 'none';
             updatePublicStatus();
+            
+            // Lösche Session aus localStorage
             localStorage.removeItem('isLoggedIn');
             localStorage.removeItem('currentUser');
+            localStorage.removeItem('currentRole');
+            localStorage.removeItem('currentDisplayName');
+            
             renderPublicNews();
+            renderTabSectionContent();
+            
+            console.log(`✓ Abmeldung erfolgreich: ${username}`);
+        }
+
+        async function loadMemberList() {
+            const tbody = document.getElementById('memberListBody');
+            if (!tbody) return;
+
+            // Prüfe Berechtigung
+            if (!['admin', 'admin2', 'ordentlich', 'foerder'].includes(currentRole)) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Keine Berechtigung zur Ansicht der Mitgliederliste.</td></tr>';
+                return;
+            }
+
+            const profiles = await loadSupabaseProfiles();
+            const users = Object.keys(allUsers).reduce((result, username) => {
+                result[username] = allUsers[username];
+                return result;
+            }, {});
+
+            if (profiles) {
+                profiles.forEach(profile => {
+                    const localUser = users[profile.username] || {};
+                    users[profile.username] = {
+                        ...localUser,
+                        ...profile,
+                        name: profile.display_name || localUser.name || profile.username
+                    };
+                });
+            }
+
+            tbody.innerHTML = '';
+            let memberCount = 0;
+
+            for (let username in users) {
+                const user = users[username];
+                const row = document.createElement('tr');
+                const presence = user.presence_status || getMemberPresence(username);
+                const presenceInfo = PRESENCE_LABELS[presence];
+                
+                // Bestimme Status
+                let statusText = '';
+                let statusColor = '';
+                if (user.role === 'neu') {
+                    statusText = '⏳ Wartend';
+                    statusColor = '#f0ad4e';
+                } else if (user.role === 'admin' || user.role === 'admin2') {
+                    statusText = '👨‍💼 Vorstand';
+                    statusColor = '#8B0000';
+                } else {
+                    statusText = '✅ Aktiv';
+                    statusColor = '#28a745';
+                }
+
+                row.innerHTML = `
+                    <td><strong>${username}</strong></td>
+                    <td>${user.name || user.display_name || '-'}</td>
+                    <td>${ROLE_LABELS[user.role] || 'Unbekannt'}</td>
+                    <td><span style="color: ${statusColor}; font-weight: bold;">${statusText}</span></td>
+                    <td><span style="color: ${presenceInfo.color}; font-weight: bold;">${presenceInfo.icon} ${presenceInfo.label}</span><br><small style="color: #666;">${formatLastSeen(user.last_seen_at || getLastSeenValues()[username])}</small></td>
+                `;
+                tbody.appendChild(row);
+                memberCount++;
+            }
+
+            if (memberCount === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Keine Mitglieder gefunden.</td></tr>';
+            }
         }
 
         function updateNavigation() {
             const archiveBtn = document.querySelector('[data-private="archive"]');
             const chatBtn = document.querySelector('[data-private="chat"]');
             const adminBtn = document.querySelector('[data-private="admin"]');
+            const membersBtn = document.querySelector('[data-private="members"]');
 
             const canAccessArchive = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
             const canAccessChat = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-            const canAccessAdmin = currentRole === 'admin';
+            const canAccessAdmin = ['admin', 'admin2'].includes(currentRole);
+            const canAccessMembers = ['admin', 'admin2', 'ordentlich', 'foerder'].includes(currentRole);
 
             if (archiveBtn) archiveBtn.style.display = canAccessArchive ? 'inline-block' : 'none';
             if (chatBtn) chatBtn.style.display = canAccessChat ? 'inline-block' : 'none';
             if (adminBtn) adminBtn.style.display = canAccessAdmin ? 'inline-block' : 'none';
+            if (membersBtn) membersBtn.style.display = canAccessMembers ? 'inline-block' : 'none';
 
-            if (!canAccessArchive && !canAccessChat && !canAccessAdmin && currentRole === 'neu') {
+            if (!canAccessArchive && !canAccessChat && !canAccessAdmin && !canAccessMembers && currentRole === 'neu') {
                 document.getElementById('waitingBanner').style.display = 'flex';
             }
         }
@@ -1354,9 +2026,9 @@
         }
 
         function loadAdminTable() {
-            if (currentRole !== 'admin') {
+            if (!['admin', 'admin2'].includes(currentRole)) {
                 const tbody = document.getElementById('adminTableBody');
-                if (tbody) tbody.innerHTML = '<tr><td colspan="5">Nur der Vorstand darf Rollen verwalten.</td></tr>';
+                if (tbody) tbody.innerHTML = '<tr><td colspan="6">Nur der Vorstand darf Rollen und Moderationen verwalten.</td></tr>';
                 return;
             }
 
@@ -1369,6 +2041,13 @@
                 const user = allUsers[username];
                 const row = document.createElement('tr');
                 const isNeu = user.role === 'neu';
+                const canModerate = canModerateMember(username);
+                const muteLabel = isChatMuted(username) ? 'Chat entmuten' : 'Chat muten';
+                const banLabel = isMemberBanned(username) ? 'Bann aufheben' : 'Bereich bannen';
+                const moderationActions = canModerate ? `
+                    <button class="button-small" onclick="toggleChatMute('${username}')">${muteLabel}</button>
+                    <button class="button-small" onclick="toggleMemberBan('${username}')">${banLabel}</button>
+                ` : '<span style="color: #999;">Nicht möglich</span>';
 
                 row.innerHTML = `
                     <td><strong>${username}</strong></td>
@@ -1383,6 +2062,7 @@
                         </select>
                     </td>
                     <td><button class="button-small" onclick="updateUserRole('${username}')">Speichern</button></td>
+                    <td>${moderationActions}</td>
                 `;
                 tbody.appendChild(row);
             }
@@ -1395,24 +2075,57 @@
             }
 
             const newRole = document.getElementById(`roleSelect_${username}`).value;
+            const oldRole = allUsers[username].role;
+            
             allUsers[username].role = newRole;
             localStorage.setItem('allUsers', JSON.stringify(allUsers));
             loadAdminTable();
             updatePublicStatus();
+            
+            // Zeige Bestätigung an
+            const roleChange = `${ROLE_LABELS[oldRole]} → ${ROLE_LABELS[newRole]}`;
             alert(`Rolle für ${username} geändert zu: ${ROLE_LABELS[newRole]}`);
+            console.log(`✓ Rolle aktualisiert: ${username} (${roleChange})`);
 
+            // Wenn dieser Benutzer gerade angemeldet ist, aktualisiere die Session
             if (currentUser === username) {
                 currentRole = newRole;
-                updateNavigation();
-                updateUserDisplay();
-                if (newRole === 'neu') {
+                
+                // Aktualisiere Session Storage
+                localStorage.setItem('currentRole', newRole);
+                
+                console.log(`✓ Session des angemeldeten Benutzers aktualisiert: ${username} → ${newRole}`);
+
+                // Aktualisiere UI basierend auf neuer Rolle
+                if (newRole === 'ordentlich' || newRole === 'foerder') {
+                    // Benutzer wurde freigegebenen - zeige Mitgliederbereich
+                    document.getElementById('memberArea').style.display = 'block';
+                    document.getElementById('publicHome').style.display = 'block';
+                    document.getElementById('waitingBanner').style.display = 'none';
+                    document.getElementById('loginContainer').style.display = 'none';
+                    updateNavigation();
+                    updateUserDisplay();
+                    loadChatMessages();
+                    renderPublicNews();
+                    alert(`🎉 Herzlichen Glückwunsch! Sie wurden freigegeben und haben jetzt Zugriff auf alle Inhalte!`);
+                } else if (newRole === 'neu') {
+                    // Zurück auf Wartebereich
                     document.getElementById('memberArea').style.display = 'none';
                     document.getElementById('publicHome').style.display = 'block';
                     document.getElementById('waitingBanner').style.display = 'flex';
-                } else {
+                    document.getElementById('loginContainer').style.display = 'none';
+                    updateUserDisplay();
+                } else if (newRole === 'admin' || newRole === 'admin2') {
+                    // Wurde Admin
                     document.getElementById('memberArea').style.display = 'block';
+                    document.getElementById('publicHome').style.display = 'block';
                     document.getElementById('waitingBanner').style.display = 'none';
+                    updateNavigation();
+                    updateUserDisplay();
+                    updatePublicStatus();
+                    loadAdminTable();
                     loadChatMessages();
+                    renderPublicNews();
                 }
             }
         }
@@ -1440,14 +2153,41 @@
             document.getElementById(tabName).classList.add('active');
             evt.currentTarget.classList.add('active');
 
+            // Zeige Google Drive und Dokumenten-Briefkasten für ordentliche Mitglieder und Admins
+            if (tabName === 'tab4') {
+                const googleDriveSection = document.getElementById('googleDriveSection');
+                const dokumentBriefkasten = document.getElementById('dokumentBriefkasten');
+                const isAuthorized = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+                
+                console.log(`📦 Archiv-Reiter geöffnet - Rolle: ${currentRole}, Berechtigung: ${isAuthorized}`);
+                
+                if (googleDriveSection) {
+                    googleDriveSection.style.display = isAuthorized ? 'block' : 'none';
+                    console.log(`  → Google Drive: ${isAuthorized ? 'SICHTBAR' : 'versteckt'}`);
+                }
+                if (dokumentBriefkasten) {
+                    dokumentBriefkasten.style.display = isAuthorized ? 'block' : 'none';
+                    console.log(`  → Dokumenten-Briefkasten: ${isAuthorized ? 'SICHTBAR' : 'versteckt'}`);
+                }
+            }
+
             if (tabName === 'tab6') {
                 loadChatMessages();
             }
+
+            if (tabName === 'tab7') {
+                loadMemberList();
+            }
         }
 
-        function sendMessage() {
+        async function sendMessage() {
             if (!hasPermission('chat')) {
                 alert('Sie haben keine Berechtigung zu chatten!');
+                return;
+            }
+
+            if (isChatMuted(currentUser)) {
+                alert('Sie wurden dauerhaft für den Vereinschat stummgeschaltet.');
                 return;
             }
 
@@ -1456,27 +2196,40 @@
 
             if (!message) return;
 
-            let messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
-            messages.push({
+            let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
+            const localMessage = {
                 author: currentDisplayName,
                 username: currentUser,
                 text: message,
                 time: new Date().toLocaleString('de-DE'),
                 role: currentRole
-            });
+            };
 
-            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            if (supabaseClient && currentAuthUserId) {
+                const { error } = await supabaseClient.from('chat_messages').insert({
+                    author_id: currentAuthUserId,
+                    message
+                });
+                if (error) {
+                    alert(`Nachricht konnte nicht zentral gespeichert werden: ${error.message}`);
+                    return;
+                }
+            }
+
+            messages.push(localMessage);
+
+            localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(messages));
             input.value = '';
             loadChatMessages();
         }
 
-        function loadChatMessages() {
+        async function loadChatMessages() {
             const chatContainer = document.getElementById('chatContainer');
             const chatPermissionError = document.getElementById('chatPermissionError');
             const chatInputArea = chatContainer ? chatContainer.querySelector('.chat-input-area') : null;
 
             const canRead = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-            const canWrite = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+            const canWrite = ['admin', 'admin2', 'ordentlich'].includes(currentRole) && !isChatMuted(currentUser);
 
             if (!canRead) {
                 if (chatContainer) chatContainer.style.display = 'none';
@@ -1491,7 +2244,31 @@
                 chatInputArea.style.display = canWrite ? 'flex' : 'none';
             }
 
-            const messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+            if (isChatMuted(currentUser) && chatPermissionError) {
+                chatPermissionError.style.display = 'block';
+                chatPermissionError.innerHTML = '<strong>Chat stummgeschaltet</strong><br>Sie können den Vereinschat weiterhin lesen, aber keine Nachrichten senden.';
+            }
+
+            let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
+            if (supabaseClient && currentAuthUserId) {
+                const { data, error } = await supabaseClient
+                    .from('chat_messages')
+                    .select('id, message, created_at, author_id, profiles(username, display_name, role)')
+                    .order('created_at', { ascending: true });
+
+                if (!error && data && data.length) {
+                    messages = data.map(item => ({
+                        id: item.id,
+                        author: item.profiles ? item.profiles.display_name : 'Mitglied',
+                        username: item.profiles ? item.profiles.username : item.author_id,
+                        text: item.message,
+                        time: new Date(item.created_at).toLocaleString('de-DE'),
+                        role: item.profiles ? item.profiles.role : 'neu'
+                    }));
+                } else if (error) {
+                    console.warn('Supabase-Chat konnte nicht geladen werden; lokaler Verlauf wird verwendet.', error.message);
+                }
+            }
             const messagesDiv = document.getElementById('chatMessages');
 
             if (!messages.length) {
@@ -1499,6 +2276,7 @@
                 return;
             }
 
+            // Zeige alle Nachrichten - der komplette Chatverlauf
             messagesDiv.innerHTML = messages.map((msg, index) => {
                 const isOwn = msg.username === currentUser;
                 const canDelete = currentRole === 'admin' || currentRole === 'admin2';
@@ -1523,9 +2301,9 @@
                 return;
             }
 
-            let messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+            let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
             messages.splice(index, 1);
-            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(messages));
             loadChatMessages();
         }
 
@@ -1663,7 +2441,129 @@
             reader.readAsDataURL(file);
         }
 
-        window.addEventListener('load', function() {
+        // Funktion zum Laden aller Daten und Verläufe für angemeldete Mitglieder
+        function loadAllDataForUser() {
+            console.log(`📦 Lade alle Daten für: ${currentDisplayName} (${currentRole})`);
+            
+            // Lade alle öffentlichen Neuigkeiten
+            renderPublicNews();
+            console.log('✓ Neuigkeiten geladen');
+            
+            // Lade Archiv-Galerien
+            renderArchiveGallery();
+            console.log('✓ Archiv geladen');
+            
+            // Lade Tab-Inhalte
+            renderTabSectionContent();
+            console.log('✓ Tab-Inhalte geladen');
+            
+            // Initialisiere Archiv-Bereiche (Google Drive + Briefkasten)
+            const isAuthorizedForArchive = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
+            const googleDriveSection = document.getElementById('googleDriveSection');
+            const dokumentBriefkasten = document.getElementById('dokumentBriefkasten');
+            if (googleDriveSection) googleDriveSection.style.display = isAuthorizedForArchive ? 'block' : 'none';
+            if (dokumentBriefkasten) dokumentBriefkasten.style.display = isAuthorizedForArchive ? 'block' : 'none';
+            console.log(`✓ Archiv-Bereiche initialisiert: ${isAuthorizedForArchive ? 'SICHTBAR' : 'versteckt'}`);
+            
+            // Lade Chat-Verlauf wenn Berechtigung vorhanden
+            if (hasPermission('chat')) {
+                loadChatMessages();
+                console.log('✓ Chat-Verlauf geladen');
+            }
+            
+            // Admin Daten
+            if (['admin', 'admin2'].includes(currentRole)) {
+                loadAdminTable();
+                updatePublicStatus();
+                console.log('✓ Admin-Panel geladen');
+            }
+            
+            console.log('✅ Alle Daten erfolgreich geladen');
+        }
+
+        // Funktion zum Restore der Session - Benutzer bleibt angemeldet
+        async function restoreSession() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const username = localStorage.getItem('currentUser');
+
+            if (supabaseClient) {
+                const { data } = await supabaseClient.auth.getSession();
+                currentAuthUserId = data.session ? data.session.user.id : null;
+            }
+
+            // Prüfe ob User noch existiert und ob Session gültig ist
+            if (isLoggedIn && username && allUsers[username]) {
+                if (isMemberBanned(username)) {
+                    currentUser = null;
+                    currentRole = null;
+                    currentDisplayName = null;
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('currentRole');
+                    localStorage.removeItem('currentDisplayName');
+                    showAccessBlockedMessage('Der Zugang zum Mitgliederbereich wurde durch den Vorstand dauerhaft gesperrt.');
+                    return false;
+                }
+
+                currentUser = username;
+                currentRole = allUsers[username].role;
+                currentDisplayName = allUsers[username].name;
+
+                console.log(`✓ Session wiederhergestellt: ${currentDisplayName} (${currentRole})`);
+
+                // Zeige Bereich je nach Rolle an
+                if (currentRole === 'admin' || currentRole === 'admin2') {
+                    // Admins bekommen vollen Zugriff
+                    document.getElementById('publicHome').style.display = 'block';
+                    document.getElementById('memberArea').style.display = 'block';
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('waitingBanner').style.display = 'none';
+                    updatePublicStatus();
+                    updateNavigation();
+                    updateUserDisplay();
+                    loadAllDataForUser();
+                } else if (currentRole === 'ordentlich' || currentRole === 'foerder') {
+                    // Freigegebene Mitglieder bekommen vollen Zugriff auf Inhalte
+                    document.getElementById('publicHome').style.display = 'block';
+                    document.getElementById('memberArea').style.display = 'block';
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('waitingBanner').style.display = 'none';
+                    updatePublicStatus();
+                    updateNavigation();
+                    updateUserDisplay();
+                    loadAllDataForUser();
+                } else if (currentRole === 'neu') {
+                    // Neue Benutzer sehen Wartebildschirm
+                    document.getElementById('publicHome').style.display = 'block';
+                    document.getElementById('memberArea').style.display = 'none';
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('waitingBanner').style.display = 'flex';
+                    updatePublicStatus();
+                    updateUserDisplay();
+                    renderPublicNews();
+                    console.log('➤ Benutzer wartet auf Admin-Freigabe');
+                }
+                return true;
+            } else if (isLoggedIn && username && !allUsers[username]) {
+                // Session ungültig - User existiert nicht mehr
+                console.warn('⚠ Session ungültig - Benutzer existiert nicht');
+                logout();
+                return false;
+            }
+            return false;
+        }
+
+        window.addEventListener('load', async function() {
+            createAutomaticBackup();
+
+            setInterval(function() {
+                if (currentUser) {
+                    markCurrentUserSeen();
+                    const memberTab = document.getElementById('tab7');
+                    if (memberTab && memberTab.classList.contains('active')) loadMemberList();
+                }
+            }, 60000);
+
             document.addEventListener('dragstart', function (event) {
                 if (event.target && event.target.closest('.archive-item img')) {
                     event.preventDefault();
@@ -1676,8 +2576,8 @@
                 }
             });
 
-            if (!localStorage.getItem('chatMessages')) {
-                localStorage.setItem('chatMessages', JSON.stringify([]));
+            if (!localStorage.getItem(CHAT_MESSAGES_KEY)) {
+                localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify([]));
             }
             if (!localStorage.getItem('s3Gallery')) {
                 localStorage.setItem('s3Gallery', JSON.stringify([]));
@@ -1688,40 +2588,15 @@
 
             renderPublicNews();
             renderArchiveGallery();
+            renderTabSectionContent();
             updatePublicStatus();
             setupJonastalUpload();
 
-            if (localStorage.getItem('isLoggedIn') === 'true') {
-                const username = localStorage.getItem('currentUser');
-                if (allUsers[username]) {
-                    currentUser = username;
-                    currentRole = allUsers[username].role;
-                    currentDisplayName = allUsers[username].name;
+            // Versuche Session wiederherzustellen (automatisches Login)
+            const sessionRestored = await restoreSession();
 
-                    if (currentRole === 'admin') {
-                        document.getElementById('memberArea').style.display = 'block';
-                        document.getElementById('publicHome').style.display = 'block';
-                        document.getElementById('waitingBanner').style.display = 'none';
-                        updatePublicStatus();
-                        updateNavigation();
-                        updateUserDisplay();
-                        loadAdminTable();
-                        loadChatMessages();
-                    } else if (currentRole === 'neu') {
-                        document.getElementById('publicHome').style.display = 'block';
-                        document.getElementById('waitingBanner').style.display = 'flex';
-                        updatePublicStatus();
-                        updateUserDisplay();
-                    } else {
-                        document.getElementById('memberArea').style.display = 'block';
-                        document.getElementById('publicHome').style.display = 'block';
-                        updatePublicStatus();
-                        updateNavigation();
-                        updateUserDisplay();
-                        loadChatMessages();
-                    }
-                }
-            } else {
+            if (!sessionRestored) {
+                // Keine gültige Session - zeige Startseite
                 showPublicHome();
             }
         });
