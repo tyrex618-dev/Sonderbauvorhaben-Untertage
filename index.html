@@ -1128,7 +1128,10 @@
                 })
             });
             const result = await response.json();
-            if (!response.ok) throw Object.assign(new Error(result.error || 'Registrierung fehlgeschlagen.'), { status: response.status });
+            if (!response.ok) {
+                const details = result.error || result.message || `HTTP ${response.status}`;
+                throw Object.assign(new Error(details), { status: response.status });
+            }
             return result.user;
         }
 
