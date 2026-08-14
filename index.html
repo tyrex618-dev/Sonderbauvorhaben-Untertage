@@ -1117,14 +1117,19 @@
 
         async function registerWithSupabase(username, password, displayName) {
             if (!supabaseClient) return null;
-            const { data, error } = await supabaseClient.auth.signUp({
-                email: getSupabaseEmail(username),
-                password,
-                options: { data: { username, display_name: displayName } }
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/index-ts`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'register',
+                    username,
+                    password,
+                    displayName
+                })
             });
-            if (error) throw error;
-            currentAuthUserId = data.user ? data.user.id : null;
-            return data.user;
+            const result = await response.json();
+            if (!response.ok) throw Object.assign(new Error(result.error || 'Registrierung fehlgeschlagen.'), { status: response.status });
+            return result.user;
         }
 
         async function authenticateMember(username, password, displayName) {
