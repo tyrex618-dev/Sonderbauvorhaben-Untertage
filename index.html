@@ -758,6 +758,8 @@
                     <input id="newsEditId" type="hidden" value="">
                     <textarea id="newsText" placeholder="Text eingeben..."></textarea>
                     <input id="newsImageUrl" type="url" placeholder="Bild-URL (optional)">
+                    <input id="newsImageFile" type="file" accept="image/*">
+                    <small style="display: block; margin-top: 6px; color: #666;">Bild hochladen (bis 720p / 1280 x 720, optional)</small>
                     <input id="newsVideoUrl" type="url" placeholder="Video-URL (optional)">
                     <button id="newsSubmitBtn" class="login-button" type="button" onclick="saveNewsPost()">Veröffentlichen</button>
                 </div>
@@ -1474,8 +1476,29 @@
             if (target) target.classList.add('active');
         }
 
-        function renderPublicNews() {
-            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+        async function getPublicNewsPosts() {
+            if (supabaseClient) {
+                const { data, error } = await supabaseClient
+                    .from('news_posts')
+                    .select('id, author_id, content, image_url, video_url, created_at, updated_at, profiles(display_name)')
+                    .order('created_at', { ascending: false });
+                if (!error && data) {
+                    return data.map(post => ({
+                        id: post.id,
+                        author: post.profiles?.display_name || 'Vorstand',
+                        text: post.content || '',
+                        imageUrl: post.image_url || '',
+                        videoUrl: post.video_url || '',
+                        date: new Date(post.updated_at || post.created_at).toLocaleString('de-DE')
+                    }));
+                }
+                if (error) console.warn('Öffentliche Neuigkeiten konnten nicht geladen werden:', error.message);
+            }
+            return JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+        }
+
+        async function renderPublicNews() {
+            const posts = await getPublicNewsPosts();
             const list = document.getElementById('newsList');
             if (!posts.length) {
                 list.innerHTML = '<div class="news-empty">Noch keine Neuigkeiten veröffentlicht.</div>';
@@ -1504,13 +1527,13 @@
             }).join('');
         }
 
-        function editNewsPost(id) {
+        async function editNewsPost(id) {
             if (!['admin', 'admin2'].includes(currentRole)) {
                 alert('Nur Vorstand darf Beiträge bearbeiten!');
                 return;
             }
 
-            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+            const posts = await getPublicNewsPosts();
             const post = posts.find(item => String(item.id) === String(id));
             if (!post) return;
 
@@ -1522,10 +1545,18 @@
             document.getElementById('newsText').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        function deleteNewsPost(id) {
+        async function deleteNewsPost(id) {
             if (!['admin', 'admin2'].includes(currentRole)) {
                 alert('Nur Vorstand darf Beiträge löschen!');
                 return;
+            }
+
+            if (supabaseClient && currentAuthUserId) {
+                const { error } = await supabaseClient.from('news_posts').delete().eq('id', id);
+                if (error) {
+                    alert(`Beitrag konnte nicht gelöscht werden: ${error.message}`);
+                    return;
+                }
             }
 
             const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
@@ -1538,6 +1569,7 @@
                 document.getElementById('newsSubmitBtn').textContent = 'Veröffentlichen';
                 document.getElementById('newsText').value = '';
                 document.getElementById('newsImageUrl').value = '';
+                document.getElementById('newsImageFile').value = '';
                 document.getElementById('newsVideoUrl').value = '';
             }
         }
@@ -1602,20 +1634,83 @@
             alert(`Inhalt für ${tabKey === 'tab2' ? 'Reiter 2' : 'Reiter 3'} gespeichert.`);
         }
 
-        function saveNewsPost() {
+        function readNewsImage(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('Bitte wählen Sie eine Bilddatei aus.'));
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    reject(new Error('Das Bild darf höchstens 10 MB groß sein.'));
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Das Bild konnte nicht gelesen werden.'));
+                reader.onload = () => {
+                    const image = new Image();
+                    image.onerror = () => reject(new Error('Das Bild konnte nicht verarbeitet werden.'));
+                    image.onload = () => {
+                        const scale = Math.min(1, 1280 / image.naturalWidth, 720 / image.naturalHeight);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+                        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+                        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                        try {
+                            resolve(canvas.toDataURL('image/jpeg', 0.65));
+                        } catch {
+                            reject(new Error('Das Bild konnte nicht gespeichert werden.'));
+                        }
+                    };
+                    image.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function saveNewsPost() {
             if (!['admin', 'admin2'].includes(currentRole)) {
                 alert('Nur Vorstand darf Neuigkeiten veröffentlichen!');
                 return;
             }
 
             const text = document.getElementById('newsText').value.trim();
-            const imageUrl = document.getElementById('newsImageUrl').value.trim();
+            const imageUrlInput = document.getElementById('newsImageUrl');
+            const imageFileInput = document.getElementById('newsImageFile');
+            let imageUrl = imageUrlInput.value.trim();
             const videoUrl = document.getElementById('newsVideoUrl').value.trim();
             const editId = document.getElementById('newsEditId').value;
+
+            if (imageFileInput.files.length) {
+                try {
+                    imageUrl = await readNewsImage(imageFileInput.files[0]);
+                } catch (error) {
+                    alert(error.message);
+                    return;
+                }
+            }
 
             if (!text && !imageUrl && !videoUrl) {
                 alert('Bitte geben Sie einen Text oder ein Bild/Video an.');
                 return;
+            }
+
+            if (supabaseClient && currentAuthUserId) {
+                const newsPost = {
+                    author_id: currentAuthUserId,
+                    content: text,
+                    image_url: imageUrl || null,
+                    video_url: videoUrl || null,
+                    updated_at: new Date().toISOString()
+                };
+                const result = editId
+                    ? await supabaseClient.from('news_posts').update(newsPost).eq('id', editId)
+                    : await supabaseClient.from('news_posts').insert(newsPost);
+                if (result.error) {
+                    alert(`Beitrag konnte nicht gespeichert werden: ${result.error.message}`);
+                    return;
+                }
             }
 
             const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
@@ -1647,6 +1742,7 @@
             document.getElementById('newsEditId').value = '';
             document.getElementById('newsText').value = '';
             document.getElementById('newsImageUrl').value = '';
+            document.getElementById('newsImageFile').value = '';
             document.getElementById('newsVideoUrl').value = '';
             document.getElementById('newsSubmitBtn').textContent = 'Veröffentlichen';
             renderPublicNews();
@@ -2354,14 +2450,15 @@
             if (!message && !messageId) return;
 
             if (supabaseClient && currentAuthUserId && messageId) {
-                const { error } = await supabaseClient
-                    .from('chat_messages')
-                    .delete()
-                    .eq('id', messageId);
+                const { error } = await supabaseClient.rpc('delete_chat_message', {
+                    message_id: messageId
+                });
                 if (error) {
                     alert(`Nachricht konnte nicht gelöscht werden: ${error.message}`);
                     return;
                 }
+                await loadChatMessages();
+                return;
             }
 
             if (message) messages.splice(index, 1);
