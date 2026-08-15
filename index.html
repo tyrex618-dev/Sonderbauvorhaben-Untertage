@@ -1172,22 +1172,30 @@
 
         async function registerWithSupabase(username, password, displayName) {
             if (!supabaseClient) return null;
-            const response = await fetch(`${SUPABASE_URL}/functions/v1/index-ts`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    action: 'register',
-                    username,
-                    password,
-                    displayName
-                })
-            });
-            const result = await response.json();
-            if (!response.ok) {
-                const details = result.error || result.message || `HTTP ${response.status}`;
-                throw Object.assign(new Error(details), { status: response.status });
+            const requestBody = JSON.stringify({ action: 'register', username, password, displayName });
+            const functionNames = ['index-ts', 'migrate-local-members'];
+            let lastError = null;
+
+            for (const functionName of functionNames) {
+                try {
+                    const response = await fetch(`${SUPABASE_URL}/functions/v1/${functionName}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: requestBody
+                    });
+                    const result = await response.json().catch(() => ({}));
+                    if (response.ok) return result.user;
+
+                    const details = result.error || result.message || `HTTP ${response.status}`;
+                    lastError = Object.assign(new Error(details), { status: response.status });
+                    if (response.status !== 404) throw lastError;
+                } catch (error) {
+                    lastError = error;
+                    if (error?.status && error.status !== 404) throw error;
+                }
             }
-            return result.user;
+
+            throw lastError || new Error('Keine Registrierungsfunktion erreichbar.');
         }
 
         async function authenticateMember(username, password, displayName) {
