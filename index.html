@@ -23,7 +23,7 @@
             font-family: Arial, sans-serif;
             background-color: #f5f5f5;
             padding: 14px;
-            font-size: 17px;
+            font-size: 20px;
         }
 
         .container {
@@ -49,7 +49,7 @@
             background-color: #f9f9f9;
             border: none;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: bold;
             color: #666;
             transition: all 0.3s ease;
@@ -238,14 +238,41 @@
         }
         
         .user-info {
-            position: absolute;
-            top: 20px;
-            right: 150px;
+            position: static;
             color: #333;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 19px;
         }
-        
+
+        #userBar {
+            display: grid !important;
+            grid-template-columns: 1fr auto;
+            align-items: center !important;
+            gap: 8px;
+        }
+
+        #userBar .user-info {
+            grid-column: 1 / -1;
+            justify-self: end;
+        }
+
+        #userBar > label {
+            grid-column: 1;
+            justify-self: end;
+            margin: 0 !important;
+            font-size: 15px !important;
+        }
+
+        #userBar > .logout-button {
+            grid-column: 2;
+            grid-row: 2;
+            font-size: 15px;
+        }
+
+        #userBar > label select {
+            font-size: 15px;
+        }
+
         .archive-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -741,12 +768,11 @@
     </style>
 </head>
 <body>
-    <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 2.5em; padding: 20px; border-radius: 8px;">Sonderbauvorhaben - Untertage e.V.</h1>
+    <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 3em; padding: 26px 20px; border-radius: 8px;">Sonderbauvorhaben - Untertage e.V.</h1>
 
     <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <div class="user-info">
-            👤 <span id="currentUser"></span> <span id="currentRole" style="background-color: #8B0000; color: white; padding: 3px 8px; border-radius: 3px; margin-left: 10px; font-size: 12px;"></span>
-            <button id="editNameBtn" onclick="openEditNameModal()" style="padding: 4px 8px; margin-left: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">✏️ Name ändern</button>
+            👤 <span id="currentUser"></span> <span id="currentRole" style="color: #333; padding: 3px 8px; border-radius: 3px; margin-left: 10px; font-size: 19px;"></span>
         </div>
         <label for="presenceStatus" style="display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 20px; font-size: 14px; color: #333;">
             Mein Status:
@@ -926,51 +952,6 @@
                     </a>
                 </div>
 
-                <div style="margin: 20px 0; display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button onclick="showArchivFolder('documents')" class="folder-button active" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 Dokumente</button>
-                    <button onclick="showArchivFolder('s3')" class="folder-button" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 S3</button>
-                    <button onclick="showArchivFolder('jonastal')" class="folder-button" style="padding: 10px 20px; background-color: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📁 Jonastal</button>
-                </div>
-
-                <div id="documents-folder" class="folder-content active">
-                    <h3>📂 Dokumente</h3>
-                    <div class="archive-grid">
-                        <div class="archive-item"><h3>📄 Dokument 1</h3><p>Bauplannunterlagen 2024</p></div>
-                        <div class="archive-item"><h3>📄 Dokument 2</h3><p>Genehmigungsbescheid</p></div>
-                        <div class="archive-item"><h3>📄 Dokument 3</h3><p>Statische Berechnung</p></div>
-                    </div>
-                </div>
-
-                <div id="s3-folder" class="folder-content">
-                    <h3>📂 S3</h3>
-                    <div class="archive-grid" id="s3Gallery">
-                        <p style="grid-column: 1/-1; color: #999;">Noch keine Bilder im S3-Ordner...</p>
-                    </div>
-                </div>
-
-                <div id="jonastal-folder" class="folder-content">
-                    <h3>📂 Jonastal - Bildergalerie</h3>
-                    <div id="permissionError" style="display: none; background-color: #ffebee; padding: 15px; border-radius: 8px; border-left: 4px solid #d32f2f; margin-bottom: 20px; color: #c62828;">
-                        <strong>❌ Keine Berechtigung</strong><br>
-                        Sie haben nicht die erforderliche Berechtigung für diese Funktion.
-                    </div>
-                    <div id="permissionGranted">
-                        <p style="color: #666; margin-bottom: 20px;">Laden Sie Bilder hoch (max. 1 Bild pro 24 Stunden)</p>
-                        <div style="background-color: #f0f0f0; padding: 20px; border-radius: 8px; border: 2px dashed #8B0000; margin-bottom: 30px; text-align: center;">
-                            <div id="uploadArea" style="cursor: pointer; padding: 20px;">
-                                <p style="font-size: 20px; margin-bottom: 10px;">📸</p>
-                                <p style="color: #666; font-weight: bold;">Klicken zum Hochladen</p>
-                                <input type="file" id="fileInput" accept="image/*" style="display: none;">
-                            </div>
-                            <div id="uploadStatus" style="margin-top: 15px; display: none; color: #8B0000; font-weight: bold;"></div>
-                            <div id="timerDisplay" style="margin-top: 10px; color: #999; font-size: 14px;"></div>
-                        </div>
-                    </div>
-                    <h4 style="color: #333; margin-top: 30px; margin-bottom: 15px;">📷 Hochgeladene Bilder:</h4>
-                    <div class="archive-grid" id="jonastalGallery">
-                        <p style="grid-column: 1/-1; color: #999;">Noch keine Bilder...</p>
-                    </div>
-                </div>
             </div>
 
             <div id="tab6" class="tab-content">
@@ -2078,11 +2059,6 @@
             if (presenceStatus) presenceStatus.value = getMemberPresence(currentUser);
             renderTabSectionContent();
             
-            // Nur Admins können ihren Namen ändern
-            const editNameBtn = document.getElementById('editNameBtn');
-            if (editNameBtn) {
-                editNameBtn.style.display = (currentRole === 'admin' || currentRole === 'admin2') ? 'inline-block' : 'none';
-            }
         }
 
         async function logout() {
@@ -2216,6 +2192,11 @@
         }
 
         function saveName() {
+            if (currentRole === 'admin' || currentRole === 'admin2') {
+                alert('Admins dürfen ihren Namen nicht ändern.');
+                return;
+            }
+
             const newName = document.getElementById('newNameInput').value.trim();
             if (newName) {
                 currentDisplayName = newName;
