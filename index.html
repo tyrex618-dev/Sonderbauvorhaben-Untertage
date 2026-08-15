@@ -773,6 +773,7 @@
     <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <div class="user-info">
             👤 <span id="currentUser"></span> <span id="currentRole" style="color: #333; padding: 2px 6px; border-radius: 3px; margin-left: 8px; font-size: 15px;"></span>
+            <button id="editNameBtn" onclick="openEditNameModal()" style="display: none; padding: 4px 8px; margin-left: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">Name ändern</button>
         </div>
         <label for="presenceStatus" style="display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 20px; font-size: 14px; color: #333;">
             Mein Status:
@@ -2053,6 +2054,10 @@
             document.getElementById('currentUser').textContent = `${currentDisplayName} (${currentUser})`;
             const roleLabel = ROLE_LABELS[currentRole] || 'Unbekannt';
             document.getElementById('currentRole').textContent = roleLabel;
+            const editNameBtn = document.getElementById('editNameBtn');
+            if (editNameBtn) {
+                editNameBtn.style.display = ['admin', 'admin2'].includes(currentRole) ? 'inline-block' : 'none';
+            }
             document.getElementById('userBar').style.display = 'flex';
             document.getElementById('memberArea').style.display = 'block';
             const presenceStatus = document.getElementById('presenceStatus');
@@ -2069,6 +2074,8 @@
             currentDisplayName = null;
             currentAuthUserId = null;
             document.getElementById('memberArea').style.display = 'none';
+            const editNameBtn = document.getElementById('editNameBtn');
+            if (editNameBtn) editNameBtn.style.display = 'none';
             document.getElementById('userBar').style.display = 'none';
             document.getElementById('loginContainer').style.display = 'none';
             document.getElementById('publicHome').style.display = 'block';
@@ -2191,21 +2198,34 @@
             document.getElementById('editNameModal').classList.remove('active');
         }
 
-        function saveName() {
-            if (currentRole === 'admin' || currentRole === 'admin2') {
-                alert('Admins dürfen ihren Namen nicht ändern.');
+        async function saveName() {
+            if (!['admin', 'admin2'].includes(currentRole)) {
+                alert('Nur Admins dürfen ihren Namen ändern.');
                 return;
             }
 
             const newName = document.getElementById('newNameInput').value.trim();
-            if (newName) {
-                currentDisplayName = newName;
-                allUsers[currentUser].name = newName;
-                localStorage.setItem('allUsers', JSON.stringify(allUsers));
-                updateUserDisplay();
-                closeEditNameModal();
-                alert('Name erfolgreich geändert!');
+            if (newName.length < 2) {
+                alert('Der Name muss mindestens 2 Zeichen enthalten.');
+                return;
             }
+
+            if (supabaseClient && currentAuthUserId) {
+                const { error } = await supabaseClient.rpc('update_own_display_name', {
+                    new_display_name: newName
+                });
+                if (error) {
+                    alert(`Name konnte nicht dauerhaft gespeichert werden: ${error.message}`);
+                    return;
+                }
+            }
+
+            currentDisplayName = newName;
+            allUsers[currentUser].name = newName;
+            localStorage.setItem('allUsers', JSON.stringify(allUsers));
+            updateUserDisplay();
+            closeEditNameModal();
+            alert('Vorstandsname wurde dauerhaft gespeichert.');
         }
 
         async function loadAdminTable() {
