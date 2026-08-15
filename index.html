@@ -1172,7 +1172,7 @@
 
         async function registerWithSupabase(username, password, displayName) {
             if (!supabaseClient) return null;
-            const response = await fetch(`${SUPABASE_URL}/functions/v1/migrate-local-members`, {
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/index-ts`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -1378,7 +1378,7 @@
             }
 
             try {
-                const response = await fetch(`${SUPABASE_URL}/functions/v1/migrate-local-members`, {
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/index-ts`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
