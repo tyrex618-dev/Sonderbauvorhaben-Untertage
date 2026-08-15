@@ -2068,7 +2068,13 @@
 
         async function logout() {
             const username = currentUser;
-            if (supabaseClient) await supabaseClient.auth.signOut();
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.auth.signOut();
+                } catch (error) {
+                    console.warn('Supabase-Abmeldung fehlgeschlagen; lokale Sitzung wird trotzdem beendet.', error);
+                }
+            }
             currentUser = null;
             currentRole = null;
             currentDisplayName = null;
