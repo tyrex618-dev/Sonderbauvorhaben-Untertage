@@ -22,9 +22,10 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #f5f5f5;
-            padding: 20px;
+            padding: 14px;
+            font-size: 17px;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
@@ -41,17 +42,23 @@
         }
         
         .tab-button {
-            flex: 1;
+            flex: 0 1 calc(100% / 7);
             min-width: 100px;
-            padding: 15px;
+            padding: 12px;
             text-align: center;
             background-color: #f9f9f9;
             border: none;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
             color: #666;
             transition: all 0.3s ease;
+        }
+
+        @media (max-width: 700px) {
+            .tab-button {
+                flex: 1 1 100%;
+            }
         }
         
         .tab-button:hover {
@@ -65,7 +72,7 @@
         }
         
         .tab-content {
-            padding: 30px;
+            padding: 24px;
             display: none;
         }
         
@@ -93,9 +100,9 @@
         /* Login Styles */
         .login-container {
             max-width: 450px;
-            margin: 50px auto;
+            margin: 40px auto;
             background-color: white;
-            padding: 40px;
+            padding: 32px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             display: none;
@@ -114,7 +121,7 @@
         
         .tabs-login {
             display: flex;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             border-bottom: 2px solid #ddd;
         }
         
@@ -510,18 +517,18 @@
 
         .public-shell {
             max-width: 1200px;
-            margin: 0 auto 40px auto;
+            margin: 0 auto 24px auto;
         }
 
         .public-navbar {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 6px;
             background: #fff;
             border-radius: 12px;
-            padding: 12px;
+            padding: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
 
         .public-nav {
@@ -530,8 +537,8 @@
             color: #333;
             border: none;
             border-radius: 8px;
-            padding: 12px 18px;
-            font-size: 15px;
+            padding: 10px 14px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -554,16 +561,55 @@
         .public-container {
             background: #fff;
             border-radius: 12px;
-            padding: 24px;
+            padding: 20px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .about-content {
+            max-width: 920px;
+            margin: 0 auto;
+            color: #333;
+            line-height: 1.65;
+        }
+
+        .about-content h2 {
+            color: #8B0000;
+            margin: 0 0 12px;
+            font-size: 2em;
+            line-height: 1.25;
+        }
+
+        .about-content h3 {
+            color: #8B0000;
+            margin: 24px 0 8px;
+            font-size: 1.35em;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            margin: 0 0 12px;
+        }
+
+        .about-content ul {
+            margin: 0 0 18px 24px;
+        }
+
+        .about-content li {
+            margin-bottom: 6px;
+        }
+
+        .about-content .about-closing {
+            border-top: 1px solid #e5e5e5;
+            margin-top: 30px;
+            padding-top: 22px;
         }
 
         .public-hero {
             background: linear-gradient(135deg, #8B0000, #b00000);
             color: white;
             border-radius: 12px;
-            padding: 28px 24px;
-            margin-bottom: 20px;
+            padding: 22px 20px;
+            margin-bottom: 14px;
         }
 
         .public-hero h2 {
@@ -695,7 +741,7 @@
     </style>
 </head>
 <body>
-    <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 2.5em; padding: 20px; border-radius: 8px;">Sonderbauvorhaben-Untertage.de</h1>
+    <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 2.5em; padding: 20px; border-radius: 8px;">Sonderbauvorhaben - Untertage e.V.</h1>
 
     <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <div class="user-info">
@@ -717,6 +763,7 @@
     <div id="publicHome" class="public-shell">
         <div class="public-navbar">
             <button class="public-nav active" type="button" data-public-tab="home" onclick="showPublicTab('home')">Startseite</button>
+            <button class="public-nav" type="button" data-public-tab="about" onclick="showPublicTab('about')">Wer sind wir</button>
             <button class="public-nav" type="button" data-public-tab="members" onclick="showPublicTab('members')">Mitgliederbereich</button>
             <button class="public-nav" type="button" data-public-tab="impressum" onclick="showPublicTab('impressum')">Impressum</button>
             <button id="publicAdminTab" class="public-nav" type="button" data-public-tab="admin" onclick="showPublicTab('admin')" style="display: none;">Admin</button>
@@ -726,7 +773,7 @@
             <div class="public-container">
                 <div class="public-hero">
                     <h2>Vereinsleben</h2>
-                    <p>Aktuelle Neuigkeiten, Bilder und Videos aus dem Verein.</p>
+                    <p>Aktuelle Neuigkeiten des Vereins</p>
                 </div>
 
                 <div class="waiting-banner" style="margin-bottom: 18px;">
@@ -769,10 +816,73 @@
             </div>
         </div>
 
+        <div id="publicPanelAbout" class="public-panel">
+            <div class="public-container">
+                <article class="about-content">
+                    <h2>Gemeinsam Geschichte erforschen – Sonderbauvorhaben – Untertage e. V.</h2>
+                    <p><strong>Geschichte endet nicht dort, wo die Quellen schweigen. Oft beginnt genau dort die spannende Arbeit.</strong></p>
+
+                    <p>Der Verein <strong>„Sonderbauvorhaben – Untertage e. V.“</strong> widmet sich der wissenschaftlichen und historischen Erforschung von unterirdischen Bauvorhaben, historischen Entwicklungen und bislang wenig erforschten Zusammenhängen. Unser Anspruch ist es, historische Quellen sorgfältig zu untersuchen, Erkenntnisse kritisch einzuordnen und Geschichte verständlich und nachvollziehbar für die Öffentlichkeit aufzubereiten.</p>
+
+                    <p>Dabei geht es uns nicht darum, vorgefertigte Geschichten einfach zu wiederholen. Wir möchten <strong>Fragen stellen, Quellen vergleichen, Zusammenhänge erkennen und neue Erkenntnisse gewinnen.</strong></p>
+
+                    <h3>🔎 Forschen, hinterfragen, verstehen</h3>
+                    <p>Unsere Vereinsarbeit verbindet historisches Interesse mit eigener Forschung.</p>
+                    <p>Wir beschäftigen uns unter anderem mit:</p>
+                    <ul>
+                        <li>historischen Quellen und Archivmaterialien</li>
+                        <li>unterirdischen Bauvorhaben und historischen Anlagen</li>
+                        <li>der Erschließung und Auswertung bislang wenig beachteter Quellen</li>
+                        <li>historischen Zusammenhängen und Entwicklungen</li>
+                        <li>der Dokumentation und Aufbereitung von Forschungsergebnissen</li>
+                        <li>der Vermittlung historischer Erkenntnisse an die Öffentlichkeit</li>
+                    </ul>
+                    <p>Dabei legen wir großen Wert auf einen <strong>sachlichen, quellenorientierten und verantwortungsvollen Umgang mit Geschichte.</strong></p>
+                    <p>Für uns bedeutet historische Forschung nicht, möglichst schnell eine Antwort zu finden. Entscheidend ist vielmehr, <strong>wie belastbar eine Erkenntnis ist, welche Quellen sie stützen und welche Fragen weiterhin offenbleiben.</strong></p>
+
+                    <h3>🏛️ Geschichte gemeinsam erforschen</h3>
+                    <p>Historische Forschung muss kein einsames Hobby sein.</p>
+                    <p>In unserem Verein bringen Menschen unterschiedliche Interessen, Kenntnisse und Erfahrungen zusammen. Manche begeistern sich für Archive und Dokumente, andere für historische Bauwerke, Karten, Fotografien oder technische Zusammenhänge. Wieder andere interessieren sich vor allem dafür, Forschungsergebnisse aufzubereiten und Geschichte verständlich zu vermitteln.</p>
+                    <p>Genau diese unterschiedlichen Perspektiven machen unsere gemeinsame Arbeit wertvoll.</p>
+                    <p><strong>Jede ernsthafte Frage kann der Ausgangspunkt einer interessanten Recherche sein.</strong></p>
+                    <p>Mitglieder können eigene Ideen, Vorschläge und Forschungsansätze einbringen. Gemeinsam prüfen wir deren historische und fachliche Relevanz und entwickeln daraus mögliche Projekte und Forschungsvorhaben.</p>
+
+                    <h3>📚 Quellen statt Spekulation</h3>
+                    <p>Eine verantwortungsvolle Auseinandersetzung mit Geschichte bedeutet für uns auch, zwischen <strong>belegbaren Erkenntnissen, begründeten Annahmen und offenen Fragen</strong> zu unterscheiden.</p>
+                    <p>Wir möchten historische Sachverhalte nicht dramatisieren oder künstlich vereinfachen. Stattdessen wollen wir Quellen sprechen lassen, unterschiedliche Informationen miteinander vergleichen und auch Widersprüche offen benennen.</p>
+                    <p>Denn gerade dort, wo Quellen unvollständig sind oder unterschiedliche Aussagen enthalten, beginnt häufig die interessanteste historische Arbeit.</p>
+
+                    <h3>🤝 Was uns als Verein wichtig ist</h3>
+                    <p>Unser Verein steht für <strong>Wissenschaft, Forschung und historische Bildung.</strong></p>
+                    <p>Wir arbeiten politisch unabhängig und parteipolitisch neutral. Die persönliche politische Einstellung unserer Mitglieder spielt für die Vereinsarbeit keine Rolle. Entscheidend sind Interesse an Geschichte, ein respektvoller Umgang miteinander und die Bereitschaft, sich ernsthaft mit historischen Fragestellungen auseinanderzusetzen.</p>
+                    <p>Ebenso wichtig ist uns ein verantwortungsvoller Umgang mit nicht öffentlich zugänglichen Forschungsunterlagen und internen Informationen. Forschung lebt von Vertrauen – und dieses Vertrauen möchten wir innerhalb unseres Vereins schützen.</p>
+
+                    <h3>🌍 Geschichte für die Öffentlichkeit zugänglich machen</h3>
+                    <p>Historische Forschung soll nicht ausschließlich in Archiven oder innerhalb eines kleinen Kreises stattfinden.</p>
+                    <p>Ein wesentlicher Bestandteil unserer Vereinsarbeit ist deshalb die <strong>Aufbereitung und Vermittlung unserer Erkenntnisse</strong>. Unser Ziel ist es, historische Zusammenhänge verständlich darzustellen und interessierten Menschen einen Zugang zu Themen zu ermöglichen, die ansonsten häufig nur schwer zugänglich sind.</p>
+                    <p>Dabei möchten wir nicht nur Ergebnisse präsentieren, sondern auch zeigen, <strong>wie historische Erkenntnisse entstehen</strong>: Welche Quellen gibt es? Was lässt sich daraus tatsächlich ableiten? Wo bestehen Unsicherheiten? Und welche Fragen sind noch offen?</p>
+
+                    <h3>❤️ Du interessierst dich für Geschichte?</h3>
+                    <p>Dann bist du bei uns herzlich willkommen.</p>
+                    <p>Du musst kein ausgebildeter Historiker sein und auch nicht bereits jahrelange Forschungserfahrung besitzen. Entscheidend ist vor allem <strong>echtes Interesse, Neugier und die Bereitschaft, sich mit historischen Themen ernsthaft auseinanderzusetzen.</strong></p>
+                    <p>Vielleicht interessierst du dich für Archive, historische Dokumente, Technikgeschichte, unterirdische Anlagen, Fotografie, Karten oder einfach für die Frage, was hinter bestimmten historischen Ereignissen und Zusammenhängen steckt.</p>
+                    <p>Vielleicht hast du selbst eine Forschungsfrage, eine interessante Quelle oder eine Idee, die du bisher noch mit niemandem weiterverfolgen konntest.</p>
+                    <p><strong>Dann bring sie mit.</strong></p>
+                    <p>Gemeinsam können aus einer Frage neue Erkenntnisse, aus einzelnen Quellen ein Zusammenhang und aus persönlichem Interesse ein gemeinsames Forschungsprojekt entstehen.</p>
+
+                    <div class="about-closing">
+                        <p><strong>Sonderbauvorhaben – Untertage e. V.</strong></p>
+                        <p><strong>Geschichte erforschen. Quellen verstehen. Erkenntnisse bewahren.</strong></p>
+                        <p>Wir freuen uns über Menschen, die ihre Begeisterung für Geschichte nicht nur bewahren, sondern <strong>gemeinsam mit anderen weitertragen möchten.</strong></p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
         <div id="publicPanelImpressum" class="public-panel">
             <div class="public-container impressum-box">
                 <h3>Impressum</h3>
-                <p><strong>Sonderbauvorhaben-Untertage.de</strong></p>
+                <p><strong>Sonderbauvorhaben - Untertage e.V.</strong></p>
                 <p>Vereinssitz: Arnstadt</p>
                 <p>E-Mail: sonderbauvorhaben-untertage@gmail.com</p>
                 <p>Vertreten durch den Vorstand</p>
@@ -785,11 +895,9 @@
         <div class="container">
             <div class="tabs">
                 <button class="tab-button active" onclick="openTab(event, 'tab1')">Mitgliederbereich</button>
-                <button class="tab-button" onclick="openTab(event, 'tab2')">Reiter 2</button>
-                <button class="tab-button" onclick="openTab(event, 'tab3')">Reiter 3</button>
                 <button class="tab-button" data-private="members" onclick="openTab(event, 'tab7')" style="display: none;">👥 Mitglieder</button>
-                <button class="tab-button" data-private="archive" onclick="openTab(event, 'tab4')">Archiv</button>
                 <button class="tab-button" data-private="chat" onclick="openTab(event, 'tab6')">💬 Chat</button>
+                <button class="tab-button" data-private="archive" onclick="openTab(event, 'tab4')">Archiv</button>
                 <button class="tab-button" id="adminTabBtn" data-private="admin" style="display: none;" onclick="openTab(event, 'tab5')">Admin</button>
             </div>
 
@@ -798,44 +906,6 @@
                 <p>Herzlich willkommen im Vereinsbereich.</p>
                 <p>Hier finden Sie die aktuellsten Informationen für Mitglieder und Vorstand.</p>
                 <img src="foto.jpg" alt="Foto" width="600" height="400">
-            </div>
-
-            <div id="tab2" class="tab-content">
-                <h2>Reiter 2 - Über uns</h2>
-                <div id="tab2ContentView">
-                    <p>Dies ist der zweite Reiter. Hier kannst du Informationen über dich oder dein Projekt einfügen.</p>
-                    <p>Du kannst Text, Bilder, oder andere Inhalte hinzufügen.</p>
-                </div>
-                <div id="tab2AdminEditor" style="display: none; margin-top: 20px;">
-                    <div class="form-group">
-                        <label for="tab2TextInput">Inhalt für Reiter 2:</label>
-                        <textarea id="tab2TextInput" rows="6" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; resize: vertical; font: inherit;"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="tab2ImageInput">Bild-URL für Reiter 2:</label>
-                        <input type="url" id="tab2ImageInput" placeholder="https://.../bild.jpg" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; font: inherit;">
-                    </div>
-                    <button type="button" class="login-button" onclick="saveTabContent('tab2')">Reiter 2 speichern</button>
-                </div>
-            </div>
-
-            <div id="tab3" class="tab-content">
-                <h2>Reiter 3 - Service</h2>
-                <div id="tab3ContentView">
-                    <p>Dies ist der dritte Reiter. Hier kannst du deine Dienstleistungen präsentieren.</p>
-                    <p>Beschreibe, was du anbieten kannst.</p>
-                </div>
-                <div id="tab3AdminEditor" style="display: none; margin-top: 20px;">
-                    <div class="form-group">
-                        <label for="tab3TextInput">Inhalt für Reiter 3:</label>
-                        <textarea id="tab3TextInput" rows="6" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; resize: vertical; font: inherit;"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="tab3ImageInput">Bild-URL für Reiter 3:</label>
-                        <input type="url" id="tab3ImageInput" placeholder="https://.../bild.jpg" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; font: inherit;">
-                    </div>
-                    <button type="button" class="login-button" onclick="saveTabContent('tab3')">Reiter 3 speichern</button>
-                </div>
             </div>
 
             <div id="tab4" class="tab-content">
@@ -955,6 +1025,7 @@
                             <th>Rolle</th>
                             <th>Status</th>
                             <th>Zuletzt gesehen</th>
+                            <th>Aktion</th>
                         </tr>
                     </thead>
                     <tbody id="memberListBody">
@@ -1411,15 +1482,22 @@
 
         function showPublicTab(tab) {
             const homePanel = document.getElementById('publicPanelHome');
+            const aboutPanel = document.getElementById('publicPanelAbout');
             const impressumPanel = document.getElementById('publicPanelImpressum');
             const isAdmin = currentRole === 'admin' || currentRole === 'admin2';
             const isLoggedIn = !!currentUser;
 
             homePanel.classList.remove('active');
+            aboutPanel.classList.remove('active');
             impressumPanel.classList.remove('active');
 
             if (tab === 'home') {
                 homePanel.classList.add('active');
+                document.getElementById('publicHome').style.display = 'block';
+                document.getElementById('memberArea').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'none';
+            } else if (tab === 'about') {
+                aboutPanel.classList.add('active');
                 document.getElementById('publicHome').style.display = 'block';
                 document.getElementById('memberArea').style.display = 'none';
                 document.getElementById('loginContainer').style.display = 'none';
@@ -2039,7 +2117,7 @@
 
             // Prüfe Berechtigung
             if (!['admin', 'admin2', 'ordentlich', 'foerder'].includes(currentRole)) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Keine Berechtigung zur Ansicht der Mitgliederliste.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">Keine Berechtigung zur Ansicht der Mitgliederliste.</td></tr>';
                 return;
             }
 
@@ -2083,12 +2161,20 @@
                     statusColor = '#28a745';
                 }
 
+                const canDelete = ['admin', 'admin2'].includes(currentRole)
+                    && username !== currentUser
+                    && !['admin', 'admin2'].includes(user.role);
+                const action = canDelete
+                    ? `<button class="button-small" onclick="deleteMember('${username}')">Nutzer entfernen</button>`
+                    : '<span style="color: #999;">-</span>';
+
                 row.innerHTML = `
                     <td><strong>${username}</strong></td>
                     <td>${user.name || user.display_name || '-'}</td>
                     <td>${ROLE_LABELS[user.role] || 'Unbekannt'}</td>
                     <td><span style="color: ${statusColor}; font-weight: bold;">${statusText}</span></td>
                     <td><span style="color: ${presenceInfo.color}; font-weight: bold;">${presenceInfo.icon} ${presenceInfo.label}</span><br><small style="color: #666;">${formatLastSeen(user.last_seen_at || getLastSeenValues()[username])}</small></td>
+                    <td>${action}</td>
                 `;
                 tbody.appendChild(row);
                 memberCount++;
@@ -2176,12 +2262,19 @@
                 const row = document.createElement('tr');
                 const isNeu = user.role === 'neu';
                 const canModerate = canModerateMember(username);
+                const canDelete = ['admin', 'admin2'].includes(currentRole)
+                    && username !== currentUser
+                    && !['admin', 'admin2'].includes(user.role);
                 const muteLabel = user.chat_muted ? 'Chat entmuten' : 'Chat muten';
                 const banLabel = user.member_banned ? 'Bann aufheben' : 'Bereich bannen';
+                const deleteAction = canDelete
+                    ? `<button class="button-small" onclick="deleteMember('${username}')">Nutzer entfernen</button>`
+                    : '';
                 const moderationActions = canModerate ? `
                     <button class="button-small" onclick="toggleChatMute('${username}')">${muteLabel}</button>
                     <button class="button-small" onclick="toggleMemberBan('${username}')">${banLabel}</button>
-                ` : '<span style="color: #999;">Nicht möglich</span>';
+                    ${deleteAction}
+                ` : (canDelete ? deleteAction : '<span style="color: #999;">Nicht möglich</span>');
 
                 row.innerHTML = `
                     <td><strong>${username}</strong></td>
@@ -2189,6 +2282,7 @@
                     <td>${isNeu ? '<span class="status-neu">' + ROLE_LABELS[user.role] + '</span>' : ROLE_LABELS[user.role]}</td>
                     <td>
                         <select id="roleSelect_${username}" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #ddd;">
+                            <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>${ROLE_LABELS['admin']}</option>
                             <option value="ordentlich" ${user.role === 'ordentlich' ? 'selected' : ''}>${ROLE_LABELS['ordentlich']}</option>
                             <option value="admin2" ${user.role === 'admin2' ? 'selected' : ''}>${ROLE_LABELS['admin2']}</option>
                             <option value="foerder" ${user.role === 'foerder' ? 'selected' : ''}>${ROLE_LABELS['foerder']}</option>
@@ -2203,8 +2297,8 @@
         }
 
         async function updateUserRole(username) {
-            if (currentRole !== 'admin') {
-                alert('Nur der Vorstand darf Rollen ändern!');
+            if (!['admin', 'admin2'].includes(currentRole)) {
+                alert('Nur Admins dürfen Rollen ändern!');
                 return;
             }
 
@@ -2273,6 +2367,38 @@
                     renderPublicNews();
                 }
             }
+        }
+
+        async function deleteMember(username) {
+            const user = allUsers[username];
+            if (!['admin', 'admin2'].includes(currentRole)
+                || !user
+                || username === currentUser
+                || ['admin', 'admin2'].includes(user.role)) {
+                alert('Admins und das eigene Konto können nicht entfernt werden.');
+                return;
+            }
+
+            if (!confirm(`Soll der registrierte Nutzer ${username} dauerhaft entfernt werden?`)) return;
+
+            if (supabaseClient && currentAuthUserId) {
+                const { error } = await supabaseClient.rpc('delete_member', {
+                    target_username: username
+                });
+                if (error) {
+                    const details = error.code === '42883'
+                        ? 'Die Supabase-Funktion delete_member fehlt noch. Bitte den aktuellen SQL-Abschnitt aus supabase-schema.sql im Supabase SQL Editor ausführen.'
+                        : `${error.message}${error.code ? ` (Code: ${error.code})` : ''}`;
+                    alert(`Nutzer konnte nicht entfernt werden: ${details}`);
+                    return;
+                }
+            }
+
+            delete allUsers[username];
+            localStorage.setItem('allUsers', JSON.stringify(allUsers));
+            await loadAdminTable();
+            await loadMemberList();
+            alert(`Nutzer ${username} wurde dauerhaft aus der Mitgliederliste entfernt.`);
         }
 
         function hasPermission(permission) {
