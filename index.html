@@ -577,6 +577,14 @@
             color: white;
         }
 
+        .public-nav-application {
+            line-height: 1.15;
+        }
+
+        .public-nav-application span {
+            display: block;
+        }
+
         .public-panel {
             display: none;
         }
@@ -791,6 +799,7 @@
         <div class="public-navbar">
             <button class="public-nav active" type="button" data-public-tab="home" onclick="showPublicTab('home')">Startseite</button>
             <button class="public-nav" type="button" data-public-tab="about" onclick="showPublicTab('about')">Wer sind wir</button>
+            <button class="public-nav public-nav-application" type="button" data-public-tab="application" aria-label="Mitgliedsantrag beantragen" onclick="showPublicTab('application')"><span>Mitgliedsantrag</span><span>beantragen</span></button>
             <button class="public-nav" type="button" data-public-tab="members" onclick="showPublicTab('members')">Mitgliederbereich</button>
             <button class="public-nav" type="button" data-public-tab="impressum" onclick="showPublicTab('impressum')">Impressum</button>
             <button id="publicAdminTab" class="public-nav" type="button" data-public-tab="admin" onclick="showPublicTab('admin')" style="display: none;">Admin</button>
@@ -899,6 +908,17 @@
                     </div>
                 </article>
             </div>
+        </div>
+
+        <div id="publicPanelApplication" class="public-panel">
+            <div class="public-container impressum-box">
+                <p><strong>Lust auf Sonderbauvorhaben - Untertage 🛠️ So einfach werden Sie Mitglied:</strong></p>
+                <p>1. Klicken Sie auf den Button unten, um den interaktiven Mitgliedsantrag zu öffnen.</p>
+                <p>2. Füllen Sie die Felder direkt am Smartphone oder PC aus und unterschreiben Sie mit dem Finger auf dem Bildschirm.</p>
+                <p>3. Speichern / Teilen: Speichern Sie das fertige Dokument ab und senden Sie es uns als ganz normalen E-Mail-Anhang an: sonderbauvorhabenuntertage@gmail.com</p>
+            </div>
+            <a class="login-button" href="Mitgliedsantrag Sonderbauvorhaben - Untertage Aufnahme digital.pdf" target="_blank" rel="noopener noreferrer">Jetzt Online-Mitgliedsantrag öffnen</a>
+            <p style="margin-top: 2em;">Nachdem Sie den Mitgliedsantrag versendet haben, können Sie sich gerne den Reiter <strong>„Mitgliederbereich“</strong> im Bereich <strong>„Neu registrieren“</strong> anschauen und durchlesen. So behalten Sie stets den Überblick, wie es weitergeht.</p>
         </div>
 
         <div id="publicPanelImpressum" class="public-panel">
@@ -1042,10 +1062,7 @@
         <div id="member-login-panel" class="login-panel">
             <h3 style="text-align: center; margin-bottom: 20px;">Mitglieder Login</h3>
             <p style="margin-bottom: 18px; color: #555; line-height: 1.5;">
-                Nach der Registrierung können sich neue Mitglieder mit ihrem eigenen Benutzernamen und Passwort anmelden.<br>
-                Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren.<br>
-                Erst wenn der Vorstand die Rolle aktiviert hat, erhalten sie Zugang zu Chat und digitalem Archiv.<br>
-                Der Adminbereich ist für neue Mitglieder sichtbar, aber die Zugangsdaten sind nur dem Vorstand bekannt.
+                Nachdem Sie sich erfolgreich registriert haben und vom Vorstand freigeschaltet wurden, können Sie sich hier über den „Mitglieder Login“ anmelden und aktiv am Vereinsleben teilhaben.
             </p>
             <form onsubmit="loginMember(event)">
                 <div class="form-group">
@@ -1062,9 +1079,18 @@
 
         <div id="register-panel" class="login-panel">
             <h3 style="text-align: center; margin-bottom: 20px;">Als neues Mitglied registrieren</h3>
-            <p style="margin-bottom: 18px; color: #555; line-height: 1.6;">
-                Nach der Registrierung wartet Ihr Konto auf die Freigabe durch den Vorstand. Die Wartezeit bis zur Freischaltung kann je nach Prüfung variieren. Erst wenn der Vorstand die Rolle aktiviert hat, erhalten Sie Zugang zu Chat und digitalem Archiv.
-            </p>
+            <div style="margin-bottom: 18px; color: #555; line-height: 1.6;">
+                <p><strong>Wichtiger Hinweis zur Registrierung:</strong></p>
+                <p>Bitte beachten Sie, dass der Zugang zum internen Mitgliederbereich (inklusive <strong>Vereinschat</strong> und <strong>digitalem Archiv</strong>) ausschließlich <strong>ordentlichen Mitgliedern</strong> nach erfolgreicher Aufnahme erlaubt ist. Fördermitglieder sind von der Nutzung des Mitgliederbereichs satzungsgemäß ausgeschlossen.</p>
+                <p><strong>So richten Sie Ihren Account ein:</strong></p>
+                <ol>
+                    <li>Überlegen Sie sich einen Benutzernamen, bestehend aus Ihrem Namen und Ihrer Lieblingszahl (z. B. <em>MaxMustermann7</em>), sowie ein sicheres Passwort.</li>
+                    <li>Füllen Sie die untenstehenden Felder aus, um sich neu zu registrieren.</li>
+                    <li>Teilen Sie uns Ihren gewählten Benutzernamen nach der offiziellen Mitgliedsaufnahme kurz per E-Mail an <strong>sonderbauvorhabenuntertage@gmail.com</strong> mit.</li>
+                </ol>
+                <p>Unser Vereinsvorstand kann Sie dadurch im Adminbereich sofort identifizieren und Ihren Zugang nach der erfolgreichen Aufnahme freischalten.</p>
+                <p><strong>Bitte beachten Sie zur Wartezeit:</strong> Die Wartezeit bis zur Freischaltung kann je nach Auslastung der Mitgliedsanträge variieren. Erst wenn der Vorstand Ihre Rolle aktiviert hat, erhalten Sie Zugang zum Vereinschat und digitalen Archiv.</p>
+            </div>
             <form onsubmit="registerNewUser(event)">
                 <div class="form-group">
                     <label for="newUsername">Benutzername:</label>
@@ -1468,12 +1494,14 @@
         function showPublicTab(tab) {
             const homePanel = document.getElementById('publicPanelHome');
             const aboutPanel = document.getElementById('publicPanelAbout');
+            const applicationPanel = document.getElementById('publicPanelApplication');
             const impressumPanel = document.getElementById('publicPanelImpressum');
             const isAdmin = currentRole === 'admin' || currentRole === 'admin2';
             const isLoggedIn = !!currentUser;
 
             homePanel.classList.remove('active');
             aboutPanel.classList.remove('active');
+            applicationPanel.classList.remove('active');
             impressumPanel.classList.remove('active');
 
             if (tab === 'home') {
@@ -1483,6 +1511,11 @@
                 document.getElementById('loginContainer').style.display = 'none';
             } else if (tab === 'about') {
                 aboutPanel.classList.add('active');
+                document.getElementById('publicHome').style.display = 'block';
+                document.getElementById('memberArea').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'none';
+            } else if (tab === 'application') {
+                applicationPanel.classList.add('active');
                 document.getElementById('publicHome').style.display = 'block';
                 document.getElementById('memberArea').style.display = 'none';
                 document.getElementById('loginContainer').style.display = 'none';
