@@ -1,0 +1,4 @@
+project_id = "ljoadisajvkaeyhkctkr"
+
+[functions.index-ts]
+verify_jwt = false

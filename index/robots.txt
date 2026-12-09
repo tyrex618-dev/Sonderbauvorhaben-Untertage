@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sonderbauvorhaben-untertage.de/sitemap.xml

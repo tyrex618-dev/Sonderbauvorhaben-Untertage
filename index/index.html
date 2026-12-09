@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sonderbauvorhaben-Untertage.de – Informationen zum Verein, seinen Forschungsschwerpunkten und aktuellen Neuigkeiten.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Sonderbauvorhaben-Untertage.de">
+    <meta property="og:description" content="Offizielle Startseite des Vereins mit Projektübersicht und Vereinsnachrichten.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sonderbauvorhaben-untertage.de/">
+    <meta property="og:image" content="https://sonderbauvorhaben-untertage.de/Vereinslogofinal.png">
+    <meta property="og:image:alt" content="Vereinslogo Sonderbauvorhaben - Untertage e.V.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sonderbauvorhaben-Untertage.de">
+    <meta name="twitter:description" content="Offizielle Startseite des Vereins mit Projektübersicht und Vereinsnachrichten.">
+    <meta name="twitter:image" content="https://sonderbauvorhaben-untertage.de/Vereinslogofinal.png">
+    <link rel="canonical" href="https://sonderbauvorhaben-untertage.de/">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: https:; frame-src 'self' https://drive.google.com; connect-src 'self' https://ljoadisajvkaeyhkctkr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <title>Sonderbauvorhaben-Untertage.de</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 0 1 calc(100% / 7);
+            min-width: 100px;
+            padding: 12px;
+            text-align: center;
+            background-color: #f9f9f9;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 700px) {
+            .tab-button {
+                flex: 1 1 100%;
+            }
+        }
+        
+        .tab-button:hover {
+            background-color: #e9e9e9;
+        }
+        
+        .tab-button.active {
+            background-color: #007bff;
+            color: white;
+            border-bottom: 3px solid #0056b3;
+        }
+        
+        .tab-content {
+            padding: 24px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h2 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .tab-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .tab-content img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+        
+        /* Login Styles */
+        .login-container {
+            max-width: 450px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .login-container.active {
+            display: block;
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        
+        .tabs-login {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab-link {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: #f9f9f9;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab-link.active {
+            background-color: #8B0000;
+            color: white;
+        }
+        
+        .login-panel {
+            display: none;
+        }
+        
+        .login-panel.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-button:hover {
+            background-color: #6B0000;
+        }
+        
+        /* Wartescreen */
+        .waiting-screen {
+            max-width: 600px;
+            margin: 100px auto;
+            background-color: white;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+        
+        .waiting-screen.active {
+            display: block;
+        }
+        
+        .waiting-screen h2 {
+            color: #8B0000;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .waiting-screen p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .logout-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .logout-button:hover {
+            background-color: #6B0000;
+        }
+        
+        .user-info {
+            position: static;
+            color: #333;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        #userBar {
+            display: grid !important;
+            grid-template-columns: 1fr auto;
+            align-items: center !important;
+            gap: 8px;
+        }
+
+        #userBar .user-info {
+            grid-column: 1 / -1;
+            justify-self: end;
+        }
+
+        #userBar > label {
+            grid-column: 1;
+            justify-self: end;
+            margin: 0 !important;
+            font-size: 15px !important;
+        }
+
+        #userBar > .logout-button {
+            grid-column: 2;
+            grid-row: 2;
+            font-size: 15px;
+        }
+
+        #userBar > label select {
+            font-size: 15px;
+        }
+
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .archive-item {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        .archive-item:hover {
+            border-color: #8B0000;
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(139, 0, 0, 0.2);
+        }
+
+        .archive-image-button {
+            width: 100%;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: block;
+        }
+
+        .archive-item img {
+            pointer-events: auto;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            display: block;
+            cursor: pointer;
+        }
+        
+        .archive-item h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+        
+        .archive-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .folder-content {
+            display: none;
+        }
+        
+        .folder-content.active {
+            display: block;
+        }
+        
+        .folder-button {
+            transition: background-color 0.3s;
+        }
+        
+        .folder-button:hover {
+            background-color: #6B0000 !important;
+        }
+        
+        /* Chat Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            overflow: hidden;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 14px;
+            background-color: #f6f6f6;
+            border-radius: 10px;
+            border-left: 4px solid #8B0000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        
+        .chat-message.own {
+            background-color: #edf5ff;
+            border-left-color: #007bff;
+        }
+        
+        .chat-author {
+            font-weight: bold;
+            color: #8B0000;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        
+        .chat-text {
+            color: #333;
+            word-wrap: break-word;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        .chat-time {
+            font-size: 11px;
+            color: #777;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .chat-input-area {
+            border-top: 2px solid #ddd;
+            padding: 15px;
+            background-color: #f9f9f9;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .chat-input-area button {
+            padding: 10px 20px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .chat-input-area button:hover {
+            background-color: #6B0000;
+        }
+        
+        .delete-btn {
+            font-size: 11px;
+            padding: 2px 6px;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c62828;
+        }
+        
+        .chat-disabled {
+            padding: 20px;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 8px;
+            border: 2px solid #d32f2f;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal.active {
+            display: block;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        /* Admin Panel */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        
+        .admin-table th, .admin-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .admin-table th {
+            background-color: #8B0000;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .admin-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .admin-table select {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            width: 100%;
+        }
+        
+        .button-small {
+            padding: 6px 12px;
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .button-small:hover {
+            background-color: #6B0000;
+        }
+        
+        .status-neu {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .public-shell {
+            max-width: 1200px;
+            margin: 0 auto 24px auto;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            background-color: #8B0000;
+        }
+
+        .site-header h1 {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            color: #000;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        .site-header img {
+            display: block;
+            width: 220px;
+            max-width: 30%;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .public-navbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 14px;
+        }
+
+        .public-nav {
+            flex: 1 1 180px;
+            background: #f3f3f3;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .public-nav:hover,
+        .public-nav.active {
+            background: #8B0000;
+            color: white;
+        }
+
+        .public-nav-application {
+            line-height: 1.15;
+        }
+
+        .public-nav-application span {
+            display: block;
+        }
+
+        .public-panel {
+            display: none;
+        }
+
+        .public-panel.active {
+            display: block;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 8px; }
+            .site-header { gap: 8px; padding: 12px; }
+            .site-header h1 { font-size: 1.7em; }
+            .site-header img { width: 150px; max-width: 40%; }
+            .public-navbar { display: grid; grid-template-columns: 1fr 1fr; }
+            .public-nav { min-width: 0; flex-basis: auto; font-size: 14px; }
+            .login-container { margin: 20px auto; padding: 20px; }
+            .tab-content { padding: 16px; }
+            .admin-table { display: block; overflow-x: auto; white-space: nowrap; }
+            #userBar { padding: 12px !important; }
+        }
+
+        .public-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .project-tree {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .project-tree-root {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: #8B0000;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .project-state-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            position: relative;
+            margin: 12px 0 20px;
+            padding-top: 20px;
+        }
+
+        .project-state-list::before {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            height: 12px;
+            border-left: 2px solid #8B0000;
+            content: "";
+        }
+
+        .project-state-list::after {
+            position: absolute;
+            top: 10px;
+            right: 3%;
+            left: 3%;
+            border-top: 1px solid #8B0000;
+            content: "";
+        }
+
+        .project-state-button {
+            position: relative;
+            min-height: 44px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f7f7f7;
+            color: #333;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .project-state-button::before {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            height: 10px;
+            border-left: 1px solid #8B0000;
+            content: "";
+        }
+
+        .project-state-button:hover,
+        .project-state-button.active {
+            border-color: #8B0000;
+            background: #8B0000;
+            color: #fff;
+        }
+
+        .project-state-panel {
+            padding: 20px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            background: #fafafa;
+            text-align: left;
+        }
+
+        .about-content {
+            max-width: 920px;
+            margin: 0 auto;
+            color: #333;
+            line-height: 1.65;
+        }
+
+        .about-content h2 {
+            color: #8B0000;
+            margin: 0 0 12px;
+            font-size: 2em;
+            line-height: 1.25;
+        }
+
+        .about-content h3 {
+            color: #8B0000;
+            margin: 24px 0 8px;
+            font-size: 1.35em;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            margin: 0 0 12px;
+        }
+
+        .about-content ul {
+            margin: 0 0 18px 24px;
+        }
+
+        .about-content li {
+            margin-bottom: 6px;
+        }
+
+        .about-content .about-closing {
+            border-top: 1px solid #e5e5e5;
+            margin-top: 30px;
+            padding-top: 22px;
+        }
+
+        .public-hero {
+            background: linear-gradient(135deg, #8B0000, #b00000);
+            color: white;
+            border-radius: 12px;
+            padding: 22px 20px;
+            margin-bottom: 14px;
+        }
+
+        .public-hero h2 {
+            margin: 0 0 8px 0;
+            color: white;
+            font-size: 2em;
+        }
+
+        .public-hero p {
+            margin: 0;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.05em;
+        }
+
+        .waiting-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #fff4d5;
+            color: #7a5300;
+            border: 1px solid #f0d57f;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .news-editor {
+            background: #f7f7f7;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .news-editor h3 {
+            margin: 0 0 12px;
+            color: #8B0000;
+        }
+
+        .news-editor textarea,
+        .news-editor input {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .news-editor textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .news-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .news-card {
+            background: #fafafa;
+            border: 1px solid #e7e7e7;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .news-body p {
+            margin: 0 0 12px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .news-card img,
+        .news-card video {
+            width: 100%;
+            height: auto;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-top: 12px;
+            background: #ddd;
+        }
+
+        .news-empty,
+        .impressum-box {
+            background: #fafafa;
+            border: 1px solid #e7e7e7;
+            border-radius: 12px;
+            padding: 20px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .impressum-heading {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 28px auto 0;
+        }
+
+        .admin-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: #f8f8f8;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .summary-card h4 {
+            margin: 0 0 8px;
+            color: #8B0000;
+            font-size: 14px;
+        }
+
+        .summary-card strong {
+            font-size: 1.7em;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1>Sonderbauvorhaben - Untertage e.V.</h1>
+        <img src="Unbenannt-1.png" alt="Vereinslogo Sonderbauvorhaben Untertage e.V.">
+    </header>
+
+    <div id="publicHome" class="public-shell">
+        <div class="public-navbar">
+            <button class="public-nav active" type="button" data-public-tab="home" onclick="showPublicTab('home')">Startseite</button>
+            <button class="public-nav" type="button" data-public-tab="about" onclick="showPublicTab('about')">Wer sind wir</button>
+            <button class="public-nav" type="button" data-public-tab="statute" onclick="showPublicTab('statute')">Satzung</button>
+            <button class="public-nav public-nav-application" type="button" data-public-tab="application" aria-label="Mitgliedsantrag" onclick="showPublicTab('application')"><span>Mitgliedsantrag</span></button>
+            <button class="public-nav" type="button" data-public-tab="projects" onclick="showPublicTab('projects')">Projekt-Übersicht</button>
+            <button class="public-nav" type="button" data-public-tab="privacy" onclick="showPublicTab('privacy')">Datenschutz</button>
+            <button class="public-nav" type="button" data-public-tab="impressum" onclick="showPublicTab('impressum')">Impressum</button>
+        </div>
+
+        <div id="publicPanelHome" class="public-panel active">
+            <div class="public-container">
+                <div class="public-hero">
+                    <h2>Vereinsleben</h2>
+                    <p>Aktuelle Neuigkeiten des Vereins</p>
+                </div>
+
+                <div id="newsList" class="news-list"></div>
+            </div>
+        </div>
+
+        <div id="publicPanelAbout" class="public-panel">
+            <div class="public-container">
+                <article class="about-content">
+                    <h2>Gemeinsam Geschichte erforschen – Sonderbauvorhaben – Untertage e. V.</h2>
+                    <p><strong>Geschichte endet nicht dort, wo die Quellen schweigen. Oft beginnt genau dort die spannende Arbeit.</strong></p>
+
+                    <p>Der Verein <strong>„Sonderbauvorhaben – Untertage e. V.“</strong> widmet sich der wissenschaftlichen und historischen Erforschung von unterirdischen Bauvorhaben, historischen Entwicklungen und bislang wenig erforschten Zusammenhängen. Unser Anspruch ist es, historische Quellen sorgfältig zu untersuchen, Erkenntnisse kritisch einzuordnen und Geschichte verständlich und nachvollziehbar für die Öffentlichkeit aufzubereiten.</p>
+
+                    <p>Dabei geht es uns nicht darum, vorgefertigte Geschichten einfach zu wiederholen. Wir möchten <strong>Fragen stellen, Quellen vergleichen, Zusammenhänge erkennen und neue Erkenntnisse gewinnen.</strong></p>
+
+                    <h3>🔎 Forschen, hinterfragen, verstehen</h3>
+                    <p>Unsere Vereinsarbeit verbindet historisches Interesse mit eigener Forschung.</p>
+                    <p>Wir beschäftigen uns unter anderem mit:</p>
+                    <ul>
+                        <li>historischen Quellen und Archivmaterialien</li>
+                        <li>unterirdischen Bauvorhaben und historischen Anlagen</li>
+                        <li>der Erschließung und Auswertung bislang wenig beachteter Quellen</li>
+                        <li>historischen Zusammenhängen und Entwicklungen</li>
+                        <li>der Dokumentation und Aufbereitung von Forschungsergebnissen</li>
+                        <li>der Vermittlung historischer Erkenntnisse an die Öffentlichkeit</li>
+                    </ul>
+                    <p>Dabei legen wir großen Wert auf einen <strong>sachlichen, quellenorientierten und verantwortungsvollen Umgang mit Geschichte.</strong></p>
+                    <p>Für uns bedeutet historische Forschung nicht, möglichst schnell eine Antwort zu finden. Entscheidend ist vielmehr, <strong>wie belastbar eine Erkenntnis ist, welche Quellen sie stützen und welche Fragen weiterhin offenbleiben.</strong></p>
+
+                    <h3>🏛️ Geschichte gemeinsam erforschen</h3>
+                    <p>Historische Forschung muss kein einsames Hobby sein.</p>
+                    <p>In unserem Verein bringen Menschen unterschiedliche Interessen, Kenntnisse und Erfahrungen zusammen. Manche begeistern sich für Archive und Dokumente, andere für historische Bauwerke, Karten, Fotografien oder technische Zusammenhänge. Wieder andere interessieren sich vor allem dafür, Forschungsergebnisse aufzubereiten und Geschichte verständlich zu vermitteln.</p>
+                    <p>Genau diese unterschiedlichen Perspektiven machen unsere gemeinsame Arbeit wertvoll.</p>
+                    <p><strong>Jede ernsthafte Frage kann der Ausgangspunkt einer interessanten Recherche sein.</strong></p>
+                    <p>Mitglieder können eigene Ideen, Vorschläge und Forschungsansätze einbringen. Gemeinsam prüfen wir deren historische und fachliche Relevanz und entwickeln daraus mögliche Projekte und Forschungsvorhaben.</p>
+
+                    <h3>📚 Quellen statt Spekulation</h3>
+                    <p>Eine verantwortungsvolle Auseinandersetzung mit Geschichte bedeutet für uns auch, zwischen <strong>belegbaren Erkenntnissen, begründeten Annahmen und offenen Fragen</strong> zu unterscheiden.</p>
+                    <p>Wir möchten historische Sachverhalte nicht dramatisieren oder künstlich vereinfachen. Stattdessen wollen wir Quellen sprechen lassen, unterschiedliche Informationen miteinander vergleichen und auch Widersprüche offen benennen.</p>
+                    <p>Denn gerade dort, wo Quellen unvollständig sind oder unterschiedliche Aussagen enthalten, beginnt häufig die interessanteste historische Arbeit.</p>
+
+                    <h3>🤝 Was uns als Verein wichtig ist</h3>
+                    <p>Unser Verein steht für <strong>Wissenschaft, Forschung und historische Bildung.</strong></p>
+                    <p>Wir arbeiten politisch unabhängig und parteipolitisch neutral. Die persönliche politische Einstellung unserer Mitglieder spielt für die Vereinsarbeit keine Rolle. Entscheidend sind Interesse an Geschichte, ein respektvoller Umgang miteinander und die Bereitschaft, sich ernsthaft mit historischen Fragestellungen auseinanderzusetzen.</p>
+                    <p>Ebenso wichtig ist uns ein verantwortungsvoller Umgang mit nicht öffentlich zugänglichen Forschungsunterlagen und internen Informationen. Forschung lebt von Vertrauen – und dieses Vertrauen möchten wir innerhalb unseres Vereins schützen.</p>
+
+                    <h3>🌍 Geschichte für die Öffentlichkeit zugänglich machen</h3>
+                    <p>Historische Forschung soll nicht ausschließlich in Archiven oder innerhalb eines kleinen Kreises stattfinden.</p>
+                    <p>Ein wesentlicher Bestandteil unserer Vereinsarbeit ist deshalb die <strong>Aufbereitung und Vermittlung unserer Erkenntnisse</strong>. Unser Ziel ist es, historische Zusammenhänge verständlich darzustellen und interessierten Menschen einen Zugang zu Themen zu ermöglichen, die ansonsten häufig nur schwer zugänglich sind.</p>
+                    <p>Dabei möchten wir nicht nur Ergebnisse präsentieren, sondern auch zeigen, <strong>wie historische Erkenntnisse entstehen</strong>: Welche Quellen gibt es? Was lässt sich daraus tatsächlich ableiten? Wo bestehen Unsicherheiten? Und welche Fragen sind noch offen?</p>
+
+                    <h3>❤️ Du interessierst dich für Geschichte?</h3>
+                    <p>Dann bist du bei uns herzlich willkommen.</p>
+                    <p>Du musst kein ausgebildeter Historiker sein und auch nicht bereits jahrelange Forschungserfahrung besitzen. Entscheidend ist vor allem <strong>echtes Interesse, Neugier und die Bereitschaft, sich mit historischen Themen ernsthaft auseinanderzusetzen.</strong></p>
+                    <p>Vielleicht interessierst du dich für Archive, historische Dokumente, Technikgeschichte, unterirdische Anlagen, Fotografie, Karten oder einfach für die Frage, was hinter bestimmten historischen Ereignissen und Zusammenhängen steckt.</p>
+                    <p>Vielleicht hast du selbst eine Forschungsfrage, eine interessante Quelle oder eine Idee, die du bisher noch mit niemandem weiterverfolgen konntest.</p>
+                    <p><strong>Dann bring sie mit.</strong></p>
+                    <p>Gemeinsam können aus einer Frage neue Erkenntnisse, aus einzelnen Quellen ein Zusammenhang und aus persönlichem Interesse ein gemeinsames Forschungsprojekt entstehen.</p>
+
+                    <div class="about-closing">
+                        <p><strong>Sonderbauvorhaben – Untertage e. V.</strong></p>
+                        <p><strong>Geschichte erforschen. Quellen verstehen. Erkenntnisse bewahren.</strong></p>
+                        <p>Wir freuen uns über Menschen, die ihre Begeisterung für Geschichte nicht nur bewahren, sondern <strong>gemeinsam mit anderen weitertragen möchten.</strong></p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div id="publicPanelProjects" class="public-panel">
+            <div class="public-container about-content">
+                <h2>Projekt-Übersicht</h2>
+                <p>Wählen Sie ein Bundesland aus, um die zugehörigen Projekte und Forschungsvorhaben anzuzeigen.</p>
+                <div class="project-tree" aria-label="Projektübersicht nach Bundesland">
+                    <div class="project-tree-root">Deutschland</div>
+                    <div class="project-state-list" role="tablist" aria-label="Bundesländer">
+                        <button class="project-state-button active" id="state-tab-bw" type="button" role="tab" aria-selected="true" aria-controls="state-panel" onclick="showProjectState('bw', this)">Baden-Württemberg</button>
+                        <button class="project-state-button" id="state-tab-by" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('by', this)">Bayern</button>
+                        <button class="project-state-button" id="state-tab-be" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('be', this)">Berlin</button>
+                        <button class="project-state-button" id="state-tab-bb" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('bb', this)">Brandenburg</button>
+                        <button class="project-state-button" id="state-tab-hb" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('hb', this)">Bremen</button>
+                        <button class="project-state-button" id="state-tab-hh" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('hh', this)">Hamburg</button>
+                        <button class="project-state-button" id="state-tab-he" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('he', this)">Hessen</button>
+                        <button class="project-state-button" id="state-tab-mv" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('mv', this)">Mecklenburg-Vorpommern</button>
+                        <button class="project-state-button" id="state-tab-ni" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('ni', this)">Niedersachsen</button>
+                        <button class="project-state-button" id="state-tab-nw" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('nw', this)">Nordrhein-Westfalen</button>
+                        <button class="project-state-button" id="state-tab-rp" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('rp', this)">Rheinland-Pfalz</button>
+                        <button class="project-state-button" id="state-tab-sl" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('sl', this)">Saarland</button>
+                        <button class="project-state-button" id="state-tab-sn" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('sn', this)">Sachsen</button>
+                        <button class="project-state-button" id="state-tab-st" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('st', this)">Sachsen-Anhalt</button>
+                        <button class="project-state-button" id="state-tab-sh" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('sh', this)">Schleswig-Holstein</button>
+                        <button class="project-state-button" id="state-tab-th" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('th', this)">Thüringen</button>
+                    </div>
+                    <section class="project-state-panel" id="state-panel" role="tabpanel" aria-labelledby="state-tab-bw">
+                        <h3 id="projectStateTitle">Baden-Württemberg</h3>
+                        <p id="projectStateDescription">Für dieses Bundesland sind derzeit noch keine Projekte eingetragen.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div id="publicPanelStatute" class="public-panel">
+            <div class="public-container impressum-box">
+                <h3>Satzung</h3>
+                <iframe src="Satzung_Sonderbauvorhaben-Untertage_Entwurf%20(1)finalll.pdf#toolbar=0&navpanes=0" title="Satzung des Vereins Sonderbauvorhaben - Untertage e.V." style="display: block; width: 100%; height: 80vh; min-height: 700px; margin-top: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff;"></iframe>
+            </div>
+        </div>
+
+        <div id="publicPanelApplication" class="public-panel">
+            <div class="public-container impressum-box">
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <p><strong>Lust auf Sonderbauvorhaben - Untertage 🛠️ So einfach werden Sie Mitglied:</strong></p>
+                        <p>1. Füllen Sie die Felder direkt am Smartphone oder PC aus und unterschreiben Sie mit dem Finger auf dem Bildschirm.</p>
+                        <p>2. Speichern / Teilen: Speichern Sie das fertige Dokument ab und senden Sie es uns als ganz normalen E-Mail-Anhang an: sonderbauvorhabenuntertage@gmail.com</p>
+                    </div>
+                    <img src="Unbenannt-1.png" alt="Vereinslogo Sonderbauvorhaben Untertage e.V." style="max-width: 500px; width: 100%; height: auto; flex-shrink: 0;">
+                </div>
+            </div>
+
+            <form id="mitgliedsantrag-form" style="max-width: 600px; margin: 2em auto 0; font-family: Arial, sans-serif; padding: 20px; border: 1px solid #ddd; background: #fff;">
+
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h1 style="margin: 0; font-size: 1.8em;">Sonderbauvorhaben – Untertage e.V.</h1>
+                    <p style="margin: 5px 0;"><strong>Vereinssitz:</strong> Arnstadt</p>
+                    <p style="margin: 5px 0;">registriert beim Amtsgericht Arnstadt Vereinsregister VR 110878</p>
+                    <p style="margin: 5px 0;"><strong>Vereinsmail:</strong> sonderbauvorhabenuntertage@gmail.com</p>
+                </div>
+
+                <hr style="border: 0; border-top: 2px solid #333; margin-bottom: 20px;">
+
+                <h2 style="font-size: 1.4em;">Antrag auf Mitgliedschaft</h2>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Art des Antrags (bitte wählen):</label>
+                    <label><input type="checkbox" name="antrag_art" value="ordentlich"> Ich beantrage die ordentliche Mitgliedschaft</label><br>
+                    <label><input type="checkbox" name="antrag_art" value="foerder"> Antrag auf eine Fördermitgliedschaft</label>
+                </div>
+
+                <div style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-left: 4px solid #ccc;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Spenden-Option:</label>
+                    <p style="margin: 0 0 5px 0; font-size: 0.9em;">Ich möchte dem Verein „Sonderbauvorhaben – Untertage e.V.“ spenden:</p>
+                    <label><input type="checkbox" name="spende_rhythmus" value="einmalig"> einmalig</label>&nbsp;&nbsp;
+                    <label><input type="checkbox" name="spende_rhythmus" value="jaehrlich"> jährlich</label>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <p style="margin: 0 0 5px 0;">Hiermit beantrage ich die Aufnahme im Verein „Sonderbauvorhaben – Untertage e.V.“</p>
+                    <label>ab Monat: <input type="text" name="beitritt_monat" placeholder="z.B. September" style="width: 120px; padding: 5px;"></label>
+                    <label style="margin-left: 10px;">Jahr: <input type="number" name="beitritt_jahr" value="2026" style="width: 80px; padding: 5px;"></label>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.2em;">Persönliche Daten:</h3>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px;">
+                    <label>Name: <input type="text" name="nachname" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Vorname: <input type="text" name="vorname" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Geboren am: <input type="text" name="geburtsdatum" placeholder="TT.MM.JJJJ" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Beruf / Tätigkeit: <input type="text" name="beruf" style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Straße, Nr.: <input type="text" name="strasse" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <div style="display: grid; grid-template-columns: 80px 1fr; gap: 10px;">
+                        <label>PLZ: <input type="text" name="plz" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                        <label>Ort: <input type="text" name="ort" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    </div>
+                    <label>E-Mail: <input type="email" name="email" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Handynummer: <input type="tel" name="handy" style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <p style="font-size: 0.85em; color: #555; margin: 0;">Der Verein nutzt diese Mailadresse zum Versand von Einladungen und Mitgliederinformationen.</p>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.2em;">Beitragsregeln laut Beitragsordnung: Jahresbeitrag oder Spende</h3>
+                <p style="font-size: 0.9em; color: #555; margin-top: 0;">Bitte wählen Sie Ihren Beitrag aus oder tragen Sie Ihre Spendensumme ein:</p>
+                <div style="margin-bottom: 20px; line-height: 1.6;">
+                    <label><input type="checkbox" name="beitrag_typ" value="erwachsene"> Erwachsene Mitglieder (44€)</label><br>
+                    <label><input type="checkbox" name="beitrag_typ" value="jugend"> Jugendmitglieder (22€)</label><br>
+                    <label><input type="checkbox" name="beitrag_typ" value="foerder_beitrag"> Fördermitglieder (120€)</label><br>
+                    <label><input type="checkbox" name="beitrag_typ" value="familie"> Familienbeitrag, jedes weitere Familienmitglied (30€)</label><br>
+                    <label style="margin-top: 5px; display: inline-block;">Spendensumme: <input type="text" name="spenden_summe" placeholder="Betrag in €" style="width: 100px; padding: 5px;"></label>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.1em; margin-bottom: 5px;">Erklärung zu Satzung und Datenverwendung:</h3>
+                <div style="font-size: 0.85em; color: #333; text-align: justify; line-height: 1.4; background: #f5f5f5; padding: 12px; border: 1px solid #ccc; margin-bottom: 20px; max-height: 180px; overflow-y: auto;">
+                    Mit meiner Unterschrift erkenne ich die Satzung des Vereins „Sonderbauvorhaben – Untertage e.V.“ an und beantrage die Aufnahme. <br><br>
+                    Ich habe die Datenschutzerklärung im Reiter „Datenschutz“ zur Kenntnis genommen. Die Angaben aus diesem Antrag werden zur Prüfung des Mitgliedsantrags und – bei Aufnahme – zur Durchführung der Mitgliedschaft verarbeitet. Ohne die erforderlichen Angaben kann der Antrag gegebenenfalls nicht bearbeitet werden. Weitere Informationen zu Rechtsgrundlagen, Empfängern, Speicherdauer und meinen Datenschutzrechten enthält die Datenschutzerklärung.
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Unterschrift des Antragstellers:</label>
+                    <div style="border: 1px solid #000; background: #fff; width: 100%; max-width: 400px; height: 150px; position: relative;">
+                        <canvas id="sig-pad-mitglied" width="400" height="150" tabindex="0" role="img" aria-label="Unterschriftenfeld für den Antragsteller" style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                    </div>
+                    <button type="button" id="clear-mitglied" style="margin-top: 5px; font-size: 0.8em; padding: 3px 8px;">Leeren</button>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.1em; margin-bottom: 5px;">Zusätzliche Unterschrift der Eltern bei Minderjährigen:</h3>
+                <p style="font-size: 0.85em; color: #333; margin: 0 0 10px 0; line-height: 1.4;">
+                    Wir verpflichten uns hiermit dem Verein „Sonderbauvorhaben - Untertage e.V.“ gegenüber zur Zahlung der Mitgliedsbeiträge als Gesamtschuldner neben unserem Kind (Schuldnerbeitritt).
+                </p>
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Unterschrift der Eltern / Gesetzlichen Vertreter:</label>
+                    <div style="border: 1px solid #000; background: #fff; width: 100%; max-width: 400px; height: 150px; position: relative;">
+                        <canvas id="sig-pad-eltern" width="400" height="150" tabindex="0" role="img" aria-label="Unterschriftenfeld für Eltern oder gesetzliche Vertreter" style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                    </div>
+                    <button type="button" id="clear-eltern" style="margin-top: 5px; font-size: 0.8em; padding: 3px 8px;">Leeren</button>
+                </div>
+
+                <hr style="border: 0; border-top: 2px solid #333; margin-bottom: 25px;">
+
+                <div style="text-align: center;">
+                    <button type="submit" style="padding: 12px 30px; background-color: #d9534f; color: white; border: none; font-size: 1.1em; font-weight: bold; cursor: pointer; border-radius: 4px; width: 100%; max-width: 400px;">
+                        Antrag herunterladen
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="publicPanelImpressum" class="public-panel">
+            <div class="public-container impressum-box">
+                <h3>Impressum</h3>
+                <p>&nbsp;</p>
+                <p><strong>Sonderbauvorhaben – Untertage e. V.</strong></p>
+                <p>Vereinssitz: Arnstadt</p>
+                <p>Geschäftsstelle / Postanschrift: Frühlingstraße 7, 83128 Halfing</p>
+                <p>&nbsp;</p>
+                <p>E-Mail: <a href="mailto:sonderbauvorhabenuntertage@gmail.com">sonderbauvorhabenuntertage@gmail.com</a></p>
+                <p>&nbsp;</p>
+                <p>Registriert beim Amtsgericht Arnstadt</p>
+                <p>im Vereinsregister: VR 110878</p>
+                <p>&nbsp;</p>
+                <p><strong>Vorstandsmitglieder:</strong></p>
+                <p>&nbsp;</p>
+                <p>Carl-Leon Osiander (1. Vorsitzender)</p>
+                <p>Carl-Leon Osiander (Finanzverantwortlicher)</p>
+                <p>&nbsp;</p>
+                <h4 style="margin-top: 20px; margin-bottom: 10px; color: #8B0000;">Haftungsausschluss (Disclaimer)</h4>
+                <p><em>Quelle: eRecht24.de – Internetrecht von Rechtsanwalt Sören Siebert</em></p>
+                <p>&nbsp;</p>
+                <p><strong>Haftung für Inhalte</strong></p>
+                <p>&nbsp;</p>
+                <p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.</p>
+                <p>&nbsp;</p>
+                <p>Für eigene Inhalte auf dieser Website sind wir nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder aktiv nach Umständen zu forschen, die auf rechtswidrige Tätigkeiten hinweisen. Gesetzliche Pflichten zur Entfernung oder Sperrung von Informationen bleiben unberührt. Sobald uns konkrete Rechtsverletzungen bekannt werden, prüfen wir diese und entfernen rechtswidrige Inhalte gegebenenfalls umgehend.</p>
+                <p>&nbsp;</p>
+                <p><strong>Haftung für Links</strong></p>
+                <p>&nbsp;</p>
+                <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+                <p>&nbsp;</p>
+                <p><strong>Urheberrecht</strong></p>
+                <p>&nbsp;</p>
+                <p>Die vom Verein erstellten Inhalte und Werke dieser Website sind urheberrechtlich geschützt. Eine Vervielfältigung, Verbreitung oder sonstige Nutzung außerhalb der gesetzlichen Schranken bedarf der vorherigen Zustimmung des Vereins. Unerlaubte Nutzungen können zivilrechtliche Ansprüche auslösen und, sofern die gesetzlichen Voraussetzungen erfüllt sind, strafrechtliche Folgen haben. Rechte Dritter an entsprechend gekennzeichneten Inhalten bleiben unberührt.</p>
+                <p>&nbsp;</p>
+                <p><strong>Datenschutz</strong></p>
+                <p>&nbsp;</p>
+                <p>Informationen zur Verarbeitung personenbezogener Daten, zu den eingesetzten Diensten, Speicherdauern und Ihren Rechten finden Sie in unserer <a href="#" onclick="showPublicTab('privacy'); return false;">Datenschutzerklärung</a>.</p>
+                <img class="impressum-heading" src="IMG_3748.png" alt="Sonderbauvorhaben - Untertage e.V.">
+            </div>
+        </div>
+
+        <div id="publicPanelPrivacy" class="public-panel">
+            <div class="public-container about-content">
+                <h2>Datenschutzerklärung</h2>
+                <p><strong>Stand: 9. Dezember 2026</strong></p>
+
+                <h3>1. Verantwortlicher</h3>
+                <p>Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist der Verein:</p>
+                <p><strong>Sonderbauvorhaben – Untertage e. V.</strong><br>
+                    Vereinssitz: Arnstadt<br>
+                    Geschäftsstelle / Postanschrift: Frühlingstraße 7, 83128 Halfing<br>
+                    Datenschutzanfragen: <a href="mailto:sonderbauvorhabenuntertage@gmail.com">sonderbauvorhabenuntertage@gmail.com</a></p>
+                <p>Nach Auskunft des Vereins ist derzeit kein Datenschutzbeauftragter bestellt; nach Einschätzung des Vereins besteht keine Pflicht zur Bestellung.</p>
+
+                <h3>2. Aufruf der Website und Hosting</h3>
+                <p>Nach Auskunft des Vereins wird die Website bei Netlify gehostet. Beim Aufruf verarbeitet der Hoster technisch erforderliche Verbindungs- und Zugriffsdaten, insbesondere IP-Adresse, Zeitpunkt, angeforderte Seite, Referrer sowie Browser- und Geräteinformationen, um die Website auszuliefern und den sicheren Betrieb zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse ist der sichere und funktionsfähige Betrieb der Website.</p>
+                <p>Nach Auskunft des Vereins wurden die für das Netlify-Konto geltenden Vertragsbedingungen, Verarbeitungsorte, Speicherfristen, Auftragsverarbeitungsregelungen und mögliche Übermittlungen außerhalb des Europäischen Wirtschaftsraums geprüft. Netlify verarbeitet technische Daten nach den für das Konto geltenden Bedingungen und speichert Protokolldaten entsprechend den jeweils geltenden Einstellungen und Fristen.</p>
+
+                <h3>3. Lokaler Speicher im Browser</h3>
+                <p>Wenn öffentliche Vereinsnachrichten nicht von Supabase geladen werden können, versucht die Website, vorhandene Nachrichten aus dem lokalen Browserspeicher (Local Storage, Schlüssel „publicNewsPosts“) zu lesen. Das Mitgliedsantragsformular legt seine Angaben und Unterschriften nicht in diesem Speicher ab. Einträge im lokalen Speicher können Sie über die Einstellungen Ihres Browsers löschen.</p>
+                <p>Im Website-Code sind derzeit keine Analyse- oder Werbetrackingdienste eingebunden. Laut aktuellem Netlify-Dashboard ist Netlify Analytics nicht aktiviert; dort wird „Enable Analytics“ angeboten.</p>
+
+                <h3>4. Mitgliedsantrag</h3>
+                <p>Das Formular erstellt das ausgefüllte und unterschriebene Antragsdokument lokal in Ihrem Browser als PDF und löst den Download auf Ihr Gerät aus. Die Website greift nicht anderweitig auf Ihr Gerät zu, übermittelt die Formularangaben oder Unterschriften nicht automatisch an den Verein, öffnet keine E-Mail-App und speichert den Antrag nicht in der Supabase-Datenbank. Sie speichern die PDF selbst und senden sie anschließend selbstständig als E-Mail-Anhang an sonderbauvorhabenuntertage@gmail.com. Der Vorstand prüft den Antrag und informiert Sie über die angegebene E-Mail-Adresse über Annahme oder Ablehnung.</p>
+                <p>Der Antrag kann Name, Geburtsdatum, Beruf/Tätigkeit, Anschrift, E-Mail-Adresse, Telefonnummer, gewünschte Mitgliedschaft, Beitrags- oder Spendenangaben sowie die Unterschrift des Antragstellers und gegebenenfalls der gesetzlichen Vertreter enthalten. Die Daten werden zur Prüfung des Antrags und – bei Aufnahme – zur Begründung und Durchführung der Mitgliedschaft verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO; soweit gesetzliche Aufbewahrungspflichten bestehen, zusätzlich Art. 6 Abs. 1 lit. c DSGVO. Nach Auskunft des Vereins haben ausschließlich die Vorsitzenden Zugriff auf personenbezogene Daten.</p>
+                <p>Bei der Übermittlung und Bearbeitung können außerdem die E-Mail-Dienste des Absenders und des Vereins die Nachricht und den Anhang verarbeiten. Nach Auskunft des Vereins wurden die verwendeten E-Mail-Konten sowie deren Speicher- und Zugriffseinstellungen geprüft. Eine normale E-Mail ist nicht zwingend Ende-zu-Ende-verschlüsselt und kann daher mit Übermittlungsrisiken verbunden sein.</p>
+                <p>Bei Annahme werden die für die Mitgliederverwaltung erforderlichen Daten für die Dauer der Mitgliedschaft in den Vereinsunterlagen gespeichert. Nach einem Austritt löscht der Verein diese Daten innerhalb einer Woche. Bei Ablehnung oder Rücknahme eines Mitgliedsantrags werden die Antragsdaten innerhalb einer Woche nach der Entscheidung beziehungsweise Rücknahme gelöscht. Ausgenommen sind nur Daten, die aufgrund gesetzlicher Aufbewahrungspflichten oder zur Geltendmachung, Ausübung oder Verteidigung konkreter Rechtsansprüche erforderlich sind. Diese Daten werden auf das notwendige Minimum beschränkt, mit eingeschränktem Zugriff aufbewahrt und nach Wegfall des Grundes gelöscht. Der Verein setzt diese Fristen auch für E-Mail-Anlagen und Arbeitskopien um.</p>
+
+                <h3>5. Öffentliche Vereinsnachrichten und Supabase</h3>
+                <p>Nach Auskunft des Vereins wird Supabase ausschließlich für öffentliche Vereinsnachrichten genutzt. Beim Laden dieser Inhalte stellt der Browser eine Verbindung zum Supabase-Projekt her. Dabei werden technische Verbindungsdaten wie die IP-Adresse übermittelt. Die Website ruft Nachrichtentitel, Inhalte, Medienverweise, Veröffentlichungs- und Änderungszeitpunkte sowie den zugehörigen Anzeigenamen ab. Diese Informationen werden zur Anzeige der öffentlichen Vereinsnachrichten verarbeitet. Für die Bereitstellung des öffentlichen Online-Angebots stützt sich der Verein auf Art. 6 Abs. 1 lit. f DSGVO; sein Interesse ist, über Vereinsaktivitäten zu informieren.</p>
+                <p>Das Supabase-Projekt ist laut Dashboard in der Region eu-west-3 (Europe/Paris, Frankreich) eingerichtet. Nach Auskunft des Vereins gilt das Supabase-Data Processing Addendum (DPA) für dieses Projekt. Nach dem derzeit erkennbaren Website-Code werden Mitgliedsanträge und Unterschriften nicht an Supabase übermittelt. Laut Supabase verbleiben die primäre Datenbank und deren Backups in der gewählten Region; Projektmetadaten, Systemprotokolle, Telemetrie und Supportdaten können auch an anderen Orten verarbeitet werden, darunter laut Supabase-Informationen Singapur und die USA. Details stehen im <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener noreferrer">Data Processing Addendum (DPA)</a> und in den <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq" target="_blank" rel="noopener noreferrer">Informationen zu Datenstandort und Übermittlungen</a>. Das DPA bestimmt Supabase als Auftragsverarbeiter und den Verein als Verantwortlichen. Es ergänzt die Supabase-Nutzungsbedingungen; für Übermittlungen außerhalb des EWR sind darin Standardvertragsklauseln vorgesehen. Die Annahme der Nutzungsbedingungen gilt laut DPA als deren Unterzeichnung.</p>
+                <p>Öffentliche Vereinsnachrichten bleiben gespeichert, bis der Verein sie löscht. Nach dem DPA werden Datenkopien nach Löschung eines Projekts oder Kontos grundsätzlich innerhalb von 30 Tagen gelöscht; bestimmte Systemprotokolle können bis zu 365 Tage gespeichert bleiben. Gesetzliche Aufbewahrungspflichten können längere Fristen erfordern. Diese Fristen beziehen sich auf die Löschung eines Projekts oder Kontos bei Supabase, nicht auf die Löschfrist für Mitgliedsanträge, die laut Website-Code nicht an Supabase übermittelt werden.</p>
+
+                <h3>6. Externe JavaScript-Bibliotheken</h3>
+                <p>Die Website lädt technische Bibliotheken für Supabase sowie für PDF-Erstellung und Unterschriften von jsDelivr (cdn.jsdelivr.net). Beim Abruf wird eine Verbindung zum CDN hergestellt; dabei können insbesondere IP-Adresse, Zeitpunkt und technische Browserdaten verarbeitet werden. Die Bibliotheken dienen der Anzeige öffentlicher Nachrichten und der lokalen Erstellung des Mitgliedsantrags. Nach Auskunft des Vereins soll jsDelivr weiterhin genutzt werden.</p>
+
+                <h3>7. Kontakt per E-Mail</h3>
+                <p>Wenn Sie den Verein per E-Mail kontaktieren, verarbeitet der Vorstand die von Ihnen übermittelten Kontaktdaten und den Nachrichteninhalt zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage mit einer Mitgliedschaft oder vorvertraglichen Maßnahmen zusammenhängt; in anderen Fällen Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Pflichten oder erforderlichen Gründe zur Rechtsverteidigung entgegenstehen. E-Mail-Dienste können die Nachricht zur Übermittlung und Speicherung verarbeiten.</p>
+
+                <h3>8. Ihre Rechte</h3>
+                <p>Sie haben nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. e oder f DSGVO (Art. 21). Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt. Sie können Ihre Rechte unter der in Abschnitt 1 genannten E-Mail-Adresse geltend machen.</p>
+                <p>Sie haben außerdem das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Für Thüringen ist dies der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit (TLfDI): <a href="https://www.tlfdi.de/" target="_blank" rel="noopener noreferrer">www.tlfdi.de</a>.</p>
+
+                <h3>9. Pflicht zur Bereitstellung und automatisierte Entscheidungen</h3>
+                <p>Die Bereitstellung technischer Verbindungsdaten ist für den Aufruf der Website erforderlich. Die im Mitgliedsantrag als erforderlich gekennzeichneten Angaben werden benötigt, um den Antrag zu prüfen; ohne sie kann der Verein den Antrag möglicherweise nicht bearbeiten. Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nach dem derzeitigen Projektstand nicht statt.</p>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+        // Unterschriftenfelder (Antragsteller + Eltern) für den interaktiven Mitgliedsantrag
+        (function initMitgliedsantragForm() {
+            const form = document.getElementById('mitgliedsantrag-form');
+            if (!form) return;
+
+            const canvasMitglied = document.getElementById('sig-pad-mitglied');
+            const padMitglied = new SignaturePad(canvasMitglied);
+            document.getElementById('clear-mitglied').addEventListener('click', () => padMitglied.clear());
+
+            const canvasEltern = document.getElementById('sig-pad-eltern');
+            const padEltern = new SignaturePad(canvasEltern);
+            document.getElementById('clear-eltern').addEventListener('click', () => padEltern.clear());
+
+            // Verhindert Verzerrung der Unterschrift auf Bildschirmen mit abweichendem devicePixelRatio
+            function resizeCanvas(canvas, pad) {
+                // Solange der Tab noch ausgeblendet ist, hat der Canvas keine Fläche – dann nichts tun,
+                // sonst wird das Zeichnen unmöglich (Breite/Höhe 0)
+                if (canvas.offsetWidth === 0 || canvas.offsetHeight === 0) return;
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                const oldData = pad.toData();
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                canvas.getContext('2d').scale(ratio, ratio);
+                pad.clear();
+                pad.fromData(oldData);
+            }
+
+            function resizeAllSignatureCanvases() {
+                resizeCanvas(canvasMitglied, padMitglied);
+                resizeCanvas(canvasEltern, padEltern);
+            }
+
+            window.addEventListener('resize', resizeAllSignatureCanvases);
+            // Erneut ausführen, sobald der Antrags-Tab sichtbar geschaltet wird
+            window.refreshMitgliedsantragCanvases = resizeAllSignatureCanvases;
+
+            resizeAllSignatureCanvases();
+
+            // Erzeugt ein einziges PDF-Dokument mit allen Angaben und beiden Unterschriften
+            function buildApplicationPdf(data, nachname, vorname) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+                const marginX = 15;
+                let y = 20;
+
+                const addLine = (text) => {
+                    const lines = doc.splitTextToSize(text, 180);
+                    doc.text(lines, marginX, y);
+                    y += lines.length * 6;
+                };
+
+                doc.setFontSize(16);
+                addLine('Sonderbauvorhaben – Untertage e.V.');
+                doc.setFontSize(11);
+                addLine('Vereinssitz: Arnstadt   |   E-Mail: sonderbauvorhabenuntertage@gmail.com');
+                y += 4;
+                doc.setFontSize(14);
+                addLine('Antrag auf Mitgliedschaft');
+                y += 2;
+                doc.setFontSize(11);
+
+                addLine(`Art des Antrags: ${data.getAll('antrag_art').join(', ') || 'nicht angegeben'}`);
+                addLine(`Name: ${nachname}    Vorname: ${vorname}`);
+                addLine(`Geburtsdatum: ${data.get('geburtsdatum') || ''}`);
+                addLine(`Beruf/Tätigkeit: ${data.get('beruf') || ''}`);
+                addLine(`Anschrift: ${data.get('strasse') || ''}, ${data.get('plz') || ''} ${data.get('ort') || ''}`);
+                addLine(`E-Mail: ${data.get('email').trim()}`);
+                addLine(`Handynummer: ${data.get('handy') || ''}`);
+                addLine(`Beitritt ab: ${data.get('beitritt_monat') || ''} ${data.get('beitritt_jahr') || ''}`);
+                y += 2;
+                addLine(`Beitragsstufe: ${data.getAll('beitrag_typ').join(', ') || 'nicht angegeben'}`);
+                const spendeRhythmus = data.getAll('spende_rhythmus').join(', ');
+                const spendenSumme = data.get('spenden_summe') || '';
+                addLine(`Spende: ${spendeRhythmus || 'keine'} ${spendenSumme ? '(' + spendenSumme + '€)' : ''}`);
+                y += 4;
+
+                addLine('Ich habe die Datenschutzhinweise zur Kenntnis genommen. Die für die Antragsprüfung und eine ' +
+                    'Mitgliedschaft erforderliche Verarbeitung meiner Daten erfolgt auf den dort beschriebenen ' +
+                    'Rechtsgrundlagen. Diese Kenntnisnahme ist keine Einwilligung in weitere freiwillige Zwecke.');
+                y += 6;
+
+                doc.text('Unterschrift Antragsteller:', marginX, y);
+                doc.addImage(padMitglied.toDataURL('image/png'), 'PNG', marginX, y + 3, 80, 30);
+                y += 40;
+
+                if (!padEltern.isEmpty()) {
+                    doc.text('Unterschrift Eltern / gesetzl. Vertreter:', marginX, y);
+                    doc.addImage(padEltern.toDataURL('image/png'), 'PNG', marginX, y + 3, 80, 30);
+                    y += 40;
+                }
+
+                return doc;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (padMitglied.isEmpty()) {
+                    alert('Bitte unterschreiben Sie den Antrag als Antragsteller vor dem Absenden.');
+                    return;
+                }
+
+                const data = new FormData(form);
+                const nachname = data.get('nachname').trim();
+                const vorname = data.get('vorname').trim();
+
+                const pdf = buildApplicationPdf(data, nachname, vorname);
+                const filename = `Mitgliedsantrag_${nachname}_${vorname}.pdf`;
+                pdf.save(filename);
+                alert(`Der Antrag wurde als PDF (${filename}) auf Ihr Gerät heruntergeladen. Senden Sie die Datei anschließend selbst als E-Mail-Anhang an sonderbauvorhabenuntertage@gmail.com. Der Vorstand prüft den Antrag und meldet sich bei Ihnen.`);
+            });
+        })();
+
+        const SUPABASE_URL = 'https://ljoadisajvkaeyhkctkr.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_6wa5Su3gGiHdc-RJQyjA8A_gqyU_hZj';
+        const PUBLIC_NEWS_KEY = 'publicNewsPosts';
+        const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+            })
+            : null;
+
+        function showPublicHome() {
+            showPublicTab('home');
+            renderPublicNews();
+        }
+
+        function showPublicTab(tab) {
+            const panels = {
+                home: 'publicPanelHome',
+                about: 'publicPanelAbout',
+                projects: 'publicPanelProjects',
+                statute: 'publicPanelStatute',
+                application: 'publicPanelApplication',
+                impressum: 'publicPanelImpressum',
+                privacy: 'publicPanelPrivacy'
+            };
+            const panelId = panels[tab];
+            if (!panelId) return;
+
+            Object.values(panels).forEach(id => document.getElementById(id).classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+            updatePublicTabs(tab);
+
+            if (tab === 'application' && typeof window.refreshMitgliedsantragCanvases === 'function') {
+                window.refreshMitgliedsantragCanvases();
+            }
+        }
+
+        function showProjectState(state, selectedTab) {
+            const stateNames = {
+                bw: 'Baden-Württemberg', by: 'Bayern', be: 'Berlin', bb: 'Brandenburg',
+                hb: 'Bremen', hh: 'Hamburg', he: 'Hessen', mv: 'Mecklenburg-Vorpommern',
+                ni: 'Niedersachsen', nw: 'Nordrhein-Westfalen', rp: 'Rheinland-Pfalz',
+                sl: 'Saarland', sn: 'Sachsen', st: 'Sachsen-Anhalt',
+                sh: 'Schleswig-Holstein', th: 'Thüringen'
+            };
+            const stateName = stateNames[state];
+            if (!stateName) return;
+
+            document.querySelectorAll('.project-state-button').forEach(button => {
+                const isSelected = button === selectedTab;
+                button.classList.toggle('active', isSelected);
+                button.setAttribute('aria-selected', String(isSelected));
+            });
+            document.getElementById('projectStateTitle').textContent = stateName;
+            document.getElementById('state-panel').setAttribute('aria-labelledby', selectedTab.id);
+        }
+
+        function updatePublicTabs(activeTab) {
+            document.querySelectorAll('.public-nav').forEach(button => {
+                button.classList.toggle('active', button.dataset.publicTab === activeTab);
+            });
+        }
+
+        async function getPublicNewsPosts() {
+            if (supabaseClient) {
+                const { data, error } = await supabaseClient
+                    .from('news_posts')
+                    .select('id, author_id, content, image_url, video_url, created_at, updated_at, profiles(display_name)')
+                    .order('created_at', { ascending: false });
+                if (!error && data) {
+                    return data.map(post => ({
+                        author: post.profiles?.display_name || 'Vorstand',
+                        text: post.content || '',
+                        imageUrl: post.image_url || '',
+                        videoUrl: post.video_url || '',
+                        date: new Date(post.updated_at || post.created_at).toLocaleString('de-DE')
+                    }));
+                }
+                if (error) console.warn('Öffentliche Neuigkeiten konnten nicht geladen werden:', error.message);
+            }
+            return JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
+        }
+
+        async function renderPublicNews() {
+            const list = document.getElementById('newsList');
+            if (!list) return;
+            const posts = await getPublicNewsPosts();
+            list.replaceChildren();
+            if (!posts.length) {
+                const empty = document.createElement('div');
+                empty.className = 'news-empty';
+                empty.textContent = 'Noch keine Neuigkeiten veröffentlicht.';
+                list.append(empty);
+                return;
+            }
+
+            posts.forEach(post => {
+                const card = document.createElement('article');
+                card.className = 'news-card';
+                const header = document.createElement('div');
+                header.className = 'news-header';
+                const author = document.createElement('strong');
+                author.textContent = post.author || 'Vorstand';
+                const date = document.createElement('span');
+                date.textContent = post.date || '';
+                header.append(author, date);
+                card.append(header);
+
+                const body = document.createElement('div');
+                body.className = 'news-body';
+                if (post.text) {
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = post.text;
+                    body.append(paragraph);
+                }
+                card.append(body);
+
+                [post.imageUrl, post.videoUrl].forEach((source, index) => {
+                    if (!source) return;
+                    let url;
+                    try {
+                        url = new URL(source, window.location.href);
+                    } catch {
+                        return;
+                    }
+                    if (!['http:', 'https:'].includes(url.protocol)) return;
+                    if (index === 0) {
+                        const image = document.createElement('img');
+                        image.src = url.href;
+                        image.alt = 'Vereinsbild';
+                        card.append(image);
+                    } else {
+                        const video = document.createElement('video');
+                        video.controls = true;
+                        const sourceElement = document.createElement('source');
+                        sourceElement.src = url.href;
+                        sourceElement.type = 'video/mp4';
+                        video.append(sourceElement);
+                        card.append(video);
+                    }
+                });
+                list.append(card);
+            });
+        }
+
+        window.addEventListener('load', function() {
+            showPublicHome();
+        });
+    </script>
+</body>
+</html>
