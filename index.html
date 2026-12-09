@@ -640,7 +640,7 @@
         @media (max-width: 700px) {
             body { padding: 8px; }
             .site-header { gap: 8px; padding: 12px; }
-            .site-header h1 { font-size: 1.7em; }
+            .site-header h1 { font-size: clamp(1rem, 4vw, 1.4rem); overflow-wrap: anywhere; }
             .site-header img { width: 150px; max-width: 40%; }
             .public-navbar { display: grid; grid-template-columns: 1fr 1fr; }
             .public-nav { min-width: 0; flex-basis: auto; font-size: 14px; }
@@ -926,7 +926,7 @@
     <div id="publicHome" class="public-shell">
         <div class="public-navbar">
             <button class="public-nav active" type="button" data-public-tab="home" onclick="showPublicTab('home')">Startseite</button>
-            <button class="public-nav" type="button" data-public-tab="about" onclick="showPublicTab('about')">Wer sind wir</button>
+            <button class="public-nav" type="button" data-public-tab="about" onclick="showPublicTab('about')">Wir sind wer</button>
             <button class="public-nav" type="button" data-public-tab="statute" onclick="showPublicTab('statute')">Satzung</button>
             <button class="public-nav public-nav-application" type="button" data-public-tab="application" aria-label="Mitgliedsantrag" onclick="showPublicTab('application')"><span>Mitgliedsantrag</span></button>
             <button class="public-nav" type="button" data-public-tab="projects" onclick="showPublicTab('projects')">Projekt-Übersicht</button>
