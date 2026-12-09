@@ -3,14 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sonderbauvorhaben-Untertage.de – Startseite des Vereins mit Neuigkeiten, Mitgliederdaten, Archiv und Vorstand-Informationen.">
+    <meta name="description" content="Sonderbauvorhaben-Untertage.de – Informationen zum Verein, seinen Forschungsschwerpunkten und aktuellen Neuigkeiten.">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="Sonderbauvorhaben-Untertage.de">
-    <meta property="og:description" content="Offizielle Startseite des Vereins mit Vereinsnachrichten und Mitgliederservice.">
+    <meta property="og:description" content="Offizielle Startseite des Vereins mit Projektübersicht und Vereinsnachrichten.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sonderbauvorhaben-untertage.de/">
+    <meta property="og:image" content="https://sonderbauvorhaben-untertage.de/Vereinslogofinal.png">
+    <meta property="og:image:alt" content="Vereinslogo Sonderbauvorhaben - Untertage e.V.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sonderbauvorhaben-Untertage.de">
+    <meta name="twitter:description" content="Offizielle Startseite des Vereins mit Projektübersicht und Vereinsnachrichten.">
+    <meta name="twitter:image" content="https://sonderbauvorhaben-untertage.de/Vereinslogofinal.png">
     <link rel="canonical" href="https://sonderbauvorhaben-untertage.de/">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: https:; frame-src https://drive.google.com; connect-src 'self' https://ljoadisajvkaeyhkctkr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: https:; frame-src 'self' https://drive.google.com; connect-src 'self' https://ljoadisajvkaeyhkctkr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Sonderbauvorhaben-Untertage.de</title>
     <style>
         * {
@@ -547,6 +553,32 @@
             margin: 0 auto 24px auto;
         }
 
+        .site-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            background-color: #8B0000;
+        }
+
+        .site-header h1 {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            color: #000;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        .site-header img {
+            display: block;
+            width: 220px;
+            max-width: 30%;
+            height: auto;
+            flex-shrink: 0;
+        }
+
         .public-navbar {
             display: flex;
             flex-wrap: wrap;
@@ -593,11 +625,114 @@
             display: block;
         }
 
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 8px; }
+            .site-header { gap: 8px; padding: 12px; }
+            .site-header h1 { font-size: 1.7em; }
+            .site-header img { width: 150px; max-width: 40%; }
+            .public-navbar { display: grid; grid-template-columns: 1fr 1fr; }
+            .public-nav { min-width: 0; flex-basis: auto; font-size: 14px; }
+            .login-container { margin: 20px auto; padding: 20px; }
+            .tab-content { padding: 16px; }
+            .admin-table { display: block; overflow-x: auto; white-space: nowrap; }
+            #userBar { padding: 12px !important; }
+        }
+
         .public-container {
             background: #fff;
             border-radius: 12px;
             padding: 20px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .project-tree {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .project-tree-root {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: #8B0000;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .project-state-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            position: relative;
+            margin: 12px 0 20px;
+            padding-top: 20px;
+        }
+
+        .project-state-list::before {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            height: 12px;
+            border-left: 2px solid #8B0000;
+            content: "";
+        }
+
+        .project-state-list::after {
+            position: absolute;
+            top: 10px;
+            right: 3%;
+            left: 3%;
+            border-top: 1px solid #8B0000;
+            content: "";
+        }
+
+        .project-state-button {
+            position: relative;
+            min-height: 44px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f7f7f7;
+            color: #333;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .project-state-button::before {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            height: 10px;
+            border-left: 1px solid #8B0000;
+            content: "";
+        }
+
+        .project-state-button:hover,
+        .project-state-button.active {
+            border-color: #8B0000;
+            background: #8B0000;
+            color: #fff;
+        }
+
+        .project-state-panel {
+            padding: 20px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            background: #fafafa;
+            text-align: left;
         }
 
         .about-content {
@@ -749,6 +884,13 @@
             line-height: 1.7;
         }
 
+        .impressum-heading {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 28px auto 0;
+        }
+
         .admin-overview {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -776,33 +918,20 @@
     </style>
 </head>
 <body>
-    <h1 style="text-align: center; color: #000000; background-color: #8B0000; margin-bottom: 0; font-size: 2.5em; padding: 20px; border-radius: 8px;">Sonderbauvorhaben - Untertage e.V.</h1>
-
-    <div id="userBar" style="display: none; background-color: #f5f5f5; padding: 15px 20px; border-bottom: 2px solid #ddd; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-        <div class="user-info">
-            👤 <span id="currentUser"></span> <span id="currentRole" style="color: #333; padding: 2px 6px; border-radius: 3px; margin-left: 8px; font-size: 15px;"></span>
-            <button id="editNameBtn" onclick="openEditNameModal()" style="display: none; padding: 4px 8px; margin-left: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">Name ändern</button>
-        </div>
-        <label for="presenceStatus" style="display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 20px; font-size: 14px; color: #333;">
-            Mein Status:
-            <select id="presenceStatus" onchange="savePresenceStatus(this.value)" style="padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; background: white;">
-                <option value="online">🟢 Online</option>
-                <option value="away">🟠 Abwesend</option>
-                <option value="dnd">🔴 Bitte nicht stören</option>
-                <option value="invisible">⚪ Unsichtbar</option>
-            </select>
-        </label>
-        <button class="logout-button" onclick="logout()" style="position: static; top: auto; right: auto; margin: 0;">Abmelden</button>
-    </div>
+    <header class="site-header">
+        <h1>Sonderbauvorhaben - Untertage e.V.</h1>
+        <img src="Unbenannt-1.png" alt="Vereinslogo Sonderbauvorhaben Untertage e.V.">
+    </header>
 
     <div id="publicHome" class="public-shell">
         <div class="public-navbar">
             <button class="public-nav active" type="button" data-public-tab="home" onclick="showPublicTab('home')">Startseite</button>
             <button class="public-nav" type="button" data-public-tab="about" onclick="showPublicTab('about')">Wer sind wir</button>
-            <button class="public-nav public-nav-application" type="button" data-public-tab="application" aria-label="Mitgliedsantrag beantragen" onclick="showPublicTab('application')"><span>Mitgliedsantrag</span><span>beantragen</span></button>
-            <button class="public-nav" type="button" data-public-tab="members" onclick="showPublicTab('members')">Mitgliederbereich</button>
+            <button class="public-nav" type="button" data-public-tab="statute" onclick="showPublicTab('statute')">Satzung</button>
+            <button class="public-nav public-nav-application" type="button" data-public-tab="application" aria-label="Mitgliedsantrag" onclick="showPublicTab('application')"><span>Mitgliedsantrag</span></button>
+            <button class="public-nav" type="button" data-public-tab="projects" onclick="showPublicTab('projects')">Projekt-Übersicht</button>
+            <button class="public-nav" type="button" data-public-tab="privacy" onclick="showPublicTab('privacy')">Datenschutz</button>
             <button class="public-nav" type="button" data-public-tab="impressum" onclick="showPublicTab('impressum')">Impressum</button>
-            <button id="publicAdminTab" class="public-nav" type="button" data-public-tab="admin" onclick="showPublicTab('admin')" style="display: none;">Admin</button>
         </div>
 
         <div id="publicPanelHome" class="public-panel active">
@@ -810,37 +939,6 @@
                 <div class="public-hero">
                     <h2>Vereinsleben</h2>
                     <p>Aktuelle Neuigkeiten des Vereins</p>
-                </div>
-
-                <div id="waitingBanner" class="waiting-banner" style="display: none;">
-                    <strong>Ihr Konto ist registriert und wartet auf Freigabe durch den Vorstand.</strong>
-                    <span>Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren. Danach erhalten Sie Zugriff auf Chat und digitales Archiv.</span>
-                </div>
-
-                <div id="adminOverview" class="admin-overview" style="display: none;">
-                    <div class="summary-card">
-                        <h4>Mitglieder</h4>
-                        <strong id="summaryMembers">0</strong>
-                    </div>
-                    <div class="summary-card">
-                        <h4>Ordentliche Mitglieder</h4>
-                        <strong id="summaryOrdinary">0</strong>
-                    </div>
-                    <div class="summary-card">
-                        <h4>Wartende</h4>
-                        <strong id="summaryPending">0</strong>
-                    </div>
-                </div>
-
-                <div id="newsEditor" class="news-editor" style="display: none;">
-                    <h3>Neuigkeiten / Vereinschat</h3>
-                    <input id="newsEditId" type="hidden" value="">
-                    <input id="newsImageUrl" type="url" placeholder="Bild-URL (optional)">
-                    <input id="newsImageFile" type="file" accept="image/*">
-                    <small style="display: block; margin-top: 6px; color: #666;">Bild hochladen (bis 720p / 1280 x 720, optional)</small>
-                    <textarea id="newsText" placeholder="Text zur Aufnahme schreiben..."></textarea>
-                    <input id="newsVideoUrl" type="url" placeholder="Video-URL (optional)">
-                    <button id="newsSubmitBtn" class="login-button" type="button" onclick="saveNewsPost()">Veröffentlichen</button>
                 </div>
 
                 <div id="newsList" class="news-list"></div>
@@ -910,667 +1008,427 @@
             </div>
         </div>
 
+        <div id="publicPanelProjects" class="public-panel">
+            <div class="public-container about-content">
+                <h2>Projekt-Übersicht</h2>
+                <p>Wählen Sie ein Bundesland aus, um die zugehörigen Projekte und Forschungsvorhaben anzuzeigen.</p>
+                <div class="project-tree" aria-label="Projektübersicht nach Bundesland">
+                    <div class="project-tree-root">Deutschland</div>
+                    <div class="project-state-list" role="tablist" aria-label="Bundesländer">
+                        <button class="project-state-button active" id="state-tab-bw" type="button" role="tab" aria-selected="true" aria-controls="state-panel" onclick="showProjectState('bw', this)">Baden-Württemberg</button>
+                        <button class="project-state-button" id="state-tab-by" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('by', this)">Bayern</button>
+                        <button class="project-state-button" id="state-tab-be" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('be', this)">Berlin</button>
+                        <button class="project-state-button" id="state-tab-bb" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('bb', this)">Brandenburg</button>
+                        <button class="project-state-button" id="state-tab-hb" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('hb', this)">Bremen</button>
+                        <button class="project-state-button" id="state-tab-hh" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('hh', this)">Hamburg</button>
+                        <button class="project-state-button" id="state-tab-he" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('he', this)">Hessen</button>
+                        <button class="project-state-button" id="state-tab-mv" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('mv', this)">Mecklenburg-Vorpommern</button>
+                        <button class="project-state-button" id="state-tab-ni" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('ni', this)">Niedersachsen</button>
+                        <button class="project-state-button" id="state-tab-nw" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('nw', this)">Nordrhein-Westfalen</button>
+                        <button class="project-state-button" id="state-tab-rp" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('rp', this)">Rheinland-Pfalz</button>
+                        <button class="project-state-button" id="state-tab-sl" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('sl', this)">Saarland</button>
+                        <button class="project-state-button" id="state-tab-sn" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('sn', this)">Sachsen</button>
+                        <button class="project-state-button" id="state-tab-st" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('st', this)">Sachsen-Anhalt</button>
+                        <button class="project-state-button" id="state-tab-sh" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('sh', this)">Schleswig-Holstein</button>
+                        <button class="project-state-button" id="state-tab-th" type="button" role="tab" aria-selected="false" aria-controls="state-panel" onclick="showProjectState('th', this)">Thüringen</button>
+                    </div>
+                    <section class="project-state-panel" id="state-panel" role="tabpanel" aria-labelledby="state-tab-bw">
+                        <h3 id="projectStateTitle">Baden-Württemberg</h3>
+                        <p id="projectStateDescription">Für dieses Bundesland sind derzeit noch keine Projekte eingetragen.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div id="publicPanelStatute" class="public-panel">
+            <div class="public-container impressum-box">
+                <h3>Satzung</h3>
+                <iframe src="Satzung_Sonderbauvorhaben-Untertage_Entwurf%20(1)finalll.pdf#toolbar=0&navpanes=0" title="Satzung des Vereins Sonderbauvorhaben - Untertage e.V." style="display: block; width: 100%; height: 80vh; min-height: 700px; margin-top: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff;"></iframe>
+            </div>
+        </div>
+
         <div id="publicPanelApplication" class="public-panel">
             <div class="public-container impressum-box">
-                <p><strong>Lust auf Sonderbauvorhaben - Untertage 🛠️ So einfach werden Sie Mitglied:</strong></p>
-                <p>1. Klicken Sie auf den Button unten, um den interaktiven Mitgliedsantrag zu öffnen.</p>
-                <p>2. Füllen Sie die Felder direkt am Smartphone oder PC aus und unterschreiben Sie mit dem Finger auf dem Bildschirm.</p>
-                <p>3. Speichern / Teilen: Speichern Sie das fertige Dokument ab und senden Sie es uns als ganz normalen E-Mail-Anhang an: sonderbauvorhabenuntertage@gmail.com</p>
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <p><strong>Lust auf Sonderbauvorhaben - Untertage 🛠️ So einfach werden Sie Mitglied:</strong></p>
+                        <p>1. Füllen Sie die Felder direkt am Smartphone oder PC aus und unterschreiben Sie mit dem Finger auf dem Bildschirm.</p>
+                        <p>2. Speichern / Teilen: Speichern Sie das fertige Dokument ab und senden Sie es uns als ganz normalen E-Mail-Anhang an: sonderbauvorhabenuntertage@gmail.com</p>
+                    </div>
+                    <img src="Unbenannt-1.png" alt="Vereinslogo Sonderbauvorhaben Untertage e.V." style="max-width: 500px; width: 100%; height: auto; flex-shrink: 0;">
+                </div>
             </div>
-            <a class="login-button" href="Mitgliedsantrag Sonderbauvorhaben - Untertage Aufnahme digital.pdf" target="_blank" rel="noopener noreferrer">Jetzt Online-Mitgliedsantrag öffnen</a>
-            <p style="margin-top: 2em;">Nachdem Sie den Mitgliedsantrag versendet haben, können Sie sich gerne den Reiter <strong>„Mitgliederbereich“</strong> im Bereich <strong>„Neu registrieren“</strong> anschauen und durchlesen. So behalten Sie stets den Überblick, wie es weitergeht.</p>
+
+            <form id="mitgliedsantrag-form" style="max-width: 600px; margin: 2em auto 0; font-family: Arial, sans-serif; padding: 20px; border: 1px solid #ddd; background: #fff;">
+
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h1 style="margin: 0; font-size: 1.8em;">Sonderbauvorhaben – Untertage e.V.</h1>
+                    <p style="margin: 5px 0;"><strong>Vereinssitz:</strong> Arnstadt</p>
+                    <p style="margin: 5px 0;">registriert beim Amtsgericht Arnstadt Vereinsregister VR 110878</p>
+                    <p style="margin: 5px 0;"><strong>Vereinsmail:</strong> sonderbauvorhabenuntertage@gmail.com</p>
+                </div>
+
+                <hr style="border: 0; border-top: 2px solid #333; margin-bottom: 20px;">
+
+                <h2 style="font-size: 1.4em;">Antrag auf Mitgliedschaft</h2>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Art des Antrags (bitte wählen):</label>
+                    <label><input type="checkbox" name="antrag_art" value="ordentlich"> Ich beantrage die ordentliche Mitgliedschaft</label><br>
+                    <label><input type="checkbox" name="antrag_art" value="foerder"> Antrag auf eine Fördermitgliedschaft</label>
+                </div>
+
+                <div style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-left: 4px solid #ccc;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Spenden-Option:</label>
+                    <p style="margin: 0 0 5px 0; font-size: 0.9em;">Ich möchte dem Verein „Sonderbauvorhaben – Untertage e.V.“ spenden:</p>
+                    <label><input type="checkbox" name="spende_rhythmus" value="einmalig"> einmalig</label>&nbsp;&nbsp;
+                    <label><input type="checkbox" name="spende_rhythmus" value="jaehrlich"> jährlich</label>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <p style="margin: 0 0 5px 0;">Hiermit beantrage ich die Aufnahme im Verein „Sonderbauvorhaben – Untertage e.V.“</p>
+                    <label>ab Monat: <input type="text" name="beitritt_monat" placeholder="z.B. September" style="width: 120px; padding: 5px;"></label>
+                    <label style="margin-left: 10px;">Jahr: <input type="number" name="beitritt_jahr" value="2026" style="width: 80px; padding: 5px;"></label>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.2em;">Persönliche Daten:</h3>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px;">
+                    <label>Name: <input type="text" name="nachname" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Vorname: <input type="text" name="vorname" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Geboren am: <input type="text" name="geburtsdatum" placeholder="TT.MM.JJJJ" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Beruf / Tätigkeit: <input type="text" name="beruf" style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Straße, Nr.: <input type="text" name="strasse" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <div style="display: grid; grid-template-columns: 80px 1fr; gap: 10px;">
+                        <label>PLZ: <input type="text" name="plz" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                        <label>Ort: <input type="text" name="ort" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    </div>
+                    <label>E-Mail: <input type="email" name="email" required style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <label>Handynummer: <input type="tel" name="handy" style="width: 100%; padding: 6px; box-sizing: border-box;"></label>
+                    <p style="font-size: 0.85em; color: #555; margin: 0;">Der Verein nutzt diese Mailadresse zum Versand von Einladungen und Mitgliederinformationen.</p>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.2em;">Beitragsregeln laut Beitragsordnung: Jahresbeitrag oder Spende</h3>
+                <p style="font-size: 0.9em; color: #555; margin-top: 0;">Bitte wählen Sie Ihren Beitrag aus oder tragen Sie Ihre Spendensumme ein:</p>
+                <div style="margin-bottom: 20px; line-height: 1.6;">
+                    <label><input type="checkbox" name="beitrag_typ" value="erwachsene"> Erwachsene Mitglieder (44€)</label><br>
+                    <label><input type="checkbox" name="beitrag_typ" value="jugend"> Jugendmitglieder (22€)</label><br>
+                    <label><input type="checkbox" name="beitrag_typ" value="foerder_beitrag"> Fördermitglieder (120€)</label><br>
+                    <label><input type="checkbox" name="beitrag_typ" value="familie"> Familienbeitrag, jedes weitere Familienmitglied (30€)</label><br>
+                    <label style="margin-top: 5px; display: inline-block;">Spendensumme: <input type="text" name="spenden_summe" placeholder="Betrag in €" style="width: 100px; padding: 5px;"></label>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.1em; margin-bottom: 5px;">Erklärung zu Satzung und Datenverwendung:</h3>
+                <div style="font-size: 0.85em; color: #333; text-align: justify; line-height: 1.4; background: #f5f5f5; padding: 12px; border: 1px solid #ccc; margin-bottom: 20px; max-height: 180px; overflow-y: auto;">
+                    Mit meiner Unterschrift erkenne ich die Satzung des Vereins „Sonderbauvorhaben – Untertage e.V.“ an und beantrage die Aufnahme. <br><br>
+                    Ich habe die Datenschutzerklärung im Reiter „Datenschutz“ zur Kenntnis genommen. Die Angaben aus diesem Antrag werden zur Prüfung des Mitgliedsantrags und – bei Aufnahme – zur Durchführung der Mitgliedschaft verarbeitet. Ohne die erforderlichen Angaben kann der Antrag gegebenenfalls nicht bearbeitet werden. Weitere Informationen zu Rechtsgrundlagen, Empfängern, Speicherdauer und meinen Datenschutzrechten enthält die Datenschutzerklärung.
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Unterschrift des Antragstellers:</label>
+                    <div style="border: 1px solid #000; background: #fff; width: 100%; max-width: 400px; height: 150px; position: relative;">
+                        <canvas id="sig-pad-mitglied" width="400" height="150" tabindex="0" role="img" aria-label="Unterschriftenfeld für den Antragsteller" style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                    </div>
+                    <button type="button" id="clear-mitglied" style="margin-top: 5px; font-size: 0.8em; padding: 3px 8px;">Leeren</button>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="font-size: 1.1em; margin-bottom: 5px;">Zusätzliche Unterschrift der Eltern bei Minderjährigen:</h3>
+                <p style="font-size: 0.85em; color: #333; margin: 0 0 10px 0; line-height: 1.4;">
+                    Wir verpflichten uns hiermit dem Verein „Sonderbauvorhaben - Untertage e.V.“ gegenüber zur Zahlung der Mitgliedsbeiträge als Gesamtschuldner neben unserem Kind (Schuldnerbeitritt).
+                </p>
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Unterschrift der Eltern / Gesetzlichen Vertreter:</label>
+                    <div style="border: 1px solid #000; background: #fff; width: 100%; max-width: 400px; height: 150px; position: relative;">
+                        <canvas id="sig-pad-eltern" width="400" height="150" tabindex="0" role="img" aria-label="Unterschriftenfeld für Eltern oder gesetzliche Vertreter" style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                    </div>
+                    <button type="button" id="clear-eltern" style="margin-top: 5px; font-size: 0.8em; padding: 3px 8px;">Leeren</button>
+                </div>
+
+                <hr style="border: 0; border-top: 2px solid #333; margin-bottom: 25px;">
+
+                <div style="text-align: center;">
+                    <button type="submit" style="padding: 12px 30px; background-color: #d9534f; color: white; border: none; font-size: 1.1em; font-weight: bold; cursor: pointer; border-radius: 4px; width: 100%; max-width: 400px;">
+                        Antrag herunterladen
+                    </button>
+                </div>
+            </form>
         </div>
 
         <div id="publicPanelImpressum" class="public-panel">
             <div class="public-container impressum-box">
                 <h3>Impressum</h3>
-                <p><strong>Sonderbauvorhaben - Untertage e.V.</strong></p>
+                <p>&nbsp;</p>
+                <p><strong>Sonderbauvorhaben – Untertage e. V.</strong></p>
                 <p>Vereinssitz: Arnstadt</p>
-                <p>E-Mail: sonderbauvorhaben-untertage@gmail.com</p>
-                <p>Vertreten durch den Vorstand</p>
-                <p>Es gelten die allgemeinen Datenschutz- und Nutzungsbestimmungen des Vereins.</p>
+                <p>Geschäftsstelle / Postanschrift: Frühlingstraße 7, 83128 Halfing</p>
+                <p>&nbsp;</p>
+                <p>E-Mail: <a href="mailto:sonderbauvorhabenuntertage@gmail.com">sonderbauvorhabenuntertage@gmail.com</a></p>
+                <p>&nbsp;</p>
+                <p>Registriert beim Amtsgericht Arnstadt</p>
+                <p>im Vereinsregister: VR 110878</p>
+                <p>&nbsp;</p>
+                <p><strong>Vorstandsmitglieder:</strong></p>
+                <p>&nbsp;</p>
+                <p>Carl-Leon Osiander (1. Vorsitzender)</p>
+                <p>Carl-Leon Osiander (Finanzverantwortlicher)</p>
+                <p>&nbsp;</p>
+                <h4 style="margin-top: 20px; margin-bottom: 10px; color: #8B0000;">Haftungsausschluss (Disclaimer)</h4>
+                <p><em>Quelle: eRecht24.de – Internetrecht von Rechtsanwalt Sören Siebert</em></p>
+                <p>&nbsp;</p>
+                <p><strong>Haftung für Inhalte</strong></p>
+                <p>&nbsp;</p>
+                <p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.</p>
+                <p>&nbsp;</p>
+                <p>Für eigene Inhalte auf dieser Website sind wir nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder aktiv nach Umständen zu forschen, die auf rechtswidrige Tätigkeiten hinweisen. Gesetzliche Pflichten zur Entfernung oder Sperrung von Informationen bleiben unberührt. Sobald uns konkrete Rechtsverletzungen bekannt werden, prüfen wir diese und entfernen rechtswidrige Inhalte gegebenenfalls umgehend.</p>
+                <p>&nbsp;</p>
+                <p><strong>Haftung für Links</strong></p>
+                <p>&nbsp;</p>
+                <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+                <p>&nbsp;</p>
+                <p><strong>Urheberrecht</strong></p>
+                <p>&nbsp;</p>
+                <p>Die vom Verein erstellten Inhalte und Werke dieser Website sind urheberrechtlich geschützt. Eine Vervielfältigung, Verbreitung oder sonstige Nutzung außerhalb der gesetzlichen Schranken bedarf der vorherigen Zustimmung des Vereins. Unerlaubte Nutzungen können zivilrechtliche Ansprüche auslösen und, sofern die gesetzlichen Voraussetzungen erfüllt sind, strafrechtliche Folgen haben. Rechte Dritter an entsprechend gekennzeichneten Inhalten bleiben unberührt.</p>
+                <p>&nbsp;</p>
+                <p><strong>Datenschutz</strong></p>
+                <p>&nbsp;</p>
+                <p>Informationen zur Verarbeitung personenbezogener Daten, zu den eingesetzten Diensten, Speicherdauern und Ihren Rechten finden Sie in unserer <a href="#" onclick="showPublicTab('privacy'); return false;">Datenschutzerklärung</a>.</p>
+                <img class="impressum-heading" src="IMG_3748.png" alt="Sonderbauvorhaben - Untertage e.V.">
             </div>
         </div>
-    </div>
 
-    <div id="memberArea" style="display: none;">
-        <div class="container">
-            <div class="tabs">
-                <button class="tab-button active" onclick="openTab(event, 'tab1')">Mitgliederbereich</button>
-                <button class="tab-button" data-private="members" onclick="openTab(event, 'tab7')" style="display: none;">👥 Mitglieder</button>
-                <button class="tab-button" data-private="chat" onclick="openTab(event, 'tab6')">💬 Chat</button>
-                <button class="tab-button" data-private="archive" onclick="openTab(event, 'tab4')">Archiv</button>
-                <button class="tab-button" id="adminTabBtn" data-private="admin" style="display: none;" onclick="openTab(event, 'tab5')">Admin</button>
+        <div id="publicPanelPrivacy" class="public-panel">
+            <div class="public-container about-content">
+                <h2>Datenschutzerklärung</h2>
+                <p><strong>Stand: 9. Dezember 2026</strong></p>
+
+                <h3>1. Verantwortlicher</h3>
+                <p>Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist der Verein:</p>
+                <p><strong>Sonderbauvorhaben – Untertage e. V.</strong><br>
+                    Vereinssitz: Arnstadt<br>
+                    Geschäftsstelle / Postanschrift: Frühlingstraße 7, 83128 Halfing<br>
+                    Datenschutzanfragen: <a href="mailto:sonderbauvorhabenuntertage@gmail.com">sonderbauvorhabenuntertage@gmail.com</a></p>
+                <p>Nach Auskunft des Vereins ist derzeit kein Datenschutzbeauftragter bestellt; nach Einschätzung des Vereins besteht keine Pflicht zur Bestellung.</p>
+
+                <h3>2. Aufruf der Website und Hosting</h3>
+                <p>Nach Auskunft des Vereins wird die Website bei Netlify gehostet. Beim Aufruf verarbeitet der Hoster technisch erforderliche Verbindungs- und Zugriffsdaten, insbesondere IP-Adresse, Zeitpunkt, angeforderte Seite, Referrer sowie Browser- und Geräteinformationen, um die Website auszuliefern und den sicheren Betrieb zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse ist der sichere und funktionsfähige Betrieb der Website.</p>
+                <p>Nach Auskunft des Vereins wurden die für das Netlify-Konto geltenden Vertragsbedingungen, Verarbeitungsorte, Speicherfristen, Auftragsverarbeitungsregelungen und mögliche Übermittlungen außerhalb des Europäischen Wirtschaftsraums geprüft. Netlify verarbeitet technische Daten nach den für das Konto geltenden Bedingungen und speichert Protokolldaten entsprechend den jeweils geltenden Einstellungen und Fristen.</p>
+
+                <h3>3. Lokaler Speicher im Browser</h3>
+                <p>Wenn öffentliche Vereinsnachrichten nicht von Supabase geladen werden können, versucht die Website, vorhandene Nachrichten aus dem lokalen Browserspeicher (Local Storage, Schlüssel „publicNewsPosts“) zu lesen. Das Mitgliedsantragsformular legt seine Angaben und Unterschriften nicht in diesem Speicher ab. Einträge im lokalen Speicher können Sie über die Einstellungen Ihres Browsers löschen.</p>
+                <p>Im Website-Code sind derzeit keine Analyse- oder Werbetrackingdienste eingebunden. Laut aktuellem Netlify-Dashboard ist Netlify Analytics nicht aktiviert; dort wird „Enable Analytics“ angeboten.</p>
+
+                <h3>4. Mitgliedsantrag</h3>
+                <p>Das Formular erstellt das ausgefüllte und unterschriebene Antragsdokument lokal in Ihrem Browser als PDF und löst den Download auf Ihr Gerät aus. Die Website greift nicht anderweitig auf Ihr Gerät zu, übermittelt die Formularangaben oder Unterschriften nicht automatisch an den Verein, öffnet keine E-Mail-App und speichert den Antrag nicht in der Supabase-Datenbank. Sie speichern die PDF selbst und senden sie anschließend selbstständig als E-Mail-Anhang an sonderbauvorhabenuntertage@gmail.com. Der Vorstand prüft den Antrag und informiert Sie über die angegebene E-Mail-Adresse über Annahme oder Ablehnung.</p>
+                <p>Der Antrag kann Name, Geburtsdatum, Beruf/Tätigkeit, Anschrift, E-Mail-Adresse, Telefonnummer, gewünschte Mitgliedschaft, Beitrags- oder Spendenangaben sowie die Unterschrift des Antragstellers und gegebenenfalls der gesetzlichen Vertreter enthalten. Die Daten werden zur Prüfung des Antrags und – bei Aufnahme – zur Begründung und Durchführung der Mitgliedschaft verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO; soweit gesetzliche Aufbewahrungspflichten bestehen, zusätzlich Art. 6 Abs. 1 lit. c DSGVO. Nach Auskunft des Vereins haben ausschließlich die Vorsitzenden Zugriff auf personenbezogene Daten.</p>
+                <p>Bei der Übermittlung und Bearbeitung können außerdem die E-Mail-Dienste des Absenders und des Vereins die Nachricht und den Anhang verarbeiten. Nach Auskunft des Vereins wurden die verwendeten E-Mail-Konten sowie deren Speicher- und Zugriffseinstellungen geprüft. Eine normale E-Mail ist nicht zwingend Ende-zu-Ende-verschlüsselt und kann daher mit Übermittlungsrisiken verbunden sein.</p>
+                <p>Bei Annahme werden die für die Mitgliederverwaltung erforderlichen Daten für die Dauer der Mitgliedschaft in den Vereinsunterlagen gespeichert. Nach einem Austritt löscht der Verein diese Daten innerhalb einer Woche. Bei Ablehnung oder Rücknahme eines Mitgliedsantrags werden die Antragsdaten innerhalb einer Woche nach der Entscheidung beziehungsweise Rücknahme gelöscht. Ausgenommen sind nur Daten, die aufgrund gesetzlicher Aufbewahrungspflichten oder zur Geltendmachung, Ausübung oder Verteidigung konkreter Rechtsansprüche erforderlich sind. Diese Daten werden auf das notwendige Minimum beschränkt, mit eingeschränktem Zugriff aufbewahrt und nach Wegfall des Grundes gelöscht. Der Verein setzt diese Fristen auch für E-Mail-Anlagen und Arbeitskopien um.</p>
+
+                <h3>5. Öffentliche Vereinsnachrichten und Supabase</h3>
+                <p>Nach Auskunft des Vereins wird Supabase ausschließlich für öffentliche Vereinsnachrichten genutzt. Beim Laden dieser Inhalte stellt der Browser eine Verbindung zum Supabase-Projekt her. Dabei werden technische Verbindungsdaten wie die IP-Adresse übermittelt. Die Website ruft Nachrichtentitel, Inhalte, Medienverweise, Veröffentlichungs- und Änderungszeitpunkte sowie den zugehörigen Anzeigenamen ab. Diese Informationen werden zur Anzeige der öffentlichen Vereinsnachrichten verarbeitet. Für die Bereitstellung des öffentlichen Online-Angebots stützt sich der Verein auf Art. 6 Abs. 1 lit. f DSGVO; sein Interesse ist, über Vereinsaktivitäten zu informieren.</p>
+                <p>Das Supabase-Projekt ist laut Dashboard in der Region eu-west-3 (Europe/Paris, Frankreich) eingerichtet. Nach Auskunft des Vereins gilt das Supabase-Data Processing Addendum (DPA) für dieses Projekt. Nach dem derzeit erkennbaren Website-Code werden Mitgliedsanträge und Unterschriften nicht an Supabase übermittelt. Laut Supabase verbleiben die primäre Datenbank und deren Backups in der gewählten Region; Projektmetadaten, Systemprotokolle, Telemetrie und Supportdaten können auch an anderen Orten verarbeitet werden, darunter laut Supabase-Informationen Singapur und die USA. Details stehen im <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener noreferrer">Data Processing Addendum (DPA)</a> und in den <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq" target="_blank" rel="noopener noreferrer">Informationen zu Datenstandort und Übermittlungen</a>. Das DPA bestimmt Supabase als Auftragsverarbeiter und den Verein als Verantwortlichen. Es ergänzt die Supabase-Nutzungsbedingungen; für Übermittlungen außerhalb des EWR sind darin Standardvertragsklauseln vorgesehen. Die Annahme der Nutzungsbedingungen gilt laut DPA als deren Unterzeichnung.</p>
+                <p>Öffentliche Vereinsnachrichten bleiben gespeichert, bis der Verein sie löscht. Nach dem DPA werden Datenkopien nach Löschung eines Projekts oder Kontos grundsätzlich innerhalb von 30 Tagen gelöscht; bestimmte Systemprotokolle können bis zu 365 Tage gespeichert bleiben. Gesetzliche Aufbewahrungspflichten können längere Fristen erfordern. Diese Fristen beziehen sich auf die Löschung eines Projekts oder Kontos bei Supabase, nicht auf die Löschfrist für Mitgliedsanträge, die laut Website-Code nicht an Supabase übermittelt werden.</p>
+
+                <h3>6. Externe JavaScript-Bibliotheken</h3>
+                <p>Die Website lädt technische Bibliotheken für Supabase sowie für PDF-Erstellung und Unterschriften von jsDelivr (cdn.jsdelivr.net). Beim Abruf wird eine Verbindung zum CDN hergestellt; dabei können insbesondere IP-Adresse, Zeitpunkt und technische Browserdaten verarbeitet werden. Die Bibliotheken dienen der Anzeige öffentlicher Nachrichten und der lokalen Erstellung des Mitgliedsantrags. Nach Auskunft des Vereins soll jsDelivr weiterhin genutzt werden.</p>
+
+                <h3>7. Kontakt per E-Mail</h3>
+                <p>Wenn Sie den Verein per E-Mail kontaktieren, verarbeitet der Vorstand die von Ihnen übermittelten Kontaktdaten und den Nachrichteninhalt zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage mit einer Mitgliedschaft oder vorvertraglichen Maßnahmen zusammenhängt; in anderen Fällen Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Pflichten oder erforderlichen Gründe zur Rechtsverteidigung entgegenstehen. E-Mail-Dienste können die Nachricht zur Übermittlung und Speicherung verarbeiten.</p>
+
+                <h3>8. Ihre Rechte</h3>
+                <p>Sie haben nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. e oder f DSGVO (Art. 21). Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt. Sie können Ihre Rechte unter der in Abschnitt 1 genannten E-Mail-Adresse geltend machen.</p>
+                <p>Sie haben außerdem das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Für Thüringen ist dies der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit (TLfDI): <a href="https://www.tlfdi.de/" target="_blank" rel="noopener noreferrer">www.tlfdi.de</a>.</p>
+
+                <h3>9. Pflicht zur Bereitstellung und automatisierte Entscheidungen</h3>
+                <p>Die Bereitstellung technischer Verbindungsdaten ist für den Aufruf der Website erforderlich. Die im Mitgliedsantrag als erforderlich gekennzeichneten Angaben werden benötigt, um den Antrag zu prüfen; ohne sie kann der Verein den Antrag möglicherweise nicht bearbeiten. Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nach dem derzeitigen Projektstand nicht statt.</p>
+
             </div>
-
-            <div id="tab1" class="tab-content active">
-                <h2>Mitgliederbereich</h2>
-                <p>Herzlich willkommen im Vereinsbereich.</p>
-                <p>Hier finden Sie die aktuellsten Informationen für Mitglieder und Vorstand.</p>
-                <img src="foto.jpg" alt="Foto" width="600" height="400">
-            </div>
-
-            <div id="tab4" class="tab-content">
-                <h2>Digitales Archiv</h2>
-                <p>Willkommen in unserem digitalen Archiv! Hier findest du alle gespeicherten Dokumente und Dateien.</p>
-
-                <div id="googleDriveSection" style="display: none; background-color: #f0f0f0; border: 2px solid #8B0000; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                    <h3 style="color: #8B0000; margin-top: 0; margin-bottom: 15px;">📁 Google Drive Ordner</h3>
-                    <p style="color: #666; margin-bottom: 15px;">Gemeinsame Ordnerstruktur im Vereins-Google Drive:</p>
-                    <iframe src="https://drive.google.com/embeddedfolderview?id=18mQyEWUjsvsMu_5h-0WaKSNhY03y7zsQ#grid" width="100%" height="600px" style="border: 1px solid #ddd; border-radius: 4px;"></iframe>
-                </div>
-
-                <div id="dokumentBriefkasten" style="display: none; margin-top: 60px; padding: 30px; background-color: #f0f0f0; border: 2px solid #8B0000; border-radius: 8px;">
-                    <h3 style="color: #8B0000; margin-top: 0; margin-bottom: 20px; font-size: 1.3em;">📄 Neues Dokument einreichen</h3>
-                    <p style="color: #666; margin-bottom: 20px;">Reichen Sie neue Dokumente über das Formular ein:</p>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBl0B3OZLgRiWuaVLy64L-LrvoM6FZk6x4KFuu8sCf6nt_IQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 28px; background-color: #8B0000; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; font-size: 1em;">
-                        📤 Formular öffnen
-                    </a>
-                </div>
-
-            </div>
-
-            <div id="tab6" class="tab-content">
-                <h2>💬 Vereinschat</h2>
-                <p style="margin-bottom: 12px;">Austausch zwischen Mitgliedern und Vorstand</p>
-                <p style="margin-bottom: 20px; color: #555; font-size: 14px;">
-                    Hinweis: Der Chat wird dauerhaft im Browser gespeichert und bleibt auch nach Abmeldung und erneutem Anmelden erhalten.
-                </p>
-
-                <div id="chatPermissionError" style="display: none;" class="chat-disabled">
-                    <strong>❌ Keine Berechtigung</strong><br>
-                    Sie haben nicht die erforderliche Berechtigung für den Chat. Nur ordentliche Mitglieder und Vorstandsmitglieder dürfen teilnehmen.
-                </div>
-
-                <div id="chatContainer" style="display: none;" class="chat-container">
-                    <div class="chat-messages" id="chatMessages"></div>
-                    <div class="chat-input-area">
-                        <input type="text" id="chatInput" placeholder="Nachricht eingeben..." />
-                        <button onclick="sendMessage()">Senden</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="tab5" class="tab-content">
-                <h2>Admin Panel - Benutzer & Rollen verwalten</h2>
-                <p>Vergeben Sie Rollen an neue Mitglieder oder ändern Sie bestehende Rollen:</p>
-                <button type="button" class="button-small" onclick="migrateLocalMembersToSupabase()" style="margin: 12px 0 20px;">Lokale Mitglieder nach Supabase übertragen</button>
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th>Benutzername</th>
-                            <th>Name</th>
-                            <th>Aktuelle Rolle</th>
-                            <th>Neue Rolle</th>
-                            <th>Aktion</th>
-                            <th>Moderation</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminTableBody">
-                    </tbody>
-                </table>
-            </div>
-
-            <div id="tab7" class="tab-content">
-                <h2>👥 Mitgliederliste</h2>
-                <p>Hier sehen Sie alle registrierten und angemeldeten Mitglieder des Vereins:</p>
-                <table class="admin-table" style="margin-top: 20px;">
-                    <thead>
-                        <tr>
-                            <th>Benutzername</th>
-                            <th>Name</th>
-                            <th>Rolle</th>
-                            <th>Status</th>
-                            <th>Zuletzt gesehen</th>
-                            <th>Aktion</th>
-                        </tr>
-                    </thead>
-                    <tbody id="memberListBody">
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div class="login-container" id="loginContainer" style="display: none;">
-        <h2>Mitgliederbereich</h2>
-
-        <div class="tabs-login">
-            <button type="button" class="tab-link active" onclick="switchLoginTab('admin')">Admin Anmeldung</button>
-            <button type="button" class="tab-link" onclick="switchLoginTab('member')">Mitglieder Login</button>
-            <button type="button" class="tab-link" onclick="switchLoginTab('register')">Neu registrieren</button>
-        </div>
-
-        <div id="admin-panel" class="login-panel active">
-            <h3 style="text-align: center; margin-bottom: 20px;">Admin Anmeldung</h3>
-            <p style="margin-bottom: 18px; color: #555; line-height: 1.5; text-align: center;">
-                Neue Mitglieder sehen diesen Bereich, aber die Zugangsdaten sind nur dem Vorstand bekannt.
-            </p>
-            <form onsubmit="loginAdmin(event)">
-                <div class="form-group">
-                    <label for="adminUsername">Benutzername:</label>
-                    <input type="text" id="adminUsername" required placeholder="Vorstand Benutzername">
-                </div>
-                <div class="form-group">
-                    <label for="adminPassword">Passwort:</label>
-                    <input type="password" id="adminPassword" required placeholder="Vorstand Passwort">
-                </div>
-                <button type="submit" class="login-button">Als Admin anmelden</button>
-            </form>
-        </div>
-
-        <div id="member-login-panel" class="login-panel">
-            <h3 style="text-align: center; margin-bottom: 20px;">Mitglieder Login</h3>
-            <p style="margin-bottom: 18px; color: #555; line-height: 1.5;">
-                Nachdem Sie sich erfolgreich registriert haben und vom Vorstand freigeschaltet wurden, können Sie sich hier über den „Mitglieder Login“ anmelden und aktiv am Vereinsleben teilhaben.
-            </p>
-            <form onsubmit="loginMember(event)">
-                <div class="form-group">
-                    <label for="memberUsername">Benutzername:</label>
-                    <input type="text" id="memberUsername" required placeholder="Ihr Benutzername">
-                </div>
-                <div class="form-group">
-                    <label for="memberPassword">Passwort:</label>
-                    <input type="password" id="memberPassword" required placeholder="Ihr Passwort">
-                </div>
-                <button type="submit" class="login-button">Als Mitglied anmelden</button>
-            </form>
-        </div>
-
-        <div id="register-panel" class="login-panel">
-            <h3 style="text-align: center; margin-bottom: 20px;">Als neues Mitglied registrieren</h3>
-            <div style="margin-bottom: 18px; color: #555; line-height: 1.6;">
-                <p><strong>Wichtiger Hinweis zur Registrierung:</strong></p>
-                <p>Bitte beachten Sie, dass der Zugang zum internen Mitgliederbereich (inklusive <strong>Vereinschat</strong> und <strong>digitalem Archiv</strong>) ausschließlich <strong>ordentlichen Mitgliedern</strong> nach erfolgreicher Aufnahme erlaubt ist. Fördermitglieder sind von der Nutzung des Mitgliederbereichs satzungsgemäß ausgeschlossen.</p>
-                <p><strong>So richten Sie Ihren Account ein:</strong></p>
-                <ol>
-                    <li>Überlegen Sie sich einen Benutzernamen, bestehend aus Ihrem Namen und Ihrer Lieblingszahl (z. B. <em>MaxMustermann7</em>), sowie ein sicheres Passwort.</li>
-                    <li>Füllen Sie die untenstehenden Felder aus, um sich neu zu registrieren.</li>
-                    <li>Teilen Sie uns Ihren gewählten Benutzernamen nach der offiziellen Mitgliedsaufnahme kurz per E-Mail an <strong>sonderbauvorhabenuntertage@gmail.com</strong> mit.</li>
-                </ol>
-                <p>Unser Vereinsvorstand kann Sie dadurch im Adminbereich sofort identifizieren und Ihren Zugang nach der erfolgreichen Aufnahme freischalten.</p>
-                <p><strong>Bitte beachten Sie zur Wartezeit:</strong> Die Wartezeit bis zur Freischaltung kann je nach Auslastung der Mitgliedsanträge variieren. Erst wenn der Vorstand Ihre Rolle aktiviert hat, erhalten Sie Zugang zum Vereinschat und digitalen Archiv.</p>
-            </div>
-            <form onsubmit="registerNewUser(event)">
-                <div class="form-group">
-                    <label for="newUsername">Benutzername:</label>
-                    <input type="text" id="newUsername" required placeholder="Wählen Sie einen Benutzernamen">
-                </div>
-                <div class="form-group">
-                    <label for="newPassword">Passwort:</label>
-                    <input type="password" id="newPassword" required placeholder="Bitte eigenes Passwort wählen">
-                    <small style="display: block; margin-top: 8px; color: #666;">Wählen Sie ein eigenes Passwort mit mindestens 6 Zeichen für Ihren neuen Account.</small>
-                </div>
-                <button type="submit" class="login-button">Registrieren & warten</button>
-            </form>
-        </div>
-        <button type="button" class="login-button" style="margin-top: 20px; background-color: #555;" onclick="showPublicHome()">Zur Startseite</button>
-    </div>
-
-    <div id="editNameModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeEditNameModal()">&times;</span>
-            <h2>Namen ändern</h2>
-            <div style="margin-top: 20px;">
-                <label style="display: block; margin-bottom: 10px; color: #333; font-weight: bold;">Neuer Name:</label>
-                <input type="text" id="newNameInput" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 4px; font-size: 16px; margin-bottom: 20px;">
-                <button onclick="saveName()" class="login-button">Namen speichern</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="archiveModal" class="modal">
-        <div class="modal-content" style="max-width: 900px; width: 90%;">
-            <span class="close" onclick="closeArchiveModal()">&times;</span>
-            <h2 id="archiveModalTitle" style="margin-top: 0; color: #8B0000;">Bild</h2>
-            <img id="archiveModalImage" src="" alt="Galeriebild" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px; display: block; margin: 20px auto 0; background: #f5f5f5; user-select: none; -webkit-user-select: none;" draggable="false" oncontextmenu="return false;">
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script>
-        const ADMIN_USER = 'Tyrex';
-        const ADMIN_AUTH_EMAIL = 'vorstand@sonderbauvorhaben-untertage.de';
-        const SUPABASE_URL = 'https://ljoadisajvkaeyhkctkr.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_6wa5Su3gGiHdc-RJQyjA8A_gqyU_hZj';
-        const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-            : null;
-        const NEW_USER_PASSWORD = null;
-        const PUBLIC_NEWS_KEY = 'publicNewsPosts';
-        const CHAT_MESSAGES_KEY = 'chatMessages';
-        const TAB_CONTENT_KEY = 'tabContentData';
-        const PRESENCE_STATUS_KEY = 'memberPresenceStatus';
-        const LAST_SEEN_KEY = 'memberLastSeen';
-        const CHAT_MUTES_KEY = 'memberChatMutes';
-        const MEMBER_BANS_KEY = 'memberAreaBans';
-        const BACKUP_INDEX_KEY = 'siteBackupIndex';
-        const BACKUP_PREFIX = 'siteBackup_';
-        const BACKUP_INTERVAL_MS = 14 * 24 * 60 * 60 * 1000;
-        const MAX_LOCAL_BACKUPS = 3;
+        // Unterschriftenfelder (Antragsteller + Eltern) für den interaktiven Mitgliedsantrag
+        (function initMitgliedsantragForm() {
+            const form = document.getElementById('mitgliedsantrag-form');
+            if (!form) return;
 
-        const PRESENCE_LABELS = {
-            online: { label: 'Online', icon: '🟢', color: '#198754' },
-            away: { label: 'Abwesend', icon: '🟠', color: '#d97706' },
-            dnd: { label: 'Bitte nicht stören', icon: '🔴', color: '#b42318' },
-            invisible: { label: 'Unsichtbar', icon: '⚪', color: '#6b7280' }
-        };
+            const canvasMitglied = document.getElementById('sig-pad-mitglied');
+            const padMitglied = new SignaturePad(canvasMitglied);
+            document.getElementById('clear-mitglied').addEventListener('click', () => padMitglied.clear());
 
-        let allUsers = JSON.parse(localStorage.getItem('allUsers') || '{}');
-        // Entferne alte Admin-Daten und erstelle neue mit neuen Credentials
-        delete allUsers['Tyrex007'];
-        if (!allUsers['Tyrex']) {
-            allUsers['Tyrex'] = { password: '007', role: 'admin', name: 'Vorstand' };
-            localStorage.setItem('allUsers', JSON.stringify(allUsers));
-        }
+            const canvasEltern = document.getElementById('sig-pad-eltern');
+            const padEltern = new SignaturePad(canvasEltern);
+            document.getElementById('clear-eltern').addEventListener('click', () => padEltern.clear());
 
-        let currentUser = null;
-        let currentRole = null;
-        let currentDisplayName = null;
-        let currentAuthUserId = null;
-        let supabaseProfiles = null;
-        let registrationInProgress = false;
+            // Verhindert Verzerrung der Unterschrift auf Bildschirmen mit abweichendem devicePixelRatio
+            function resizeCanvas(canvas, pad) {
+                // Solange der Tab noch ausgeblendet ist, hat der Canvas keine Fläche – dann nichts tun,
+                // sonst wird das Zeichnen unmöglich (Breite/Höhe 0)
+                if (canvas.offsetWidth === 0 || canvas.offsetHeight === 0) return;
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                const oldData = pad.toData();
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                canvas.getContext('2d').scale(ratio, ratio);
+                pad.clear();
+                pad.fromData(oldData);
+            }
 
-        function getSupabaseEmail(username) {
-            if (username === ADMIN_USER) return ADMIN_AUTH_EMAIL;
-            const encodedUsername = btoa(unescape(encodeURIComponent(username)))
-                .replace(/\+/g, '-')
-                .replace(/\//g, '_')
-                .replace(/=+$/, '');
-            return `member-${encodedUsername}@sonderbauvorhaben-untertage.netlify.app`;
-        }
+            function resizeAllSignatureCanvases() {
+                resizeCanvas(canvasMitglied, padMitglied);
+                resizeCanvas(canvasEltern, padEltern);
+            }
 
-        async function signInWithSupabase(username, password) {
-            if (!supabaseClient) return null;
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
-                email: getSupabaseEmail(username),
-                password
-            });
-            if (error) throw error;
-            currentAuthUserId = data.user.id;
-            return data.user;
-        }
+            window.addEventListener('resize', resizeAllSignatureCanvases);
+            // Erneut ausführen, sobald der Antrags-Tab sichtbar geschaltet wird
+            window.refreshMitgliedsantragCanvases = resizeAllSignatureCanvases;
 
-        async function registerWithSupabase(username, password, displayName) {
-            if (!supabaseClient) return null;
-            const requestBody = JSON.stringify({ action: 'register', username, password, displayName });
-            const functionNames = ['index-ts', 'migrate-local-members'];
-            let lastError = null;
+            resizeAllSignatureCanvases();
 
-            for (const functionName of functionNames) {
-                try {
-                    const response = await fetch(`${SUPABASE_URL}/functions/v1/${functionName}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: requestBody
-                    });
-                    const result = await response.json().catch(() => ({}));
-                    if (response.ok) return result.user;
+            // Erzeugt ein einziges PDF-Dokument mit allen Angaben und beiden Unterschriften
+            function buildApplicationPdf(data, nachname, vorname) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+                const marginX = 15;
+                let y = 20;
 
-                    const details = result.error || result.message || `HTTP ${response.status}`;
-                    lastError = Object.assign(new Error(details), { status: response.status });
-                    if (response.status !== 404) throw lastError;
-                } catch (error) {
-                    lastError = error;
-                    if (error?.status && error.status !== 404) throw error;
+                const addLine = (text) => {
+                    const lines = doc.splitTextToSize(text, 180);
+                    doc.text(lines, marginX, y);
+                    y += lines.length * 6;
+                };
+
+                doc.setFontSize(16);
+                addLine('Sonderbauvorhaben – Untertage e.V.');
+                doc.setFontSize(11);
+                addLine('Vereinssitz: Arnstadt   |   E-Mail: sonderbauvorhabenuntertage@gmail.com');
+                y += 4;
+                doc.setFontSize(14);
+                addLine('Antrag auf Mitgliedschaft');
+                y += 2;
+                doc.setFontSize(11);
+
+                addLine(`Art des Antrags: ${data.getAll('antrag_art').join(', ') || 'nicht angegeben'}`);
+                addLine(`Name: ${nachname}    Vorname: ${vorname}`);
+                addLine(`Geburtsdatum: ${data.get('geburtsdatum') || ''}`);
+                addLine(`Beruf/Tätigkeit: ${data.get('beruf') || ''}`);
+                addLine(`Anschrift: ${data.get('strasse') || ''}, ${data.get('plz') || ''} ${data.get('ort') || ''}`);
+                addLine(`E-Mail: ${data.get('email').trim()}`);
+                addLine(`Handynummer: ${data.get('handy') || ''}`);
+                addLine(`Beitritt ab: ${data.get('beitritt_monat') || ''} ${data.get('beitritt_jahr') || ''}`);
+                y += 2;
+                addLine(`Beitragsstufe: ${data.getAll('beitrag_typ').join(', ') || 'nicht angegeben'}`);
+                const spendeRhythmus = data.getAll('spende_rhythmus').join(', ');
+                const spendenSumme = data.get('spenden_summe') || '';
+                addLine(`Spende: ${spendeRhythmus || 'keine'} ${spendenSumme ? '(' + spendenSumme + '€)' : ''}`);
+                y += 4;
+
+                addLine('Ich habe die Datenschutzhinweise zur Kenntnis genommen. Die für die Antragsprüfung und eine ' +
+                    'Mitgliedschaft erforderliche Verarbeitung meiner Daten erfolgt auf den dort beschriebenen ' +
+                    'Rechtsgrundlagen. Diese Kenntnisnahme ist keine Einwilligung in weitere freiwillige Zwecke.');
+                y += 6;
+
+                doc.text('Unterschrift Antragsteller:', marginX, y);
+                doc.addImage(padMitglied.toDataURL('image/png'), 'PNG', marginX, y + 3, 80, 30);
+                y += 40;
+
+                if (!padEltern.isEmpty()) {
+                    doc.text('Unterschrift Eltern / gesetzl. Vertreter:', marginX, y);
+                    doc.addImage(padEltern.toDataURL('image/png'), 'PNG', marginX, y + 3, 80, 30);
+                    y += 40;
                 }
+
+                return doc;
             }
 
-            throw lastError || new Error('Keine Registrierungsfunktion erreichbar.');
-        }
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
 
-        async function authenticateMember(username, password, displayName) {
-            try {
-                return await signInWithSupabase(username, password);
-            } catch (signInError) {
-                const user = await registerWithSupabase(username, password, displayName);
-                if (!user) throw signInError;
-                return user;
-            }
-        }
-
-        function getPresenceStatuses() {
-            return JSON.parse(localStorage.getItem(PRESENCE_STATUS_KEY) || '{}');
-        }
-
-        function getLastSeenValues() {
-            return JSON.parse(localStorage.getItem(LAST_SEEN_KEY) || '{}');
-        }
-
-        async function markCurrentUserSeen() {
-            if (!currentUser) return;
-            const lastSeen = getLastSeenValues();
-            lastSeen[currentUser] = new Date().toISOString();
-            localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(lastSeen));
-
-            if (supabaseClient && currentAuthUserId) {
-                const status = getMemberPresence(currentUser);
-                const { error } = await supabaseClient.rpc('update_own_presence', {
-                    new_status: status,
-                    new_last_seen_at: lastSeen[currentUser]
-                });
-                if (error) console.warn('Supabase-Status konnte nicht aktualisiert werden:', error.message);
-            }
-        }
-
-        function getMemberPresence(username) {
-            const statuses = getPresenceStatuses();
-            return PRESENCE_LABELS[statuses[username]] ? statuses[username] : 'online';
-        }
-
-        async function savePresenceStatus(status) {
-            if (!currentUser || !PRESENCE_LABELS[status]) return;
-            const statuses = getPresenceStatuses();
-            statuses[currentUser] = status;
-            localStorage.setItem(PRESENCE_STATUS_KEY, JSON.stringify(statuses));
-            if (supabaseClient && currentAuthUserId) {
-                const { error } = await supabaseClient.rpc('update_own_presence', {
-                    new_status: status,
-                    new_last_seen_at: new Date().toISOString()
-                });
-                if (error) console.warn('Supabase-Status konnte nicht gespeichert werden:', error.message);
-            }
-            loadMemberList();
-        }
-
-        async function loadSupabaseProfiles() {
-            if (!supabaseClient || !currentAuthUserId) return null;
-            const { data, error } = await supabaseClient
-                .from('profiles')
-                .select('id, username, display_name, role, presence_status, last_seen_at, chat_muted, member_banned')
-                .order('username');
-            if (error) {
-                console.warn('Supabase-Mitglieder konnten nicht geladen werden:', error.message);
-                return null;
-            }
-            supabaseProfiles = data || [];
-            return supabaseProfiles;
-        }
-
-        async function loadCurrentSupabaseProfile() {
-            if (!supabaseClient || !currentAuthUserId) return null;
-            const { data, error } = await supabaseClient
-                .from('profiles')
-                .select('id, username, display_name, role, presence_status, last_seen_at, chat_muted, member_banned')
-                .eq('id', currentAuthUserId)
-                .maybeSingle();
-            if (error) {
-                console.warn('Eigenes Supabase-Profil konnte nicht geladen werden:', error.message);
-                return null;
-            }
-            return data;
-        }
-
-        function formatLastSeen(value) {
-            if (!value) return 'Noch nicht gesehen';
-            const date = new Date(value);
-            if (Number.isNaN(date.getTime())) return 'Noch nicht gesehen';
-            return date.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
-        }
-
-        function getModerationList(storageKey) {
-            return JSON.parse(localStorage.getItem(storageKey) || '{}');
-        }
-
-        function isChatMuted(username) {
-            if (allUsers[username] && typeof allUsers[username].chat_muted === 'boolean') {
-                return allUsers[username].chat_muted;
-            }
-            return !!getModerationList(CHAT_MUTES_KEY)[username];
-        }
-
-        function isMemberBanned(username) {
-            if (allUsers[username] && typeof allUsers[username].member_banned === 'boolean') {
-                return allUsers[username].member_banned;
-            }
-            return !!getModerationList(MEMBER_BANS_KEY)[username];
-        }
-
-        function canModerateMember(username) {
-            return ['admin', 'admin2'].includes(currentRole)
-                && username !== currentUser
-                && allUsers[username]
-                && !['admin', 'admin2'].includes(allUsers[username].role);
-        }
-
-        async function setModerationState(storageKey, username, enabled) {
-            if (!canModerateMember(username)) {
-                alert('Dieser Benutzer kann nicht moderiert werden.');
-                return;
-            }
-
-            const entries = getModerationList(storageKey);
-            if (enabled) {
-                entries[username] = new Date().toISOString();
-            } else {
-                delete entries[username];
-            }
-            localStorage.setItem(storageKey, JSON.stringify(entries));
-            if (supabaseClient && currentAuthUserId) {
-                const muted = storageKey === CHAT_MUTES_KEY ? enabled : isChatMuted(username);
-                const banned = storageKey === MEMBER_BANS_KEY ? enabled : isMemberBanned(username);
-                const { error } = await supabaseClient.rpc('set_member_moderation', {
-                    target_username: username,
-                    mute_chat: muted,
-                    ban_member: banned
-                });
-                if (error) {
-                    alert(`Moderation konnte nicht zentral gespeichert werden: ${error.message}`);
+                if (padMitglied.isEmpty()) {
+                    alert('Bitte unterschreiben Sie den Antrag als Antragsteller vor dem Absenden.');
                     return;
                 }
-            }
-            if (allUsers[username]) {
-                if (storageKey === CHAT_MUTES_KEY) allUsers[username].chat_muted = enabled;
-                if (storageKey === MEMBER_BANS_KEY) allUsers[username].member_banned = enabled;
-            }
-            loadAdminTable();
-        }
 
-        async function toggleChatMute(username) {
-            await setModerationState(CHAT_MUTES_KEY, username, !isChatMuted(username));
-        }
+                const data = new FormData(form);
+                const nachname = data.get('nachname').trim();
+                const vorname = data.get('vorname').trim();
 
-        async function toggleMemberBan(username) {
-            await setModerationState(MEMBER_BANS_KEY, username, !isMemberBanned(username));
-        }
-        async function migrateLocalMembersToSupabase() {
-            if (currentRole !== 'admin' || !supabaseClient) {
-                alert('Nur der Hauptadmin kann lokale Mitglieder übertragen.');
-                return;
-            }
+                const pdf = buildApplicationPdf(data, nachname, vorname);
+                const filename = `Mitgliedsantrag_${nachname}_${vorname}.pdf`;
+                pdf.save(filename);
+                alert(`Der Antrag wurde als PDF (${filename}) auf Ihr Gerät heruntergeladen. Senden Sie die Datei anschließend selbst als E-Mail-Anhang an sonderbauvorhabenuntertage@gmail.com. Der Vorstand prüft den Antrag und meldet sich bei Ihnen.`);
+            });
+        })();
 
-            const { data: sessionData } = await supabaseClient.auth.getSession();
-            const accessToken = sessionData.session ? sessionData.session.access_token : null;
-            if (!accessToken) {
-                alert('Bitte zuerst erneut mit dem Supabase-Admin anmelden.');
-                return;
-            }
-
-            const members = Object.entries(allUsers)
-                .filter(([username]) => username !== ADMIN_USER)
-                .map(([username, user]) => ({
-                    username,
-                    password: user.password,
-                    displayName: user.name || username,
-                    role: user.role || 'neu'
-                }));
-
-            if (!members.length) {
-                alert('Es wurden keine lokalen Mitglieder zur Übertragung gefunden.');
-                return;
-            }
-
-            const button = document.querySelector('#tab5 button[onclick="migrateLocalMembersToSupabase()"]');
-            if (button) {
-                button.disabled = true;
-                button.textContent = 'Übertragung läuft ...';
-            }
-
-            try {
-                const response = await fetch(`${SUPABASE_URL}/functions/v1/index-ts`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Authorization: `Bearer ${accessToken}`
-                    },
-                    body: JSON.stringify({ members })
-                });
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Übertragung fehlgeschlagen.');
-                alert(`Übertragung abgeschlossen: ${result.created} neu angelegt, ${result.updated} aktualisiert.`);
-                await loadSupabaseProfiles();
-                loadMemberList();
-            } catch (error) {
-                alert(`Übertragung fehlgeschlagen: ${error.message}`);
-            } finally {
-                if (button) {
-                    button.disabled = false;
-                    button.textContent = 'Lokale Mitglieder nach Supabase übertragen';
-                }
-            }
-        }
-
-        function showAccessBlockedMessage(message) {
-            document.getElementById('publicHome').style.display = 'block';
-            document.getElementById('memberArea').style.display = 'none';
-            document.getElementById('loginContainer').style.display = 'none';
-            document.getElementById('waitingBanner').style.display = 'flex';
-            document.getElementById('waitingBanner').innerHTML = `<strong>Zugang gesperrt</strong><span>${message}</span>`;
-        }
-
-        function createAutomaticBackup() {
-            const now = Date.now();
-            let backupIndex = JSON.parse(localStorage.getItem(BACKUP_INDEX_KEY) || '[]');
-            const lastBackup = backupIndex.length ? backupIndex[backupIndex.length - 1] : 0;
-            if (now - lastBackup < BACKUP_INTERVAL_MS) return;
-
-            const data = {};
-            for (let index = 0; index < localStorage.length; index++) {
-                const key = localStorage.key(index);
-                if (key && key !== BACKUP_INDEX_KEY && !key.startsWith(BACKUP_PREFIX)) {
-                    data[key] = localStorage.getItem(key);
-                }
-            }
-
-            const backupKey = BACKUP_PREFIX + now;
-            try {
-                localStorage.setItem(backupKey, JSON.stringify({ createdAt: new Date(now).toISOString(), data }));
-                backupIndex.push(now);
-                backupIndex = backupIndex.slice(-MAX_LOCAL_BACKUPS);
-                localStorage.setItem(BACKUP_INDEX_KEY, JSON.stringify(backupIndex));
-
-                const obsoleteBackupKeys = Object.keys(localStorage).filter(key => key.startsWith(BACKUP_PREFIX) && !backupIndex.includes(Number(key.slice(BACKUP_PREFIX.length))));
-                obsoleteBackupKeys.forEach(key => localStorage.removeItem(key));
-                console.log(`✓ Automatisches Backup erstellt: ${new Date(now).toLocaleString('de-DE')}`);
-            } catch (error) {
-                console.warn('⚠ Automatisches Backup konnte nicht gespeichert werden:', error);
-            }
-        }
-
-        const PERMISSIONS = {
-            'admin': ['read', 'upload', 'delete_own', 'delete_any', 'manage_roles', 'chat', 'delete_messages'],
-            'admin2': ['read', 'upload', 'delete_own', 'chat', 'delete_messages'],
-            'ordentlich': ['read', 'upload', 'delete_own', 'chat'],
-            'foerder': ['read'],
-            'neu': ['read']
-        };
-
-        const ROLE_LABELS = {
-            'admin': '1. Vorstand (Admin)',
-            'admin2': '2. Vorstand Developer',
-            'ordentlich': 'Ordentliches Mitglied',
-            'foerder': 'Fördermitglied',
-            'neu': '🆕 Neu (wartend)'
-        };
+        const SUPABASE_URL = 'https://ljoadisajvkaeyhkctkr.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_6wa5Su3gGiHdc-RJQyjA8A_gqyU_hZj';
+        const PUBLIC_NEWS_KEY = 'publicNewsPosts';
+        const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+            })
+            : null;
 
         function showPublicHome() {
-            document.getElementById('publicHome').style.display = 'block';
-            document.getElementById('memberArea').style.display = 'none';
-            document.getElementById('loginContainer').style.display = 'none';
+            showPublicTab('home');
             renderPublicNews();
-            updatePublicTabs('home');
         }
 
         function showPublicTab(tab) {
-            const homePanel = document.getElementById('publicPanelHome');
-            const aboutPanel = document.getElementById('publicPanelAbout');
-            const applicationPanel = document.getElementById('publicPanelApplication');
-            const impressumPanel = document.getElementById('publicPanelImpressum');
-            const isAdmin = currentRole === 'admin' || currentRole === 'admin2';
-            const isLoggedIn = !!currentUser;
+            const panels = {
+                home: 'publicPanelHome',
+                about: 'publicPanelAbout',
+                projects: 'publicPanelProjects',
+                statute: 'publicPanelStatute',
+                application: 'publicPanelApplication',
+                impressum: 'publicPanelImpressum',
+                privacy: 'publicPanelPrivacy'
+            };
+            const panelId = panels[tab];
+            if (!panelId) return;
 
-            homePanel.classList.remove('active');
-            aboutPanel.classList.remove('active');
-            applicationPanel.classList.remove('active');
-            impressumPanel.classList.remove('active');
-
-            if (tab === 'home') {
-                homePanel.classList.add('active');
-                document.getElementById('publicHome').style.display = 'block';
-                document.getElementById('memberArea').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'none';
-            } else if (tab === 'about') {
-                aboutPanel.classList.add('active');
-                document.getElementById('publicHome').style.display = 'block';
-                document.getElementById('memberArea').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'none';
-            } else if (tab === 'application') {
-                applicationPanel.classList.add('active');
-                document.getElementById('publicHome').style.display = 'block';
-                document.getElementById('memberArea').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'none';
-            } else if (tab === 'impressum') {
-                impressumPanel.classList.add('active');
-                document.getElementById('publicHome').style.display = 'block';
-                document.getElementById('memberArea').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'none';
-            } else if (tab === 'members') {
-                document.getElementById('publicHome').style.display = 'block';
-                if (isLoggedIn) {
-                    document.getElementById('memberArea').style.display = 'block';
-                    document.getElementById('loginContainer').style.display = 'none';
-                } else {
-                    document.getElementById('memberArea').style.display = 'none';
-                    document.getElementById('loginContainer').style.display = 'block';
-                }
-                updatePublicTabs('members');
-                return;
-            } else if (tab === 'admin') {
-                if (!isAdmin) {
-                    if (isLoggedIn) {
-                        document.getElementById('memberArea').style.display = 'block';
-                        document.getElementById('loginContainer').style.display = 'none';
-                    } else {
-                        showLoginArea();
-                    }
-                    return;
-                }
-                homePanel.classList.add('active');
-                document.getElementById('memberArea').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'none';
-                document.getElementById('newsEditor').style.display = 'block';
-                document.getElementById('adminOverview').style.display = 'grid';
-            }
-
+            Object.values(panels).forEach(id => document.getElementById(id).classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
             updatePublicTabs(tab);
+
+            if (tab === 'application' && typeof window.refreshMitgliedsantragCanvases === 'function') {
+                window.refreshMitgliedsantragCanvases();
+            }
         }
 
-        function showLoginArea() {
-            document.getElementById('publicHome').style.display = 'block';
-            if (currentUser) {
-                document.getElementById('memberArea').style.display = 'block';
-                document.getElementById('loginContainer').style.display = 'none';
-            } else {
-                document.getElementById('memberArea').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'block';
-            }
-            updatePublicTabs('members');
+        function showProjectState(state, selectedTab) {
+            const stateNames = {
+                bw: 'Baden-Württemberg', by: 'Bayern', be: 'Berlin', bb: 'Brandenburg',
+                hb: 'Bremen', hh: 'Hamburg', he: 'Hessen', mv: 'Mecklenburg-Vorpommern',
+                ni: 'Niedersachsen', nw: 'Nordrhein-Westfalen', rp: 'Rheinland-Pfalz',
+                sl: 'Saarland', sn: 'Sachsen', st: 'Sachsen-Anhalt',
+                sh: 'Schleswig-Holstein', th: 'Thüringen'
+            };
+            const stateName = stateNames[state];
+            if (!stateName) return;
+
+            document.querySelectorAll('.project-state-button').forEach(button => {
+                const isSelected = button === selectedTab;
+                button.classList.toggle('active', isSelected);
+                button.setAttribute('aria-selected', String(isSelected));
+            });
+            document.getElementById('projectStateTitle').textContent = stateName;
+            document.getElementById('state-panel').setAttribute('aria-labelledby', selectedTab.id);
         }
 
         function updatePublicTabs(activeTab) {
-            document.querySelectorAll('.public-nav').forEach(btn => btn.classList.remove('active'));
-            const target = document.querySelector('.public-nav[data-public-tab="' + activeTab + '"]');
-            if (target) target.classList.add('active');
+            document.querySelectorAll('.public-nav').forEach(button => {
+                button.classList.toggle('active', button.dataset.publicTab === activeTab);
+            });
         }
 
         async function getPublicNewsPosts() {
@@ -1581,7 +1439,6 @@
                     .order('created_at', { ascending: false });
                 if (!error && data) {
                     return data.map(post => ({
-                        id: post.id,
                         author: post.profiles?.display_name || 'Vorstand',
                         text: post.content || '',
                         imageUrl: post.image_url || '',
@@ -1595,1339 +1452,69 @@
         }
 
         async function renderPublicNews() {
-            const posts = await getPublicNewsPosts();
             const list = document.getElementById('newsList');
-            if (!posts.length) {
-                list.innerHTML = '<div class="news-empty">Noch keine Neuigkeiten veröffentlicht.</div>';
-                return;
-            }
-
-            list.innerHTML = posts.map(post => {
-                const canManage = ['admin', 'admin2'].includes(currentRole);
-                return `
-                    <article class="news-card">
-                        <div class="news-header">
-                            <strong>${post.author}</strong>
-                            <span>${post.date}</span>
-                        </div>
-                        <div class="news-body">${post.text ? `<p>${post.text}</p>` : ''}</div>
-                        ${post.imageUrl ? `<img src="${post.imageUrl}" alt="Vereinsbild">` : ''}
-                        ${post.videoUrl ? `<video controls><source src="${post.videoUrl}" type="video/mp4"></video>` : ''}
-                        ${canManage ? `
-                            <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px;">
-                                <button type="button" style="padding: 6px 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="editNewsPost('${post.id}')">Bearbeiten</button>
-                                <button type="button" style="padding: 6px 12px; background: #8B0000; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="deleteNewsPost('${post.id}')">Löschen</button>
-                            </div>
-                        ` : ''}
-                    </article>
-                `;
-            }).join('');
-        }
-
-        async function editNewsPost(id) {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                alert('Nur Vorstand darf Beiträge bearbeiten!');
-                return;
-            }
-
+            if (!list) return;
             const posts = await getPublicNewsPosts();
-            const post = posts.find(item => String(item.id) === String(id));
-            if (!post) return;
-
-            document.getElementById('newsEditId').value = post.id;
-            document.getElementById('newsText').value = post.text || '';
-            document.getElementById('newsImageUrl').value = post.imageUrl || '';
-            document.getElementById('newsVideoUrl').value = post.videoUrl || '';
-            document.getElementById('newsSubmitBtn').textContent = 'Beitrag aktualisieren';
-            document.getElementById('newsText').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        async function deleteNewsPost(id) {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                alert('Nur Vorstand darf Beiträge löschen!');
+            list.replaceChildren();
+            if (!posts.length) {
+                const empty = document.createElement('div');
+                empty.className = 'news-empty';
+                empty.textContent = 'Noch keine Neuigkeiten veröffentlicht.';
+                list.append(empty);
                 return;
             }
 
-            if (supabaseClient && currentAuthUserId) {
-                const { error } = await supabaseClient.from('news_posts').delete().eq('id', id);
-                if (error) {
-                    alert(`Beitrag konnte nicht gelöscht werden: ${error.message}`);
-                    return;
+            posts.forEach(post => {
+                const card = document.createElement('article');
+                card.className = 'news-card';
+                const header = document.createElement('div');
+                header.className = 'news-header';
+                const author = document.createElement('strong');
+                author.textContent = post.author || 'Vorstand';
+                const date = document.createElement('span');
+                date.textContent = post.date || '';
+                header.append(author, date);
+                card.append(header);
+
+                const body = document.createElement('div');
+                body.className = 'news-body';
+                if (post.text) {
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = post.text;
+                    body.append(paragraph);
                 }
-            }
+                card.append(body);
 
-            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
-            const filteredPosts = posts.filter(item => String(item.id) !== String(id));
-            localStorage.setItem(PUBLIC_NEWS_KEY, JSON.stringify(filteredPosts));
-            renderPublicNews();
-
-            if (document.getElementById('newsEditId').value === String(id)) {
-                document.getElementById('newsEditId').value = '';
-                document.getElementById('newsSubmitBtn').textContent = 'Veröffentlichen';
-                document.getElementById('newsText').value = '';
-                document.getElementById('newsImageUrl').value = '';
-                document.getElementById('newsImageFile').value = '';
-                document.getElementById('newsVideoUrl').value = '';
-            }
-        }
-
-        function getTabContentDefaults(tabKey) {
-            if (tabKey === 'tab2') {
-                return {
-                    text: 'Dies ist der zweite Reiter. Hier kannst du Informationen über dich oder dein Projekt einfügen.',
-                    imageUrl: ''
-                };
-            }
-            if (tabKey === 'tab3') {
-                return {
-                    text: 'Dies ist der dritte Reiter. Hier kannst du deine Dienstleistungen präsentieren.',
-                    imageUrl: ''
-                };
-            }
-            return { text: '', imageUrl: '' };
-        }
-
-        function renderTabSectionContent() {
-            const stored = JSON.parse(localStorage.getItem(TAB_CONTENT_KEY) || '{}');
-
-            ['tab2', 'tab3'].forEach(tabKey => {
-                const data = stored[tabKey] || getTabContentDefaults(tabKey);
-                const view = document.getElementById(`${tabKey}ContentView`);
-                const input = document.getElementById(`${tabKey}TextInput`);
-                const imageInput = document.getElementById(`${tabKey}ImageInput`);
-                const editor = document.getElementById(`${tabKey}AdminEditor`);
-                const canEdit = ['admin', 'admin2'].includes(currentRole);
-
-                if (view) {
-                    view.innerHTML = `
-                        <p>${data.text || ''}</p>
-                        ${data.imageUrl ? `<img src="${data.imageUrl}" alt="${tabKey} Bild" style="max-width: 100%; margin-top: 15px; border-radius: 8px;">` : ''}
-                    `;
-                }
-
-                if (input) input.value = data.text || '';
-                if (imageInput) imageInput.value = data.imageUrl || '';
-                if (editor) editor.style.display = canEdit ? 'block' : 'none';
-            });
-        }
-
-        function saveTabContent(tabKey) {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                alert('Nur Admins dürfen Inhalte in Reiter 2 und 3 bearbeiten!');
-                return;
-            }
-
-            const textInput = document.getElementById(`${tabKey}TextInput`);
-            const imageInput = document.getElementById(`${tabKey}ImageInput`);
-            const stored = JSON.parse(localStorage.getItem(TAB_CONTENT_KEY) || '{}');
-
-            stored[tabKey] = {
-                text: textInput ? textInput.value.trim() : '',
-                imageUrl: imageInput ? imageInput.value.trim() : ''
-            };
-
-            localStorage.setItem(TAB_CONTENT_KEY, JSON.stringify(stored));
-            renderTabSectionContent();
-            alert(`Inhalt für ${tabKey === 'tab2' ? 'Reiter 2' : 'Reiter 3'} gespeichert.`);
-        }
-
-        function readNewsImage(file) {
-            return new Promise((resolve, reject) => {
-                if (!file || !file.type.startsWith('image/')) {
-                    reject(new Error('Bitte wählen Sie eine Bilddatei aus.'));
-                    return;
-                }
-
-                if (file.size > 10 * 1024 * 1024) {
-                    reject(new Error('Das Bild darf höchstens 10 MB groß sein.'));
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onerror = () => reject(new Error('Das Bild konnte nicht gelesen werden.'));
-                reader.onload = () => {
-                    const image = new Image();
-                    image.onerror = () => reject(new Error('Das Bild konnte nicht verarbeitet werden.'));
-                    image.onload = () => {
-                        const scale = Math.min(1, 1280 / image.naturalWidth, 720 / image.naturalHeight);
-                        const canvas = document.createElement('canvas');
-                        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-                        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-                        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-                        try {
-                            resolve(canvas.toDataURL('image/jpeg', 0.65));
-                        } catch {
-                            reject(new Error('Das Bild konnte nicht gespeichert werden.'));
-                        }
-                    };
-                    image.src = reader.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        async function saveNewsPost() {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                alert('Nur Vorstand darf Neuigkeiten veröffentlichen!');
-                return;
-            }
-
-            const text = document.getElementById('newsText').value.trim();
-            const imageUrlInput = document.getElementById('newsImageUrl');
-            const imageFileInput = document.getElementById('newsImageFile');
-            let imageUrl = imageUrlInput.value.trim();
-            const videoUrl = document.getElementById('newsVideoUrl').value.trim();
-            const editId = document.getElementById('newsEditId').value;
-
-            if (imageFileInput.files.length) {
-                try {
-                    imageUrl = await readNewsImage(imageFileInput.files[0]);
-                } catch (error) {
-                    alert(error.message);
-                    return;
-                }
-            }
-
-            if (!text && !imageUrl && !videoUrl) {
-                alert('Bitte geben Sie einen Text oder ein Bild/Video an.');
-                return;
-            }
-
-            if (supabaseClient && currentAuthUserId) {
-                const newsPost = {
-                    author_id: currentAuthUserId,
-                    content: text,
-                    image_url: imageUrl || null,
-                    video_url: videoUrl || null,
-                    updated_at: new Date().toISOString()
-                };
-                const result = editId
-                    ? await supabaseClient.from('news_posts').update(newsPost).eq('id', editId)
-                    : await supabaseClient.from('news_posts').insert(newsPost);
-                if (result.error) {
-                    alert(`Beitrag konnte nicht gespeichert werden: ${result.error.message}`);
-                    return;
-                }
-            }
-
-            const posts = JSON.parse(localStorage.getItem(PUBLIC_NEWS_KEY) || '[]');
-            if (editId) {
-                const index = posts.findIndex(item => String(item.id) === String(editId));
-                if (index !== -1) {
-                    posts[index] = {
-                        ...posts[index],
-                        author: currentDisplayName || 'Vorstand',
-                        text: text,
-                        imageUrl: imageUrl,
-                        videoUrl: videoUrl,
-                        date: new Date().toLocaleString('de-DE')
-                    };
-                }
-            } else {
-                posts.unshift({
-                    id: Date.now().toString() + Math.random().toString(16).slice(2),
-                    author: currentDisplayName || 'Vorstand',
-                    text: text,
-                    imageUrl: imageUrl,
-                    videoUrl: videoUrl,
-                    date: new Date().toLocaleString('de-DE')
-                });
-            }
-
-            localStorage.setItem(PUBLIC_NEWS_KEY, JSON.stringify(posts));
-
-            document.getElementById('newsEditId').value = '';
-            document.getElementById('newsText').value = '';
-            document.getElementById('newsImageUrl').value = '';
-            document.getElementById('newsImageFile').value = '';
-            document.getElementById('newsVideoUrl').value = '';
-            document.getElementById('newsSubmitBtn').textContent = 'Veröffentlichen';
-            renderPublicNews();
-        }
-
-        function updatePublicStatus() {
-            const adminTab = document.getElementById('publicAdminTab');
-            const isAdmin = currentRole === 'admin' || currentRole === 'admin2';
-            const newsEditor = document.getElementById('newsEditor');
-            const adminOverview = document.getElementById('adminOverview');
-
-            if (adminTab) {
-                adminTab.style.display = isAdmin ? 'inline-flex' : 'none';
-            }
-
-            if (newsEditor) {
-                newsEditor.style.display = isAdmin ? 'block' : 'none';
-            }
-
-            if (adminOverview) {
-                adminOverview.style.display = isAdmin ? 'grid' : 'none';
-            }
-
-            const totalUsers = Object.keys(allUsers).length;
-            const ordinary = Object.values(allUsers).filter(user => user.role === 'ordentlich').length;
-            const pending = Object.values(allUsers).filter(user => user.role === 'neu').length;
-            document.getElementById('summaryMembers').textContent = totalUsers;
-            document.getElementById('summaryOrdinary').textContent = ordinary;
-            document.getElementById('summaryPending').textContent = pending;
-        }
-
-        function switchLoginTab(tab) {
-            document.querySelectorAll('.login-panel').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
-
-            if (tab === 'admin') {
-                document.getElementById('admin-panel').classList.add('active');
-                document.querySelectorAll('.tab-link')[0].classList.add('active');
-            } else if (tab === 'member') {
-                document.getElementById('member-login-panel').classList.add('active');
-                document.querySelectorAll('.tab-link')[1].classList.add('active');
-            } else {
-                document.getElementById('register-panel').classList.add('active');
-                document.querySelectorAll('.tab-link')[2].classList.add('active');
-            }
-        }
-
-        async function loginAdmin(event) {
-            event.preventDefault();
-            const username = document.getElementById('adminUsername').value;
-            const password = document.getElementById('adminPassword').value;
-
-            if (username === ADMIN_USER) {
-                if (!supabaseClient) {
-                    alert('Supabase ist nicht erreichbar. Eine Admin-Anmeldung ist derzeit nicht möglich.');
-                    return;
-                }
-
-                try {
-                    await signInWithSupabase(username, password);
-                } catch (error) {
-                    alert('Supabase-Anmeldung fehlgeschlagen. Bitte prüfen Sie das Admin-Passwort.');
-                    return;
-                }
-
-                currentUser = username;
-                currentRole = 'admin';
-                currentDisplayName = 'Administrator';
-                
-                // Speichere Admin-Session persistent
-                localStorage.setItem('isLoggedIn', 'true');
-                localStorage.setItem('currentUser', username);
-                localStorage.setItem('currentRole', 'admin');
-                localStorage.setItem('currentDisplayName', 'Administrator');
-                
-                document.getElementById('loginContainer').style.display = 'none';
-                document.getElementById('publicHome').style.display = 'block';
-                document.getElementById('memberArea').style.display = 'block';
-                document.getElementById('waitingBanner').style.display = 'none';
-                updatePublicStatus();
-                updateNavigation();
-                updateUserDisplay();
-                
-                // Lade alle Daten für den Admin
-                loadAllDataForUser();
-                
-                console.log(`✓ Admin-Anmeldung erfolgreich: ${currentDisplayName}`);
-            } else {
-                alert('Ungültige Admin-Anmeldedaten!');
-            }
-        }
-
-        async function registerNewUser(event) {
-            event.preventDefault();
-            if (registrationInProgress) return;
-
-            const username = document.getElementById('newUsername').value.trim();
-            const password = document.getElementById('newPassword').value;
-
-            if (!username) {
-                alert('Benutzername erforderlich!');
-                return;
-            }
-
-            if (!password || password.length < 6) {
-                alert('Bitte wählen Sie ein eigenes Passwort mit mindestens 6 Zeichen.');
-                return;
-            }
-
-            if (username.length < 1 || username.length > 80) {
-                alert('Bitte wählen Sie einen Benutzernamen mit 1 bis 80 Zeichen.');
-                return;
-            }
-
-            if (allUsers[username]) {
-                alert('Dieser Benutzername existiert bereits!');
-                return;
-            }
-
-            registrationInProgress = true;
-            const submitButton = document.querySelector('#register-panel button[type="submit"]');
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.textContent = 'Registrierung läuft ...';
-            }
-
-            if (supabaseClient) {
-                try {
-                    await registerWithSupabase(username, password, username);
-                } catch (error) {
-                    const errorMessage = (error.message || '').toLowerCase();
-                    const isRateLimited = error.status === 429 || errorMessage.includes('rate limit');
-                    const isPasswordTooShort = errorMessage.includes('password') && (errorMessage.includes('6') || errorMessage.includes('short'));
-                    const isExistingUser = errorMessage.includes('already registered') || errorMessage.includes('already been registered');
-                    alert(isRateLimited
-                        ? 'Supabase begrenzt gerade weitere Versuche. Bitte warten Sie etwas und versuchen Sie die Registrierung danach einmal erneut.'
-                        : isPasswordTooShort
-                            ? 'Das Passwort muss bei Supabase mindestens 6 Zeichen lang sein.'
-                            : isExistingUser
-                                ? 'Dieser Benutzer ist in Supabase bereits registriert. Bitte verwenden Sie einen anderen Benutzernamen.'
-                        : `Registrierung in Supabase fehlgeschlagen: ${error.message}`);
-                    registrationInProgress = false;
-                    if (submitButton) {
-                        submitButton.disabled = false;
-                        submitButton.textContent = 'Registrieren & warten';
-                    }
-                    return;
-                }
-            }
-
-            allUsers[username] = {
-                password: password,
-                role: 'neu',
-                name: username
-            };
-            localStorage.setItem('allUsers', JSON.stringify(allUsers));
-
-            document.getElementById('newUsername').value = '';
-            document.getElementById('newPassword').value = '';
-            document.getElementById('loginContainer').style.display = 'none';
-            document.getElementById('memberArea').style.display = 'none';
-            document.getElementById('publicHome').style.display = 'block';
-            document.getElementById('waitingBanner').style.display = 'block';
-            document.getElementById('waitingBanner').innerHTML = '<strong>Registrierung erfolgreich.</strong><span>Ihr Konto wurde angelegt und wartet auf Freigabe durch den Vorstand. Die Wartezeit bis zur Freischaltung kann je nach Prüfung variieren. Nach der Freigabe müssen Sie sich nicht erneut anmelden - Sie werden automatisch angemeldet, sobald Sie die Website öffnen.</span>';
-            updatePublicStatus();
-            renderPublicNews();
-
-            console.log(`✓ Neue Benutzer registriert: ${username} (wartet auf Freigabe)`);
-
-            alert('Registrierung erfolgreich! Sie warten jetzt auf die Freigabe durch den Vorstand. Nach der Freigabe werden Sie automatisch angemeldet, wenn Sie die Website besuchen.');
-            registrationInProgress = false;
-        }
-
-        async function loginMember(event) {
-            event.preventDefault();
-            const username = document.getElementById('memberUsername').value.trim();
-            const password = document.getElementById('memberPassword').value;
-
-            if (!allUsers[username]) {
-                alert('Benutzername nicht gefunden. Bitte registrieren Sie sich zuerst.');
-                return;
-            }
-
-            if (allUsers[username].password !== password) {
-                alert('Falsches Passwort!');
-                return;
-            }
-
-            if (isMemberBanned(username)) {
-                showAccessBlockedMessage('Der Zugang zum Mitgliederbereich wurde durch den Vorstand dauerhaft gesperrt.');
-                return;
-            }
-
-            if (supabaseClient) {
-                try {
-                    await authenticateMember(username, password, allUsers[username].name);
-                    const profile = await loadCurrentSupabaseProfile();
-                    if (profile && profile.member_banned) {
-                        await supabaseClient.auth.signOut();
-                        showAccessBlockedMessage('Der Zugang zum Mitgliederbereich wurde durch den Vorstand dauerhaft gesperrt.');
+                [post.imageUrl, post.videoUrl].forEach((source, index) => {
+                    if (!source) return;
+                    let url;
+                    try {
+                        url = new URL(source, window.location.href);
+                    } catch {
                         return;
                     }
-                    if (profile) {
-                        allUsers[username].role = profile.role;
-                        allUsers[username].name = profile.display_name || allUsers[username].name;
-                        allUsers[username].chat_muted = profile.chat_muted;
-                        allUsers[username].member_banned = profile.member_banned;
+                    if (!['http:', 'https:'].includes(url.protocol)) return;
+                    if (index === 0) {
+                        const image = document.createElement('img');
+                        image.src = url.href;
+                        image.alt = 'Vereinsbild';
+                        card.append(image);
+                    } else {
+                        const video = document.createElement('video');
+                        video.controls = true;
+                        const sourceElement = document.createElement('source');
+                        sourceElement.src = url.href;
+                        sourceElement.type = 'video/mp4';
+                        video.append(sourceElement);
+                        card.append(video);
                     }
-                } catch (error) {
-                    alert(`Anmeldung fehlgeschlagen: ${error.message}`);
-                    return;
-                }
-            }
-
-            currentUser = username;
-            currentRole = allUsers[username].role;
-            currentDisplayName = allUsers[username].name;
-
-            // Speichere Login Session persistent
-            localStorage.setItem('isLoggedIn', 'true');
-            localStorage.setItem('currentUser', username);
-            localStorage.setItem('currentRole', currentRole);
-            localStorage.setItem('currentDisplayName', currentDisplayName);
-
-            document.getElementById('loginContainer').style.display = 'none';
-            document.getElementById('memberArea').style.display = 'block';
-            document.getElementById('publicHome').style.display = 'block';
-
-            if (currentRole === 'neu') {
-                document.getElementById('waitingBanner').style.display = 'block';
-                document.getElementById('waitingBanner').innerHTML = '<strong>Ihr Konto ist registriert und wartet auf Freigabe durch den Vorstand.</strong><span>Die Wartezeit bis zur Freischaltung kann je nach Prüfung durch den Vorstand variieren. Danach erhalten Sie Zugriff auf Chat und digitales Archiv.</span>';
-            } else {
-                document.getElementById('waitingBanner').style.display = 'none';
-            }
-
-            updateNavigation();
-            updateUserDisplay();
-            updatePublicStatus();
-            
-            // Lade alle Daten für den Benutzer
-            loadAllDataForUser();
-
-            console.log(`✓ Anmeldung erfolgreich: ${currentDisplayName} (${currentRole})`);
-        }
-
-        function updateUserDisplay() {
-            markCurrentUserSeen();
-            document.getElementById('currentUser').textContent = `${currentDisplayName} (${currentUser})`;
-            const roleLabel = ROLE_LABELS[currentRole] || 'Unbekannt';
-            document.getElementById('currentRole').textContent = roleLabel;
-            const editNameBtn = document.getElementById('editNameBtn');
-            if (editNameBtn) {
-                editNameBtn.style.display = ['admin', 'admin2'].includes(currentRole) ? 'inline-block' : 'none';
-            }
-            document.getElementById('userBar').style.display = 'flex';
-            document.getElementById('memberArea').style.display = 'block';
-            const presenceStatus = document.getElementById('presenceStatus');
-            if (presenceStatus) presenceStatus.value = getMemberPresence(currentUser);
-            renderTabSectionContent();
-            
-        }
-
-        async function logout() {
-            const username = currentUser;
-            if (supabaseClient) {
-                try {
-                    await supabaseClient.auth.signOut();
-                } catch (error) {
-                    console.warn('Supabase-Abmeldung fehlgeschlagen; lokale Sitzung wird trotzdem beendet.', error);
-                }
-            }
-            currentUser = null;
-            currentRole = null;
-            currentDisplayName = null;
-            currentAuthUserId = null;
-            document.getElementById('memberArea').style.display = 'none';
-            const editNameBtn = document.getElementById('editNameBtn');
-            if (editNameBtn) editNameBtn.style.display = 'none';
-            document.getElementById('userBar').style.display = 'none';
-            document.getElementById('loginContainer').style.display = 'none';
-            document.getElementById('publicHome').style.display = 'block';
-            document.getElementById('waitingBanner').style.display = 'none';
-            updatePublicStatus();
-            
-            // Lösche Session aus localStorage
-            localStorage.removeItem('isLoggedIn');
-            localStorage.removeItem('currentUser');
-            localStorage.removeItem('currentRole');
-            localStorage.removeItem('currentDisplayName');
-            
-            renderPublicNews();
-            renderTabSectionContent();
-            
-            console.log(`✓ Abmeldung erfolgreich: ${username}`);
-        }
-
-        async function loadMemberList() {
-            const tbody = document.getElementById('memberListBody');
-            if (!tbody) return;
-
-            // Prüfe Berechtigung
-            if (!['admin', 'admin2', 'ordentlich', 'foerder'].includes(currentRole)) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">Keine Berechtigung zur Ansicht der Mitgliederliste.</td></tr>';
-                return;
-            }
-
-            const profiles = await loadSupabaseProfiles();
-            const users = Object.keys(allUsers).reduce((result, username) => {
-                result[username] = allUsers[username];
-                return result;
-            }, {});
-
-            if (profiles) {
-                profiles.forEach(profile => {
-                    const localUser = users[profile.username] || {};
-                    users[profile.username] = {
-                        ...localUser,
-                        ...profile,
-                        name: profile.display_name || localUser.name || profile.username
-                    };
                 });
-            }
-
-            tbody.innerHTML = '';
-            let memberCount = 0;
-
-            for (let username in users) {
-                const user = users[username];
-                const row = document.createElement('tr');
-                const presence = user.presence_status || getMemberPresence(username);
-                const presenceInfo = PRESENCE_LABELS[presence];
-                
-                // Bestimme Status
-                let statusText = '';
-                let statusColor = '';
-                if (user.role === 'neu') {
-                    statusText = '⏳ Wartend';
-                    statusColor = '#f0ad4e';
-                } else if (user.role === 'admin' || user.role === 'admin2') {
-                    statusText = '👨‍💼 Vorstand';
-                    statusColor = '#8B0000';
-                } else {
-                    statusText = '✅ Aktiv';
-                    statusColor = '#28a745';
-                }
-
-                const canDelete = ['admin', 'admin2'].includes(currentRole)
-                    && username !== currentUser
-                    && !['admin', 'admin2'].includes(user.role);
-                const action = canDelete
-                    ? `<button class="button-small" onclick="deleteMember('${username}')">Nutzer entfernen</button>`
-                    : '<span style="color: #999;">-</span>';
-
-                row.innerHTML = `
-                    <td><strong>${username}</strong></td>
-                    <td>${user.name || user.display_name || '-'}</td>
-                    <td>${ROLE_LABELS[user.role] || 'Unbekannt'}</td>
-                    <td><span style="color: ${statusColor}; font-weight: bold;">${statusText}</span></td>
-                    <td><span style="color: ${presenceInfo.color}; font-weight: bold;">${presenceInfo.icon} ${presenceInfo.label}</span><br><small style="color: #666;">${formatLastSeen(user.last_seen_at || getLastSeenValues()[username])}</small></td>
-                    <td>${action}</td>
-                `;
-                tbody.appendChild(row);
-                memberCount++;
-            }
-
-            if (memberCount === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Keine Mitglieder gefunden.</td></tr>';
-            }
-        }
-
-        function updateNavigation() {
-            const archiveBtn = document.querySelector('[data-private="archive"]');
-            const chatBtn = document.querySelector('[data-private="chat"]');
-            const adminBtn = document.querySelector('[data-private="admin"]');
-            const membersBtn = document.querySelector('[data-private="members"]');
-
-            const canAccessArchive = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-            const canAccessChat = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-            const canAccessAdmin = ['admin', 'admin2'].includes(currentRole);
-            const canAccessMembers = ['admin', 'admin2', 'ordentlich', 'foerder'].includes(currentRole);
-
-            if (archiveBtn) archiveBtn.style.display = canAccessArchive ? 'inline-block' : 'none';
-            if (chatBtn) chatBtn.style.display = canAccessChat ? 'inline-block' : 'none';
-            if (adminBtn) adminBtn.style.display = canAccessAdmin ? 'inline-block' : 'none';
-            if (membersBtn) membersBtn.style.display = canAccessMembers ? 'inline-block' : 'none';
-
-            if (!canAccessArchive && !canAccessChat && !canAccessAdmin && !canAccessMembers && currentRole === 'neu') {
-                document.getElementById('waitingBanner').style.display = 'flex';
-            }
-        }
-
-        function openEditNameModal() {
-            document.getElementById('editNameModal').classList.add('active');
-            document.getElementById('newNameInput').value = currentDisplayName;
-        }
-
-        function closeEditNameModal() {
-            document.getElementById('editNameModal').classList.remove('active');
-        }
-
-        async function saveName() {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                alert('Nur Admins dürfen ihren Namen ändern.');
-                return;
-            }
-
-            const newName = document.getElementById('newNameInput').value.trim();
-            if (newName.length < 2) {
-                alert('Der Name muss mindestens 2 Zeichen enthalten.');
-                return;
-            }
-
-            if (supabaseClient && currentAuthUserId) {
-                const { error } = await supabaseClient.rpc('update_own_display_name', {
-                    new_display_name: newName
-                });
-                if (error) {
-                    alert(`Name konnte nicht dauerhaft gespeichert werden: ${error.message}`);
-                    return;
-                }
-            }
-
-            currentDisplayName = newName;
-            allUsers[currentUser].name = newName;
-            localStorage.setItem('allUsers', JSON.stringify(allUsers));
-            updateUserDisplay();
-            closeEditNameModal();
-            alert('Vorstandsname wurde dauerhaft gespeichert.');
-        }
-
-        async function loadAdminTable() {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                const tbody = document.getElementById('adminTableBody');
-                if (tbody) tbody.innerHTML = '<tr><td colspan="6">Nur der Vorstand darf Rollen und Moderationen verwalten.</td></tr>';
-                return;
-            }
-
-            const tbody = document.getElementById('adminTableBody');
-            const profiles = await loadSupabaseProfiles();
-            const users = Object.keys(allUsers).reduce((result, username) => {
-                result[username] = allUsers[username];
-                return result;
-            }, {});
-
-            if (profiles) {
-                profiles.forEach(profile => {
-                    const localUser = users[profile.username] || {};
-                    users[profile.username] = {
-                        ...localUser,
-                        ...profile,
-                        name: profile.display_name || localUser.name || profile.username
-                    };
-                    allUsers[profile.username] = users[profile.username];
-                });
-            }
-
-            tbody.innerHTML = '';
-
-            for (let username in users) {
-                if (username === 'admin') continue;
-
-                const user = users[username];
-                const row = document.createElement('tr');
-                const isNeu = user.role === 'neu';
-                const canModerate = canModerateMember(username);
-                const canDelete = ['admin', 'admin2'].includes(currentRole)
-                    && username !== currentUser
-                    && !['admin', 'admin2'].includes(user.role);
-                const muteLabel = user.chat_muted ? 'Chat entmuten' : 'Chat muten';
-                const banLabel = user.member_banned ? 'Bann aufheben' : 'Bereich bannen';
-                const deleteAction = canDelete
-                    ? `<button class="button-small" onclick="deleteMember('${username}')">Nutzer entfernen</button>`
-                    : '';
-                const moderationActions = canModerate ? `
-                    <button class="button-small" onclick="toggleChatMute('${username}')">${muteLabel}</button>
-                    <button class="button-small" onclick="toggleMemberBan('${username}')">${banLabel}</button>
-                    ${deleteAction}
-                ` : (canDelete ? deleteAction : '<span style="color: #999;">Nicht möglich</span>');
-
-                row.innerHTML = `
-                    <td><strong>${username}</strong></td>
-                    <td>${user.name}</td>
-                    <td>${isNeu ? '<span class="status-neu">' + ROLE_LABELS[user.role] + '</span>' : ROLE_LABELS[user.role]}</td>
-                    <td>
-                        <select id="roleSelect_${username}" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #ddd;">
-                            <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>${ROLE_LABELS['admin']}</option>
-                            <option value="ordentlich" ${user.role === 'ordentlich' ? 'selected' : ''}>${ROLE_LABELS['ordentlich']}</option>
-                            <option value="admin2" ${user.role === 'admin2' ? 'selected' : ''}>${ROLE_LABELS['admin2']}</option>
-                            <option value="foerder" ${user.role === 'foerder' ? 'selected' : ''}>${ROLE_LABELS['foerder']}</option>
-                            <option value="neu" ${user.role === 'neu' ? 'selected' : ''}>${ROLE_LABELS['neu']}</option>
-                        </select>
-                    </td>
-                    <td><button class="button-small" onclick="updateUserRole('${username}')">Speichern</button></td>
-                    <td>${moderationActions}</td>
-                `;
-                tbody.appendChild(row);
-            }
-        }
-
-        async function updateUserRole(username) {
-            if (!['admin', 'admin2'].includes(currentRole)) {
-                alert('Nur Admins dürfen Rollen ändern!');
-                return;
-            }
-
-            const newRole = document.getElementById(`roleSelect_${username}`).value;
-            const oldRole = allUsers[username].role;
-
-            if (supabaseClient && currentAuthUserId) {
-                const { error } = await supabaseClient.rpc('set_member_role', {
-                    target_username: username,
-                    new_role: newRole
-                });
-                if (error) {
-                    alert(`Rolle konnte in Supabase nicht geändert werden: ${error.message}`);
-                    return;
-                }
-            }
-            
-            allUsers[username].role = newRole;
-            localStorage.setItem('allUsers', JSON.stringify(allUsers));
-            loadAdminTable();
-            updatePublicStatus();
-            
-            // Zeige Bestätigung an
-            const roleChange = `${ROLE_LABELS[oldRole]} → ${ROLE_LABELS[newRole]}`;
-            alert(`Rolle für ${username} geändert zu: ${ROLE_LABELS[newRole]}`);
-            console.log(`✓ Rolle aktualisiert: ${username} (${roleChange})`);
-
-            // Wenn dieser Benutzer gerade angemeldet ist, aktualisiere die Session
-            if (currentUser === username) {
-                currentRole = newRole;
-                
-                // Aktualisiere Session Storage
-                localStorage.setItem('currentRole', newRole);
-                
-                console.log(`✓ Session des angemeldeten Benutzers aktualisiert: ${username} → ${newRole}`);
-
-                // Aktualisiere UI basierend auf neuer Rolle
-                if (newRole === 'ordentlich' || newRole === 'foerder') {
-                    // Benutzer wurde freigegebenen - zeige Mitgliederbereich
-                    document.getElementById('memberArea').style.display = 'block';
-                    document.getElementById('publicHome').style.display = 'block';
-                    document.getElementById('waitingBanner').style.display = 'none';
-                    document.getElementById('loginContainer').style.display = 'none';
-                    updateNavigation();
-                    updateUserDisplay();
-                    loadChatMessages();
-                    renderPublicNews();
-                    alert(`🎉 Herzlichen Glückwunsch! Sie wurden freigegeben und haben jetzt Zugriff auf alle Inhalte!`);
-                } else if (newRole === 'neu') {
-                    // Zurück auf Wartebereich
-                    document.getElementById('memberArea').style.display = 'none';
-                    document.getElementById('publicHome').style.display = 'block';
-                    document.getElementById('waitingBanner').style.display = 'flex';
-                    document.getElementById('loginContainer').style.display = 'none';
-                    updateUserDisplay();
-                } else if (newRole === 'admin' || newRole === 'admin2') {
-                    // Wurde Admin
-                    document.getElementById('memberArea').style.display = 'block';
-                    document.getElementById('publicHome').style.display = 'block';
-                    document.getElementById('waitingBanner').style.display = 'none';
-                    updateNavigation();
-                    updateUserDisplay();
-                    updatePublicStatus();
-                    loadAdminTable();
-                    loadChatMessages();
-                    renderPublicNews();
-                }
-            }
-        }
-
-        async function deleteMember(username) {
-            const user = allUsers[username];
-            if (!['admin', 'admin2'].includes(currentRole)
-                || !user
-                || username === currentUser
-                || ['admin', 'admin2'].includes(user.role)) {
-                alert('Admins und das eigene Konto können nicht entfernt werden.');
-                return;
-            }
-
-            if (!confirm(`Soll der registrierte Nutzer ${username} dauerhaft entfernt werden?`)) return;
-
-            if (supabaseClient && currentAuthUserId) {
-                const { error } = await supabaseClient.rpc('delete_member', {
-                    target_username: username
-                });
-                if (error) {
-                    const details = error.code === '42883'
-                        ? 'Die Supabase-Funktion delete_member fehlt noch. Bitte den aktuellen SQL-Abschnitt aus supabase-schema.sql im Supabase SQL Editor ausführen.'
-                        : `${error.message}${error.code ? ` (Code: ${error.code})` : ''}`;
-                    alert(`Nutzer konnte nicht entfernt werden: ${details}`);
-                    return;
-                }
-            }
-
-            delete allUsers[username];
-            localStorage.setItem('allUsers', JSON.stringify(allUsers));
-            await loadAdminTable();
-            await loadMemberList();
-            alert(`Nutzer ${username} wurde dauerhaft aus der Mitgliederliste entfernt.`);
-        }
-
-        function hasPermission(permission) {
-            if (!currentRole) return false;
-            return PERMISSIONS[currentRole] && PERMISSIONS[currentRole].includes(permission);
-        }
-
-        function canDeleteImage(imageUploadedBy) {
-            if (hasPermission('delete_any')) return true;
-            if (imageUploadedBy === currentUser && hasPermission('delete_own')) return true;
-            return false;
-        }
-
-        function openTab(evt, tabName) {
-            const contents = document.getElementsByClassName('tab-content');
-            for (let i = 0; i < contents.length; i++) {
-                contents[i].classList.remove('active');
-            }
-            const buttons = document.getElementsByClassName('tab-button');
-            for (let i = 0; i < buttons.length; i++) {
-                buttons[i].classList.remove('active');
-            }
-            document.getElementById(tabName).classList.add('active');
-            evt.currentTarget.classList.add('active');
-
-            // Zeige Google Drive und Dokumenten-Briefkasten für ordentliche Mitglieder und Admins
-            if (tabName === 'tab4') {
-                const googleDriveSection = document.getElementById('googleDriveSection');
-                const dokumentBriefkasten = document.getElementById('dokumentBriefkasten');
-                const isAuthorized = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-                
-                console.log(`📦 Archiv-Reiter geöffnet - Rolle: ${currentRole}, Berechtigung: ${isAuthorized}`);
-                
-                if (googleDriveSection) {
-                    googleDriveSection.style.display = isAuthorized ? 'block' : 'none';
-                    console.log(`  → Google Drive: ${isAuthorized ? 'SICHTBAR' : 'versteckt'}`);
-                }
-                if (dokumentBriefkasten) {
-                    dokumentBriefkasten.style.display = isAuthorized ? 'block' : 'none';
-                    console.log(`  → Dokumenten-Briefkasten: ${isAuthorized ? 'SICHTBAR' : 'versteckt'}`);
-                }
-            }
-
-            if (tabName === 'tab6') {
-                loadChatMessages();
-            }
-
-            if (tabName === 'tab7') {
-                loadMemberList();
-            }
-        }
-
-        async function sendMessage() {
-            if (!hasPermission('chat')) {
-                alert('Sie haben keine Berechtigung zu chatten!');
-                return;
-            }
-
-            if (isChatMuted(currentUser)) {
-                alert('Sie wurden dauerhaft für den Vereinschat stummgeschaltet.');
-                return;
-            }
-
-            const input = document.getElementById('chatInput');
-            const message = input.value.trim();
-
-            if (!message) return;
-
-            let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
-            const localMessage = {
-                author: currentDisplayName,
-                username: currentUser,
-                text: message,
-                time: new Date().toLocaleString('de-DE'),
-                role: currentRole
-            };
-
-            if (supabaseClient && currentAuthUserId) {
-                const { error } = await supabaseClient.from('chat_messages').insert({
-                    author_id: currentAuthUserId,
-                    message
-                });
-                if (error) {
-                    alert(`Nachricht konnte nicht zentral gespeichert werden: ${error.message}`);
-                    return;
-                }
-            }
-
-            messages.push(localMessage);
-
-            localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(messages));
-            input.value = '';
-            loadChatMessages();
-        }
-
-        async function loadChatMessages() {
-            const chatContainer = document.getElementById('chatContainer');
-            const chatPermissionError = document.getElementById('chatPermissionError');
-            const chatInputArea = chatContainer ? chatContainer.querySelector('.chat-input-area') : null;
-
-            const canRead = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-            const canWrite = ['admin', 'admin2', 'ordentlich'].includes(currentRole) && !isChatMuted(currentUser);
-
-            if (!canRead) {
-                if (chatContainer) chatContainer.style.display = 'none';
-                if (chatPermissionError) chatPermissionError.style.display = 'block';
-                return;
-            }
-
-            if (chatContainer) chatContainer.style.display = 'flex';
-            if (chatPermissionError) chatPermissionError.style.display = 'none';
-
-            if (chatInputArea) {
-                chatInputArea.style.display = canWrite ? 'flex' : 'none';
-            }
-
-            if (isChatMuted(currentUser) && chatPermissionError) {
-                chatPermissionError.style.display = 'block';
-                chatPermissionError.innerHTML = '<strong>Chat stummgeschaltet</strong><br>Sie können den Vereinschat weiterhin lesen, aber keine Nachrichten senden.';
-            }
-
-            let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
-            if (supabaseClient && currentAuthUserId) {
-                const { data, error } = await supabaseClient
-                    .from('chat_messages')
-                    .select('id, message, created_at, author_id, profiles(username, display_name, role)')
-                    .order('created_at', { ascending: true });
-
-                if (!error && data && data.length) {
-                    messages = data.map(item => ({
-                        id: item.id,
-                        author: item.profiles ? item.profiles.display_name : 'Mitglied',
-                        username: item.profiles ? item.profiles.username : item.author_id,
-                        text: item.message,
-                        time: new Date(item.created_at).toLocaleString('de-DE'),
-                        role: item.profiles ? item.profiles.role : 'neu'
-                    }));
-                } else if (error) {
-                    console.warn('Supabase-Chat konnte nicht geladen werden; lokaler Verlauf wird verwendet.', error.message);
-                }
-            }
-            const messagesDiv = document.getElementById('chatMessages');
-
-            if (!messages.length) {
-                messagesDiv.innerHTML = '<div class="news-empty" style="margin: 20px 0;">Noch keine Nachrichten im Vereinschat.</div>';
-                return;
-            }
-
-            // Zeige alle Nachrichten - der komplette Chatverlauf
-            messagesDiv.innerHTML = messages.map((msg, index) => {
-                const isOwn = msg.username === currentUser;
-                const canDelete = currentRole === 'admin' || currentRole === 'admin2';
-                return `
-                    <div class="chat-message ${isOwn ? 'own' : ''}">
-                        <div class="chat-author">${msg.author} <span style="color: #999; font-size: 10px;">(${ROLE_LABELS[msg.role]})</span></div>
-                        <div class="chat-text">${msg.text}</div>
-                        <div class="chat-time">
-                            <span>${msg.time}</span>
-                            ${canDelete ? `<button class="delete-btn" onclick="deleteMessage(${index}, '${msg.id || ''}')">🗑️ Löschen</button>` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        }
-
-        async function deleteMessage(index, messageId) {
-            if (currentRole !== 'admin' && currentRole !== 'admin2') {
-                alert('Nur Vorstand darf Nachrichten löschen!');
-                return;
-            }
-
-            let messages = JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
-            const message = messages[index];
-            if (!message && !messageId) return;
-
-            if (supabaseClient && currentAuthUserId && messageId) {
-                const { error } = await supabaseClient.rpc('delete_chat_message', {
-                    message_id: messageId
-                });
-                if (error) {
-                    alert(`Nachricht konnte nicht gelöscht werden: ${error.message}`);
-                    return;
-                }
-                await loadChatMessages();
-                return;
-            }
-
-            if (message) messages.splice(index, 1);
-            localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(messages));
-            loadChatMessages();
-        }
-
-        function openArchiveImage(src, name) {
-            const modal = document.getElementById('archiveModal');
-            const title = document.getElementById('archiveModalTitle');
-            const image = document.getElementById('archiveModalImage');
-            if (!modal || !title || !image) return;
-
-            title.textContent = name || 'Bild';
-            image.src = src;
-            image.alt = name || 'Bild';
-            modal.classList.add('active');
-        }
-
-        function closeArchiveModal() {
-            const modal = document.getElementById('archiveModal');
-            if (modal) modal.classList.remove('active');
-        }
-
-        function renderArchiveGallery() {
-            const s3Gallery = JSON.parse(localStorage.getItem('s3Gallery') || '[]');
-            const jonastalGallery = JSON.parse(localStorage.getItem('jonastalGallery') || '[]');
-            const s3Container = document.getElementById('s3Gallery');
-            const jonastalContainer = document.getElementById('jonastalGallery');
-
-            if (s3Container) {
-                if (!s3Gallery.length) {
-                    s3Container.innerHTML = '<p style="grid-column: 1/-1; color: #999;">Noch keine Bilder im S3-Ordner...</p>';
-                } else {
-                    s3Container.innerHTML = s3Gallery.map(item => `
-                        <div class="archive-item" aria-label="Archivbild">
-                            <h3>📷 ${item.name || 'Bild'}</h3>
-                            <button type="button" class="archive-image-button" onclick="openArchiveImage('${item.src}', '${(item.name || 'Bild').replace(/'/g, "\\'")}')">
-                                <img src="${item.src}" alt="${item.name || 'Bild'}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" draggable="false" oncontextmenu="return false;">
-                            </button>
-                            <p>Hochgeladen von ${item.uploadedByName || item.uploadedBy || 'Mitglied'}<br>${item.date}</p>
-                        </div>
-                    `).join('');
-                }
-            }
-
-            if (jonastalContainer) {
-                if (!jonastalGallery.length) {
-                    jonastalContainer.innerHTML = '<p style="grid-column: 1/-1; color: #999;">Noch keine Bilder...</p>';
-                } else {
-                    jonastalContainer.innerHTML = jonastalGallery.map(item => `
-                        <div class="archive-item" aria-label="Archivbild">
-                            <h3>📷 ${item.name || 'Bild'}</h3>
-                            <button type="button" class="archive-image-button" onclick="openArchiveImage('${item.src}', '${(item.name || 'Bild').replace(/'/g, "\\'")}')">
-                                <img src="${item.src}" alt="${item.name || 'Bild'}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" draggable="false" oncontextmenu="return false;">
-                            </button>
-                            <p>Hochgeladen von ${item.uploadedByName || item.uploadedBy || 'Mitglied'}<br>${item.date}</p>
-                        </div>
-                    `).join('');
-                }
-            }
-        }
-
-        function showArchivFolder(folderName) {
-            const folders = document.querySelectorAll('.folder-content');
-            folders.forEach(folder => folder.classList.remove('active'));
-            const buttons = document.querySelectorAll('.folder-button');
-            buttons.forEach(btn => btn.style.backgroundColor = '#8B0000');
-
-            document.getElementById(folderName + '-folder').classList.add('active');
-            event.target.style.backgroundColor = '#6B0000';
-        }
-
-        function setupJonastalUpload() {
-            const uploadArea = document.getElementById('uploadArea');
-            const fileInput = document.getElementById('fileInput');
-            if (!uploadArea || !fileInput) return;
-
-            uploadArea.addEventListener('click', () => fileInput.click());
-            fileInput.addEventListener('change', (e) => {
-                if (e.target.files.length > 0) handleFileUpload(e.target.files[0]);
+                list.append(card);
             });
         }
 
-        function handleFileUpload(file) {
-            if (!hasPermission('upload')) {
-                alert('Sie haben keine Berechtigung!');
-                return;
-            }
-
-            const uploadStatus = document.getElementById('uploadStatus');
-            const userLastUpload = 'lastUpload_' + currentUser;
-            const lastUpload = localStorage.getItem(userLastUpload);
-            const now = new Date().getTime();
-
-            if (lastUpload && (now - parseInt(lastUpload)) < 24*60*60*1000) {
-                uploadStatus.style.display = 'block';
-                uploadStatus.innerHTML = '❌ 1 Bild pro 24h!';
-                uploadStatus.style.color = '#d32f2f';
-                return;
-            }
-
-            if (file.size > 5*1024*1024 || !file.type.startsWith('image/')) {
-                uploadStatus.style.display = 'block';
-                uploadStatus.innerHTML = '❌ Ungültige Datei!';
-                uploadStatus.style.color = '#d32f2f';
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const imageEntry = {
-                    src: e.target.result,
-                    name: file.name,
-                    size: (file.size / 1024).toFixed(2),
-                    date: new Date().toLocaleString('de-DE'),
-                    uploadedBy: currentUser,
-                    uploadedByName: currentDisplayName
-                };
-
-                let gallery = JSON.parse(localStorage.getItem('jonastalGallery') || '[]');
-                gallery.unshift(imageEntry);
-                localStorage.setItem('jonastalGallery', JSON.stringify(gallery));
-
-                let s3Gallery = JSON.parse(localStorage.getItem('s3Gallery') || '[]');
-                s3Gallery.unshift({ ...imageEntry, folder: 'S3' });
-                localStorage.setItem('s3Gallery', JSON.stringify(s3Gallery));
-
-                localStorage.setItem(userLastUpload, now.toString());
-                renderArchiveGallery();
-
-                uploadStatus.style.display = 'block';
-                uploadStatus.innerHTML = '✅ Erfolgreich hochgeladen!';
-                uploadStatus.style.color = '#4caf50';
-                setTimeout(() => uploadStatus.style.display = 'none', 3000);
-
-                document.getElementById('fileInput').value = '';
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // Funktion zum Laden aller Daten und Verläufe für angemeldete Mitglieder
-        function loadAllDataForUser() {
-            console.log(`📦 Lade alle Daten für: ${currentDisplayName} (${currentRole})`);
-            
-            // Lade alle öffentlichen Neuigkeiten
-            renderPublicNews();
-            console.log('✓ Neuigkeiten geladen');
-            
-            // Lade Archiv-Galerien
-            renderArchiveGallery();
-            console.log('✓ Archiv geladen');
-            
-            // Lade Tab-Inhalte
-            renderTabSectionContent();
-            console.log('✓ Tab-Inhalte geladen');
-            
-            // Initialisiere Archiv-Bereiche (Google Drive + Briefkasten)
-            const isAuthorizedForArchive = ['admin', 'admin2', 'ordentlich'].includes(currentRole);
-            const googleDriveSection = document.getElementById('googleDriveSection');
-            const dokumentBriefkasten = document.getElementById('dokumentBriefkasten');
-            if (googleDriveSection) googleDriveSection.style.display = isAuthorizedForArchive ? 'block' : 'none';
-            if (dokumentBriefkasten) dokumentBriefkasten.style.display = isAuthorizedForArchive ? 'block' : 'none';
-            console.log(`✓ Archiv-Bereiche initialisiert: ${isAuthorizedForArchive ? 'SICHTBAR' : 'versteckt'}`);
-            
-            // Lade Chat-Verlauf wenn Berechtigung vorhanden
-            if (hasPermission('chat')) {
-                loadChatMessages();
-                console.log('✓ Chat-Verlauf geladen');
-            }
-            
-            // Admin Daten
-            if (['admin', 'admin2'].includes(currentRole)) {
-                loadAdminTable();
-                updatePublicStatus();
-                console.log('✓ Admin-Panel geladen');
-            }
-            
-            console.log('✅ Alle Daten erfolgreich geladen');
-        }
-
-        // Funktion zum Restore der Session - Benutzer bleibt angemeldet
-        async function restoreSession() {
-            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-            const username = localStorage.getItem('currentUser');
-
-            if (supabaseClient) {
-                const { data } = await supabaseClient.auth.getSession();
-                currentAuthUserId = data.session ? data.session.user.id : null;
-            }
-
-            // Prüfe ob User noch existiert und ob Session gültig ist
-            if (isLoggedIn && username && allUsers[username]) {
-                if (isMemberBanned(username)) {
-                    currentUser = null;
-                    currentRole = null;
-                    currentDisplayName = null;
-                    localStorage.removeItem('isLoggedIn');
-                    localStorage.removeItem('currentUser');
-                    localStorage.removeItem('currentRole');
-                    localStorage.removeItem('currentDisplayName');
-                    showAccessBlockedMessage('Der Zugang zum Mitgliederbereich wurde durch den Vorstand dauerhaft gesperrt.');
-                    return false;
-                }
-
-                currentUser = username;
-                currentRole = allUsers[username].role;
-                currentDisplayName = allUsers[username].name;
-
-                console.log(`✓ Session wiederhergestellt: ${currentDisplayName} (${currentRole})`);
-
-                // Zeige Bereich je nach Rolle an
-                if (currentRole === 'admin' || currentRole === 'admin2') {
-                    // Admins bekommen vollen Zugriff
-                    document.getElementById('publicHome').style.display = 'block';
-                    document.getElementById('memberArea').style.display = 'block';
-                    document.getElementById('loginContainer').style.display = 'none';
-                    document.getElementById('waitingBanner').style.display = 'none';
-                    updatePublicStatus();
-                    updateNavigation();
-                    updateUserDisplay();
-                    loadAllDataForUser();
-                } else if (currentRole === 'ordentlich' || currentRole === 'foerder') {
-                    // Freigegebene Mitglieder bekommen vollen Zugriff auf Inhalte
-                    document.getElementById('publicHome').style.display = 'block';
-                    document.getElementById('memberArea').style.display = 'block';
-                    document.getElementById('loginContainer').style.display = 'none';
-                    document.getElementById('waitingBanner').style.display = 'none';
-                    updatePublicStatus();
-                    updateNavigation();
-                    updateUserDisplay();
-                    loadAllDataForUser();
-                } else if (currentRole === 'neu') {
-                    // Neue Benutzer sehen Wartebildschirm
-                    document.getElementById('publicHome').style.display = 'block';
-                    document.getElementById('memberArea').style.display = 'none';
-                    document.getElementById('loginContainer').style.display = 'none';
-                    document.getElementById('waitingBanner').style.display = 'flex';
-                    updatePublicStatus();
-                    updateUserDisplay();
-                    renderPublicNews();
-                    console.log('➤ Benutzer wartet auf Admin-Freigabe');
-                }
-                return true;
-            } else if (isLoggedIn && username && !allUsers[username]) {
-                // Session ungültig - User existiert nicht mehr
-                console.warn('⚠ Session ungültig - Benutzer existiert nicht');
-                logout();
-                return false;
-            }
-            return false;
-        }
-
-        window.addEventListener('load', async function() {
-            createAutomaticBackup();
-
-            setInterval(function() {
-                if (currentUser) {
-                    markCurrentUserSeen();
-                    const memberTab = document.getElementById('tab7');
-                    if (memberTab && memberTab.classList.contains('active')) loadMemberList();
-                }
-            }, 60000);
-
-            document.addEventListener('dragstart', function (event) {
-                if (event.target && event.target.closest('.archive-item img')) {
-                    event.preventDefault();
-                }
-            });
-
-            document.addEventListener('contextmenu', function (event) {
-                if (event.target && event.target.closest('.archive-item img, #archiveModalImage')) {
-                    event.preventDefault();
-                }
-            });
-
-            if (!localStorage.getItem(CHAT_MESSAGES_KEY)) {
-                localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify([]));
-            }
-            if (!localStorage.getItem('s3Gallery')) {
-                localStorage.setItem('s3Gallery', JSON.stringify([]));
-            }
-            if (!localStorage.getItem('jonastalGallery')) {
-                localStorage.setItem('jonastalGallery', JSON.stringify([]));
-            }
-
-            renderPublicNews();
-            renderArchiveGallery();
-            renderTabSectionContent();
-            updatePublicStatus();
-            setupJonastalUpload();
-
-            // Versuche Session wiederherzustellen (automatisches Login)
-            const sessionRestored = await restoreSession();
-
-            if (!sessionRestored) {
-                // Keine gültige Session - zeige Startseite
-                showPublicHome();
-            }
+        window.addEventListener('load', function() {
+            showPublicHome();
         });
     </script>
 </body>
