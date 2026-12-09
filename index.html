@@ -16,7 +16,7 @@
     <meta name="twitter:description" content="Offizielle Startseite des Vereins mit Projektübersicht und Vereinsnachrichten.">
     <meta name="twitter:image" content="https://sonderbauvorhaben-untertage.de/Vereinslogofinal.png">
     <link rel="canonical" href="https://sonderbauvorhaben-untertage.de/">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: https:; frame-src 'self' https://drive.google.com; connect-src 'self' https://ljoadisajvkaeyhkctkr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: https:; frame-src 'self' https://drive.google.com; worker-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://ljoadisajvkaeyhkctkr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Sonderbauvorhaben-Untertage.de</title>
     <style>
         * {
@@ -625,6 +625,15 @@
             display: block;
         }
 
+        .statute-pdf-frame {
+            display: block;
+        }
+
+        .statute-document,
+        .statute-status {
+            display: none;
+        }
+
         .sr-only {
             position: absolute;
             width: 1px;
@@ -644,6 +653,25 @@
             .site-header img { width: 150px; max-width: 40%; }
             .public-navbar { display: grid; grid-template-columns: 1fr 1fr; }
             .public-nav { min-width: 0; flex-basis: auto; font-size: 14px; }
+            .statute-pdf-frame { display: none; }
+            .statute-document {
+                display: grid;
+                gap: 16px;
+                margin-top: 16px;
+            }
+            .statute-document canvas {
+                display: block;
+                max-width: 100%;
+                height: auto;
+                border: 1px solid #ddd;
+                background: #fff;
+                box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+            }
+            .statute-status {
+                display: block;
+                margin-top: 12px;
+                color: #555;
+            }
             .login-container { margin: 20px auto; padding: 20px; }
             .tab-content { padding: 16px; }
             .admin-table { display: block; overflow-x: auto; white-space: nowrap; }
@@ -1043,7 +1071,9 @@
         <div id="publicPanelStatute" class="public-panel">
             <div class="public-container impressum-box">
                 <h3>Satzung</h3>
-                <iframe src="Satzung_Sonderbauvorhaben-Untertage_Entwurf%20(1)finalll.pdf#toolbar=0&navpanes=0" title="Satzung des Vereins Sonderbauvorhaben - Untertage e.V." style="display: block; width: 100%; height: 80vh; min-height: 700px; margin-top: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff;"></iframe>
+                <iframe class="statute-pdf-frame" src="Satzung_Sonderbauvorhaben-Untertage_Entwurf%20(1)finalll.pdf#toolbar=0&navpanes=0" title="Satzung des Vereins Sonderbauvorhaben - Untertage e.V." style="width: 100%; height: 80vh; min-height: 700px; margin-top: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff;"></iframe>
+                <p id="statuteStatus" class="statute-status" role="status" aria-live="polite">Satzung wird geladen …</p>
+                <div id="statuteDocument" class="statute-document" aria-label="Satzung des Vereins Sonderbauvorhaben - Untertage e.V."></div>
             </div>
         </div>
 
@@ -1236,7 +1266,7 @@
                 <p>Öffentliche Vereinsnachrichten bleiben gespeichert, bis der Verein sie löscht. Nach dem DPA werden Datenkopien nach Löschung eines Projekts oder Kontos grundsätzlich innerhalb von 30 Tagen gelöscht; bestimmte Systemprotokolle können bis zu 365 Tage gespeichert bleiben. Gesetzliche Aufbewahrungspflichten können längere Fristen erfordern. Diese Fristen beziehen sich auf die Löschung eines Projekts oder Kontos bei Supabase, nicht auf die Löschfrist für Mitgliedsanträge, die laut Website-Code nicht an Supabase übermittelt werden.</p>
 
                 <h3>6. Externe JavaScript-Bibliotheken</h3>
-                <p>Die Website lädt technische Bibliotheken für Supabase sowie für PDF-Erstellung und Unterschriften von jsDelivr (cdn.jsdelivr.net). Beim Abruf wird eine Verbindung zum CDN hergestellt; dabei können insbesondere IP-Adresse, Zeitpunkt und technische Browserdaten verarbeitet werden. Die Bibliotheken dienen der Anzeige öffentlicher Nachrichten und der lokalen Erstellung des Mitgliedsantrags. Nach Auskunft des Vereins soll jsDelivr weiterhin genutzt werden.</p>
+                <p>Die Website lädt technische Bibliotheken für Supabase sowie für PDF-Erstellung, Unterschriften und die Anzeige der Satzung von jsDelivr (cdn.jsdelivr.net). Beim Abruf wird eine Verbindung zum CDN hergestellt; dabei können insbesondere IP-Adresse, Zeitpunkt und technische Browserdaten verarbeitet werden. Die Bibliotheken dienen der Anzeige öffentlicher Nachrichten, der lokalen Erstellung des Mitgliedsantrags und der Darstellung der Satzung auf Mobilgeräten. Nach Auskunft des Vereins soll jsDelivr weiterhin genutzt werden.</p>
 
                 <h3>7. Kontakt per E-Mail</h3>
                 <p>Wenn Sie den Verein per E-Mail kontaktieren, verarbeitet der Vorstand die von Ihnen übermittelten Kontaktdaten und den Nachrichteninhalt zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage mit einer Mitgliedschaft oder vorvertraglichen Maßnahmen zusammenhängt; in anderen Fällen Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Pflichten oder erforderlichen Gründe zur Rechtsverteidigung entgegenstehen. E-Mail-Dienste können die Nachricht zur Übermittlung und Speicherung verarbeiten.</p>
@@ -1255,6 +1285,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
     <script>
         // Unterschriftenfelder (Antragsteller + Eltern) für den interaktiven Mitgliedsantrag
         (function initMitgliedsantragForm() {
@@ -1372,6 +1403,10 @@
         const SUPABASE_URL = 'https://ljoadisajvkaeyhkctkr.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_6wa5Su3gGiHdc-RJQyjA8A_gqyU_hZj';
         const PUBLIC_NEWS_KEY = 'publicNewsPosts';
+        let statuteRenderPromise = null;
+        if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
         const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
                 auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
@@ -1403,6 +1438,58 @@
             if (tab === 'application' && typeof window.refreshMitgliedsantragCanvases === 'function') {
                 window.refreshMitgliedsantragCanvases();
             }
+            if (tab === 'statute' && window.matchMedia('(max-width: 700px)').matches) {
+                renderStatuteDocument();
+            }
+        }
+
+        function renderStatuteDocument() {
+            if (statuteRenderPromise) return statuteRenderPromise;
+
+            const container = document.getElementById('statuteDocument');
+            const status = document.getElementById('statuteStatus');
+            const pdfjs = window.pdfjsLib;
+            if (!pdfjs) {
+                status.textContent = 'Die Satzung konnte nicht geladen werden. Bitte versuchen Sie es später erneut.';
+                console.error('PDF.js konnte nicht geladen werden.');
+                return Promise.resolve();
+            }
+
+            status.textContent = 'Satzung wird geladen …';
+            statuteRenderPromise = (async function () {
+                try {
+                    const pdf = await pdfjs.getDocument('Satzung_Sonderbauvorhaben-Untertage_Entwurf%20(1)finalll.pdf').promise;
+                    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                    const availableWidth = Math.max(container.clientWidth, 280);
+
+                    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+                        status.textContent = `Satzung wird geladen (Seite ${pageNumber} von ${pdf.numPages}) …`;
+                        const page = await pdf.getPage(pageNumber);
+                        const baseViewport = page.getViewport({ scale: 1 });
+                        const viewport = page.getViewport({ scale: availableWidth / baseViewport.width });
+                        const canvas = document.createElement('canvas');
+                        const context = canvas.getContext('2d');
+                        if (!context) throw new Error('Canvas rendering is unavailable.');
+
+                        canvas.width = Math.floor(viewport.width * pixelRatio);
+                        canvas.height = Math.floor(viewport.height * pixelRatio);
+                        canvas.style.width = `${viewport.width}px`;
+                        canvas.setAttribute('aria-label', `Seite ${pageNumber} von ${pdf.numPages}`);
+                        container.appendChild(canvas);
+                        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                        await page.render({ canvasContext: context, viewport }).promise;
+                    }
+
+                    status.textContent = '';
+                } catch (error) {
+                    container.replaceChildren();
+                    statuteRenderPromise = null;
+                    status.textContent = 'Die Satzung konnte nicht geladen werden. Bitte versuchen Sie es später erneut.';
+                    console.error('Die mobile Satzung konnte nicht gerendert werden.', error);
+                }
+            })();
+
+            return statuteRenderPromise;
         }
 
         function showProjectState(state, selectedTab) {
